@@ -14,6 +14,7 @@
 - `src/voynich/` — парсер IVTFF (`ivtff.py`) и статистики (`stats.py`).
 - `scripts/fetch_data.py` — загрузка транскрипций с проверкой хэшей.
 - `scripts/baseline.py` — базовые статистики, результаты в `results/baseline/`.
+- `scripts/section_analysis.py` — разделы рукописи (тег `$I`) × Currier, прогноз по разделам; результаты в `results/sections/`.
 - `tests/` — тесты парсера (`pytest`).
 
 ## Быстрый старт

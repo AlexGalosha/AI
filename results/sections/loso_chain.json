@@ -1,0 +1,340 @@
+{
+  "A:H": {
+    "section": "H",
+    "section_name": "гербарий",
+    "tokens": 8062,
+    "train_sections": [
+      "P",
+      "S"
+    ],
+    "metrics": {
+      "mean_word_glyphs": {
+        "real": 4.034,
+        "pred_mean": 4.5472,
+        "pred_sd": 0.0272
+      },
+      "ttr": {
+        "real": 0.3131,
+        "pred_mean": 0.3371,
+        "pred_sd": 0.0049
+      },
+      "hapax_share_of_types": {
+        "real": 0.7048,
+        "pred_mean": 0.7402,
+        "pred_sd": 0.006
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "real": 3.137,
+        "pred_mean": 3.1802,
+        "pred_sd": 0.0453
+      },
+      "cond_yq_ratio": {
+        "real": 2.027,
+        "pred_mean": 2.345,
+        "pred_sd": 0.1168
+      },
+      "junction_yq_ratio": {
+        "real": 1.53,
+        "pred_mean": 1.6508,
+        "pred_sd": 0.0466
+      }
+    }
+  },
+  "A:P": {
+    "section": "P",
+    "section_name": "фармация",
+    "tokens": 2589,
+    "train_sections": [
+      "H",
+      "S"
+    ],
+    "metrics": {
+      "mean_word_glyphs": {
+        "real": 4.562,
+        "pred_mean": 4.0506,
+        "pred_sd": 0.0296
+      },
+      "ttr": {
+        "real": 0.448,
+        "pred_mean": 0.4148,
+        "pred_sd": 0.0061
+      },
+      "hapax_share_of_types": {
+        "real": 0.7552,
+        "pred_mean": 0.7281,
+        "pred_sd": 0.0061
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "real": 2.3156,
+        "pred_mean": 2.29,
+        "pred_sd": 0.0527
+      },
+      "cond_yq_ratio": {
+        "real": 2.518,
+        "pred_mean": 2.1634,
+        "pred_sd": 0.224
+      },
+      "junction_yq_ratio": {
+        "real": 1.706,
+        "pred_mean": 1.5804,
+        "pred_sd": 0.0885
+      }
+    }
+  },
+  "A:S": {
+    "section": "S",
+    "section_name": "звёздчатые рецепты",
+    "tokens": 753,
+    "train_sections": [
+      "H",
+      "P"
+    ],
+    "metrics": {
+      "mean_word_glyphs": {
+        "real": 4.546,
+        "pred_mean": 4.184,
+        "pred_sd": 0.0764
+      },
+      "ttr": {
+        "real": 0.6096,
+        "pred_mean": 0.5921,
+        "pred_sd": 0.0142
+      },
+      "hapax_share_of_types": {
+        "real": 0.7734,
+        "pred_mean": 0.7722,
+        "pred_sd": 0.0138
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "real": 1.1679,
+        "pred_mean": 1.3291,
+        "pred_sd": 0.0694
+      },
+      "cond_yq_ratio": {
+        "real": 1.971,
+        "pred_mean": 2.2588,
+        "pred_sd": 0.2656
+      },
+      "junction_yq_ratio": {
+        "real": 1.523,
+        "pred_mean": 1.6242,
+        "pred_sd": 0.0986
+      }
+    }
+  },
+  "B:B": {
+    "section": "B",
+    "section_name": "биология",
+    "tokens": 6386,
+    "train_sections": [
+      "C",
+      "H",
+      "S",
+      "T"
+    ],
+    "metrics": {
+      "mean_word_glyphs": {
+        "real": 4.541,
+        "pred_mean": 4.6548,
+        "pred_sd": 0.0261
+      },
+      "ttr": {
+        "real": 0.2318,
+        "pred_mean": 0.346,
+        "pred_sd": 0.0033
+      },
+      "hapax_share_of_types": {
+        "real": 0.6757,
+        "pred_mean": 0.7306,
+        "pred_sd": 0.0091
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "real": 3.669,
+        "pred_mean": 2.9488,
+        "pred_sd": 0.0222
+      },
+      "cond_yq_ratio": {
+        "real": 5.901,
+        "pred_mean": 3.6516,
+        "pred_sd": 0.1313
+      },
+      "junction_yq_ratio": {
+        "real": 1.632,
+        "pred_mean": 1.7288,
+        "pred_sd": 0.0179
+      }
+    }
+  },
+  "B:C": {
+    "section": "C",
+    "section_name": "космология",
+    "tokens": 1167,
+    "train_sections": [
+      "B",
+      "H",
+      "S",
+      "T"
+    ],
+    "metrics": {
+      "mean_word_glyphs": {
+        "real": 4.676,
+        "pred_mean": 4.5842,
+        "pred_sd": 0.0408
+      },
+      "ttr": {
+        "real": 0.5741,
+        "pred_mean": 0.4951,
+        "pred_sd": 0.0125
+      },
+      "hapax_share_of_types": {
+        "real": 0.7687,
+        "pred_mean": 0.7372,
+        "pred_sd": 0.0222
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "real": 1.429,
+        "pred_mean": 1.7222,
+        "pred_sd": 0.0681
+      },
+      "cond_yq_ratio": {
+        "real": 4.851,
+        "pred_mean": 4.1998,
+        "pred_sd": 0.4874
+      },
+      "junction_yq_ratio": {
+        "real": 2.082,
+        "pred_mean": 1.6894,
+        "pred_sd": 0.0398
+      }
+    }
+  },
+  "B:H": {
+    "section": "H",
+    "section_name": "гербарий",
+    "tokens": 3477,
+    "train_sections": [
+      "B",
+      "C",
+      "S",
+      "T"
+    ],
+    "metrics": {
+      "mean_word_glyphs": {
+        "real": 4.381,
+        "pred_mean": 4.6686,
+        "pred_sd": 0.0366
+      },
+      "ttr": {
+        "real": 0.3848,
+        "pred_mean": 0.38,
+        "pred_sd": 0.0096
+      },
+      "hapax_share_of_types": {
+        "real": 0.7175,
+        "pred_mean": 0.7231,
+        "pred_sd": 0.011
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "real": 2.4505,
+        "pred_mean": 2.5861,
+        "pred_sd": 0.0456
+      },
+      "cond_yq_ratio": {
+        "real": 2.673,
+        "pred_mean": 4.4166,
+        "pred_sd": 0.276
+      },
+      "junction_yq_ratio": {
+        "real": 1.506,
+        "pred_mean": 1.7556,
+        "pred_sd": 0.0166
+      }
+    }
+  },
+  "B:S": {
+    "section": "S",
+    "section_name": "звёздчатые рецепты",
+    "tokens": 10890,
+    "train_sections": [
+      "B",
+      "C",
+      "H",
+      "T"
+    ],
+    "metrics": {
+      "mean_word_glyphs": {
+        "real": 4.771,
+        "pred_mean": 4.5016,
+        "pred_sd": 0.0133
+      },
+      "ttr": {
+        "real": 0.2859,
+        "pred_mean": 0.2612,
+        "pred_sd": 0.0018
+      },
+      "hapax_share_of_types": {
+        "real": 0.6948,
+        "pred_mean": 0.7141,
+        "pred_sd": 0.0009
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "real": 3.4253,
+        "pred_mean": 3.7228,
+        "pred_sd": 0.0205
+      },
+      "cond_yq_ratio": {
+        "real": 3.962,
+        "pred_mean": 4.7236,
+        "pred_sd": 0.3127
+      },
+      "junction_yq_ratio": {
+        "real": 1.786,
+        "pred_mean": 1.687,
+        "pred_sd": 0.0185
+      }
+    }
+  },
+  "B:T": {
+    "section": "T",
+    "section_name": "только текст",
+    "tokens": 2145,
+    "train_sections": [
+      "B",
+      "C",
+      "H",
+      "S"
+    ],
+    "metrics": {
+      "mean_word_glyphs": {
+        "real": 4.416,
+        "pred_mean": 4.6424,
+        "pred_sd": 0.0223
+      },
+      "ttr": {
+        "real": 0.4112,
+        "pred_mean": 0.4317,
+        "pred_sd": 0.0115
+      },
+      "hapax_share_of_types": {
+        "real": 0.7007,
+        "pred_mean": 0.7311,
+        "pred_sd": 0.016
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "real": 2.1327,
+        "pred_mean": 2.1583,
+        "pred_sd": 0.049
+      },
+      "cond_yq_ratio": {
+        "real": 3.668,
+        "pred_mean": 4.463,
+        "pred_sd": 0.5965
+      },
+      "junction_yq_ratio": {
+        "real": 1.711,
+        "pred_mean": 1.7238,
+        "pred_sd": 0.0384
+      }
+    }
+  }
+}

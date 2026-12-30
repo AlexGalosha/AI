@@ -1,0 +1,380 @@
+[
+  {
+    "section": "H",
+    "section_name": "гербарий",
+    "currier": "A",
+    "tokens": 8062,
+    "pages": 95,
+    "mean_word_glyphs": 4.034,
+    "len_ci95": [
+      3.98,
+      4.091
+    ],
+    "ttr_full": 0.3131,
+    "ttr_at_1000": 0.5239,
+    "ttr_at_1000_sd": 0.0332,
+    "hapax_at_1000": 0.7481,
+    "H_wprev": 3.137,
+    "cond_yq": 2.027,
+    "cond_yq_ci95": [
+      1.714,
+      2.476
+    ],
+    "y_pairs": 2150,
+    "junction_yq": 1.53,
+    "share_end_y": 0.316,
+    "P_q_given_y": 0.122,
+    "P_q_given_noty": 0.06,
+    "junction_ci95": [
+      1.4,
+      1.681
+    ],
+    "reliable": true
+  },
+  {
+    "section": "P",
+    "section_name": "фармация",
+    "currier": "A",
+    "tokens": 2589,
+    "pages": 16,
+    "mean_word_glyphs": 4.562,
+    "len_ci95": [
+      4.419,
+      4.707
+    ],
+    "ttr_full": 0.448,
+    "ttr_at_1000": 0.5619,
+    "ttr_at_1000_sd": 0.0122,
+    "hapax_at_1000": 0.7737,
+    "H_wprev": 2.3156,
+    "cond_yq": 2.518,
+    "cond_yq_ci95": [
+      2.03,
+      3.285
+    ],
+    "y_pairs": 668,
+    "junction_yq": 1.706,
+    "share_end_y": 0.313,
+    "P_q_given_y": 0.219,
+    "P_q_given_noty": 0.087,
+    "junction_ci95": [
+      1.532,
+      1.895
+    ],
+    "reliable": true
+  },
+  {
+    "section": "S",
+    "section_name": "звёздчатые рецепты",
+    "currier": "A",
+    "tokens": 753,
+    "pages": 2,
+    "mean_word_glyphs": 4.546,
+    "len_ci95": [
+      4.501,
+      4.59
+    ],
+    "ttr_full": 0.6096,
+    "ttr_at_1000": 0.6096,
+    "ttr_at_1000_sd": 0.0,
+    "hapax_at_1000": 0.7734,
+    "H_wprev": 1.1679,
+    "cond_yq": 1.971,
+    "cond_yq_ci95": [
+      1.971,
+      2.12
+    ],
+    "y_pairs": 204,
+    "junction_yq": 1.523,
+    "share_end_y": 0.303,
+    "P_q_given_y": 0.206,
+    "P_q_given_noty": 0.104,
+    "junction_ci95": [
+      1.523,
+      1.562
+    ],
+    "reliable": true
+  },
+  {
+    "section": "T",
+    "section_name": "только текст",
+    "currier": "A",
+    "tokens": 215,
+    "pages": 1,
+    "mean_word_glyphs": 3.912,
+    "len_ci95": [
+      3.912,
+      3.912
+    ],
+    "ttr_full": 0.7767,
+    "ttr_at_1000": 0.7767,
+    "ttr_at_1000_sd": 0.0,
+    "hapax_at_1000": 0.8683,
+    "H_wprev": 0.5666,
+    "cond_yq": null,
+    "cond_yq_ci95": null,
+    "y_pairs": 54,
+    "junction_yq": null,
+    "share_end_y": 0.289,
+    "P_q_given_y": 0.0,
+    "P_q_given_noty": 0.0,
+    "junction_ci95": null,
+    "reliable": false
+  },
+  {
+    "section": "S",
+    "section_name": "звёздчатые рецепты",
+    "currier": "B",
+    "tokens": 10890,
+    "pages": 23,
+    "mean_word_glyphs": 4.771,
+    "len_ci95": [
+      4.689,
+      4.842
+    ],
+    "ttr_full": 0.2859,
+    "ttr_at_1000": 0.5425,
+    "ttr_at_1000_sd": 0.0523,
+    "hapax_at_1000": 0.7479,
+    "H_wprev": 3.4253,
+    "cond_yq": 3.962,
+    "cond_yq_ci95": [
+      3.515,
+      4.528
+    ],
+    "y_pairs": 4032,
+    "junction_yq": 1.786,
+    "share_end_y": 0.411,
+    "P_q_given_y": 0.329,
+    "P_q_given_noty": 0.083,
+    "junction_ci95": [
+      1.702,
+      1.878
+    ],
+    "reliable": true
+  },
+  {
+    "section": "B",
+    "section_name": "биология",
+    "currier": "B",
+    "tokens": 6386,
+    "pages": 19,
+    "mean_word_glyphs": 4.541,
+    "len_ci95": [
+      4.446,
+      4.639
+    ],
+    "ttr_full": 0.2318,
+    "ttr_at_1000": 0.4172,
+    "ttr_at_1000_sd": 0.0143,
+    "hapax_at_1000": 0.6803,
+    "H_wprev": 3.669,
+    "cond_yq": 5.901,
+    "cond_yq_ci95": [
+      5.042,
+      6.747
+    ],
+    "y_pairs": 2949,
+    "junction_yq": 1.632,
+    "share_end_y": 0.534,
+    "P_q_given_y": 0.403,
+    "P_q_given_noty": 0.068,
+    "junction_ci95": [
+      1.572,
+      1.687
+    ],
+    "reliable": true
+  },
+  {
+    "section": "H",
+    "section_name": "гербарий",
+    "currier": "B",
+    "tokens": 3477,
+    "pages": 32,
+    "mean_word_glyphs": 4.381,
+    "len_ci95": [
+      4.263,
+      4.481
+    ],
+    "ttr_full": 0.3848,
+    "ttr_at_1000": 0.5275,
+    "ttr_at_1000_sd": 0.0173,
+    "hapax_at_1000": 0.7409,
+    "H_wprev": 2.4505,
+    "cond_yq": 2.673,
+    "cond_yq_ci95": [
+      2.16,
+      3.431
+    ],
+    "y_pairs": 1435,
+    "junction_yq": 1.506,
+    "share_end_y": 0.463,
+    "P_q_given_y": 0.153,
+    "P_q_given_noty": 0.057,
+    "junction_ci95": [
+      1.394,
+      1.64
+    ],
+    "reliable": true
+  },
+  {
+    "section": "T",
+    "section_name": "только текст",
+    "currier": "B",
+    "tokens": 2145,
+    "pages": 5,
+    "mean_word_glyphs": 4.416,
+    "len_ci95": [
+      4.273,
+      4.58
+    ],
+    "ttr_full": 0.4112,
+    "ttr_at_1000": 0.4891,
+    "ttr_at_1000_sd": 0.0133,
+    "hapax_at_1000": 0.7082,
+    "H_wprev": 2.1327,
+    "cond_yq": 3.668,
+    "cond_yq_ci95": [
+      2.687,
+      5.409
+    ],
+    "y_pairs": 809,
+    "junction_yq": 1.711,
+    "share_end_y": 0.428,
+    "P_q_given_y": 0.272,
+    "P_q_given_noty": 0.074,
+    "junction_ci95": [
+      1.547,
+      1.857
+    ],
+    "reliable": true
+  },
+  {
+    "section": "C",
+    "section_name": "космология",
+    "currier": "B",
+    "tokens": 1167,
+    "pages": 4,
+    "mean_word_glyphs": 4.676,
+    "len_ci95": [
+      4.526,
+      4.851
+    ],
+    "ttr_full": 0.5741,
+    "ttr_at_1000": 0.6071,
+    "ttr_at_1000_sd": 0.0048,
+    "hapax_at_1000": 0.7834,
+    "H_wprev": 1.429,
+    "cond_yq": 4.851,
+    "cond_yq_ci95": [
+      3.183,
+      6.091
+    ],
+    "y_pairs": 324,
+    "junction_yq": 2.082,
+    "share_end_y": 0.345,
+    "P_q_given_y": 0.198,
+    "P_q_given_noty": 0.041,
+    "junction_ci95": [
+      1.698,
+      2.345
+    ],
+    "reliable": true
+  },
+  {
+    "section": "Z",
+    "section_name": "зодиак",
+    "currier": null,
+    "tokens": 1314,
+    "pages": 12,
+    "mean_word_glyphs": 4.973,
+    "len_ci95": [
+      4.831,
+      5.079
+    ],
+    "ttr_full": 0.5959,
+    "ttr_at_1000": 0.6286,
+    "ttr_at_1000_sd": 0.0073,
+    "hapax_at_1000": 0.8035,
+    "H_wprev": 1.3809,
+    "cond_yq": 2.185,
+    "cond_yq_ci95": [
+      0.0,
+      4.654
+    ],
+    "y_pairs": 371,
+    "junction_yq": 1.508,
+    "share_end_y": 0.379,
+    "P_q_given_y": 0.022,
+    "P_q_given_noty": 0.01,
+    "junction_ci95": [
+      0.0,
+      1.88
+    ],
+    "reliable": true
+  },
+  {
+    "section": "C",
+    "section_name": "космология",
+    "currier": null,
+    "tokens": 1086,
+    "pages": 7,
+    "mean_word_glyphs": 3.948,
+    "len_ci95": [
+      3.284,
+      4.421
+    ],
+    "ttr_full": 0.535,
+    "ttr_at_1000": 0.5512,
+    "ttr_at_1000_sd": 0.0057,
+    "hapax_at_1000": 0.7506,
+    "H_wprev": 1.4089,
+    "cond_yq": 2.163,
+    "cond_yq_ci95": [
+      0.709,
+      3.104
+    ],
+    "y_pairs": 289,
+    "junction_yq": 1.581,
+    "share_end_y": 0.316,
+    "P_q_given_y": 0.038,
+    "P_q_given_noty": 0.018,
+    "junction_ci95": [
+      0.781,
+      2.01
+    ],
+    "reliable": true
+  },
+  {
+    "section": "A",
+    "section_name": "астрономия",
+    "currier": null,
+    "tokens": 883,
+    "pages": 8,
+    "mean_word_glyphs": 4.719,
+    "len_ci95": [
+      4.526,
+      4.996
+    ],
+    "ttr_full": 0.6976,
+    "ttr_at_1000": 0.6976,
+    "ttr_at_1000_sd": 0.0,
+    "hapax_at_1000": 0.8279,
+    "H_wprev": 0.876,
+    "cond_yq": 2.349,
+    "cond_yq_ci95": [
+      1.604,
+      4.03
+    ],
+    "y_pairs": 262,
+    "junction_yq": 1.516,
+    "share_end_y": 0.407,
+    "P_q_given_y": 0.08,
+    "P_q_given_noty": 0.034,
+    "junction_ci95": [
+      1.304,
+      1.778
+    ],
+    "reliable": true
+  }
+]

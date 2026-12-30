@@ -129,9 +129,8 @@ def naibbe_run(nb, n_tokens: int, use78: bool, unamb: bool, respacing: int, seed
     nb.USE_78_CARD_DECK = use78
     nb.UNAMBIGUOUS = unamb
     nb.RESPACING = respacing
-    sents = [l.strip() for l in (ROOT / "data" / "generated" / "plain_la_0.txt").read_text().splitlines()]
     toks: list[str] = []
-    # исходные предложения: берём латинский корпус напрямую
+    # исходные предложения: латинский корпус UD (PROIEL)
     from make_controls import conllu_sentences  # noqa: E402
     sents = conllu_sentences(str(ROOT / "data" / "external" / "UD_Latin-PROIEL" / "*.conllu"))
     for s in sents:
@@ -166,7 +165,7 @@ def part_b() -> dict:
         runs = []
         for seed in range(3):
             toks = naibbe_run(nb, n, u78, unamb, rsp, seed)
-            lines = rechunk(toks, lens[: max(1, len(toks) // 7)] if False else lens)
+            lines = rechunk(toks, lens)
             lines = [l for l in lines if l]
             m = metrics(lines, glyphs_of)
             runs.append({k: m[k] for k in KEYS})
