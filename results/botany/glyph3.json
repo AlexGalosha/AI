@@ -1,0 +1,247 @@
+{
+ "params": {
+  "F_MIN": 0.9,
+  "N_RULE": 50,
+  "N_HOLD_LEARN": 25,
+  "N_HOLD_TEST": 10,
+  "RUNS": 5,
+  "SEED": 20261230
+ },
+ "real": {
+  "label": "реально",
+  "rules2": 12,
+  "rules3_all": 22,
+  "new3": 4,
+  "new3_interior": 1,
+  "holdout": {
+   "learned_new3": 8,
+   "kept_new3": 4
+  },
+  "new3_list": {
+   "char→_": [
+    67,
+    0.91,
+    false
+   ],
+   "eor→_": [
+    102,
+    0.971,
+    false
+   ],
+   "kar→_": [
+    108,
+    0.944,
+    false
+   ],
+   "ted→y": [
+    67,
+    0.925,
+    true
+   ]
+  }
+ },
+ "controls": {
+  "markov2": [
+   {
+    "label": "markov2 run0",
+    "rules2": 14,
+    "rules3_all": 26,
+    "new3": 3,
+    "new3_interior": 0,
+    "holdout": {
+     "learned_new3": 2,
+     "kept_new3": 0
+    },
+    "new3_list": {
+     "oty→_": [
+      73,
+      0.918,
+      false
+     ],
+     "shor→_": [
+      84,
+      0.905,
+      false
+     ],
+     "tor→_": [
+      60,
+      0.9,
+      false
+     ]
+    }
+   },
+   {
+    "label": "markov2 run1",
+    "rules2": 16,
+    "rules3_all": 27,
+    "new3": 2,
+    "new3_interior": 0,
+    "holdout": {
+     "learned_new3": 2,
+     "kept_new3": 2
+    },
+    "new3_list": {
+     "dor→_": [
+      54,
+      0.944,
+      false
+     ],
+     "eor→_": [
+      78,
+      0.936,
+      false
+     ]
+    }
+   },
+   {
+    "label": "markov2 run2",
+    "rules2": 16,
+    "rules3_all": 28,
+    "new3": 5,
+    "new3_interior": 1,
+    "holdout": {
+     "learned_new3": 6,
+     "kept_new3": 1
+    },
+    "new3_list": {
+     "chor→_": [
+      314,
+      0.901,
+      false
+     ],
+     "eor→_": [
+      99,
+      0.929,
+      false
+     ],
+     "oty→_": [
+      97,
+      0.907,
+      false
+     ],
+     "shor→_": [
+      78,
+      0.91,
+      false
+     ],
+     "ted→y": [
+      55,
+      0.909,
+      true
+     ]
+    }
+   },
+   {
+    "label": "markov2 run3",
+    "rules2": 15,
+    "rules3_all": 27,
+    "new3": 3,
+    "new3_interior": 0,
+    "holdout": {
+     "learned_new3": 1,
+     "kept_new3": 0
+    },
+    "new3_list": {
+     "dor→_": [
+      56,
+      0.911,
+      false
+     ],
+     "kor→_": [
+      62,
+      0.919,
+      false
+     ],
+     "oty→_": [
+      96,
+      0.917,
+      false
+     ]
+    }
+   },
+   {
+    "label": "markov2 run4",
+    "rules2": 14,
+    "rules3_all": 29,
+    "new3": 2,
+    "new3_interior": 0,
+    "holdout": {
+     "learned_new3": 3,
+     "kept_new3": 1
+    },
+    "new3_list": {
+     "air→_": [
+      92,
+      0.902,
+      false
+     ],
+     "tor→_": [
+      67,
+      0.94,
+      false
+     ]
+    }
+   }
+  ],
+  "naibbe_la": [
+   {
+    "label": "naibbe_la",
+    "rules2": 10,
+    "rules3_all": 26,
+    "new3": 9,
+    "new3_interior": 1,
+    "holdout": {
+     "learned_new3": 9,
+     "kept_new3": 8
+    },
+    "new3_list": {
+     "chor→_": [
+      52,
+      0.923,
+      false
+     ],
+     "ear→_": [
+      98,
+      1.0,
+      false
+     ],
+     "eol→_": [
+      215,
+      0.907,
+      false
+     ],
+     "eor→_": [
+      107,
+      0.991,
+      false
+     ],
+     "eos→_": [
+      60,
+      1.0,
+      false
+     ],
+     "iii→n": [
+      113,
+      1.0,
+      true
+     ],
+     "kar→_": [
+      204,
+      0.956,
+      false
+     ],
+     "shol→_": [
+      66,
+      0.97,
+      false
+     ],
+     "tar→_": [
+      64,
+      0.953,
+      false
+     ]
+    }
+   }
+  ]
+ }
+}
