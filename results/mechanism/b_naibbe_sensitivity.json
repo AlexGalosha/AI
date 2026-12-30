@@ -1,0 +1,168 @@
+{
+  "zl3b": {
+    "ttr": 0.2143,
+    "hapax_share_of_types": 0.7012,
+    "mean_word_glyphs": 4.483,
+    "word_cond_entropy_bits_H(w|prev)": 4.3963,
+    "junction_yq_ratio": 1.793,
+    "cond_yq_ratio": 3.867
+  },
+  "configs": {
+    "default: 78 карт, unambiguous, respacing 17": {
+      "ttr": {
+        "mean": 0.1541,
+        "sd": 0.0018
+      },
+      "hapax_share_of_types": {
+        "mean": 0.3838,
+        "sd": 0.0078
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.4749,
+        "sd": 0.0155
+      },
+      "mean_word_glyphs": {
+        "mean": 4.8273,
+        "sd": 0.0072
+      },
+      "cond_yq_ratio": {
+        "mean": 0.9497,
+        "sd": 0.0119
+      },
+      "junction_yq_ratio": {
+        "mean": 0.9683,
+        "sd": 0.0078
+      }
+    },
+    "52 карты": {
+      "ttr": {
+        "mean": 0.1487,
+        "sd": 0.0011
+      },
+      "hapax_share_of_types": {
+        "mean": 0.3828,
+        "sd": 0.0019
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.5203,
+        "sd": 0.0213
+      },
+      "mean_word_glyphs": {
+        "mean": 4.8097,
+        "sd": 0.0121
+      },
+      "cond_yq_ratio": {
+        "mean": 0.9623,
+        "sd": 0.0332
+      },
+      "junction_yq_ratio": {
+        "mean": 0.9763,
+        "sd": 0.0211
+      }
+    },
+    "без unambiguous": {
+      "ttr": {
+        "mean": 0.1523,
+        "sd": 0.0005
+      },
+      "hapax_share_of_types": {
+        "mean": 0.387,
+        "sd": 0.0071
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.5438,
+        "sd": 0.0082
+      },
+      "mean_word_glyphs": {
+        "mean": 4.8207,
+        "sd": 0.0006
+      },
+      "cond_yq_ratio": {
+        "mean": 0.9693,
+        "sd": 0.0035
+      },
+      "junction_yq_ratio": {
+        "mean": 0.9813,
+        "sd": 0.0025
+      }
+    },
+    "respacing 18": {
+      "ttr": {
+        "mean": 0.1486,
+        "sd": 0.0011
+      },
+      "hapax_share_of_types": {
+        "mean": 0.3818,
+        "sd": 0.0051
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.5768,
+        "sd": 0.023
+      },
+      "mean_word_glyphs": {
+        "mean": 4.8087,
+        "sd": 0.0081
+      },
+      "cond_yq_ratio": {
+        "mean": 0.9843,
+        "sd": 0.0138
+      },
+      "junction_yq_ratio": {
+        "mean": 0.9903,
+        "sd": 0.0085
+      }
+    },
+    "объём 5000": {
+      "ttr": {
+        "mean": 0.3843,
+        "sd": 0.0088
+      },
+      "hapax_share_of_types": {
+        "mean": 0.6933,
+        "sd": 0.0098
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 2.5646,
+        "sd": 0.0668
+      },
+      "mean_word_glyphs": {
+        "mean": 4.825,
+        "sd": 0.0205
+      },
+      "cond_yq_ratio": {
+        "mean": 0.9937,
+        "sd": 0.0186
+      },
+      "junction_yq_ratio": {
+        "mean": 0.996,
+        "sd": 0.0122
+      }
+    },
+    "объём 1000": {
+      "ttr": {
+        "mean": 0.573,
+        "sd": 0.0017
+      },
+      "hapax_share_of_types": {
+        "mean": 0.7987,
+        "sd": 0.0048
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 1.3156,
+        "sd": 0.0204
+      },
+      "mean_word_glyphs": {
+        "mean": 4.8847,
+        "sd": 0.0292
+      },
+      "cond_yq_ratio": {
+        "mean": 1.0347,
+        "sd": 0.0982
+      },
+      "junction_yq_ratio": {
+        "mean": 1.02,
+        "sd": 0.0581
+      }
+    }
+  }
+}

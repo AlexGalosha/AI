@@ -1,0 +1,283 @@
+{
+  "zl3b": {
+    "tokens": 39017,
+    "types": 8360,
+    "ttr": 0.2143,
+    "mattr_500": 0.6158,
+    "hapax_share_of_types": 0.7012,
+    "zipf_slope_top1000": -1.019,
+    "mean_word_glyphs": 4.483,
+    "word_len_entropy_bits": 2.783,
+    "word_entropy_bits": 10.4424,
+    "word_cond_entropy_bits_H(w|prev)": 4.3963,
+    "glyph_entropy_bits": 3.909,
+    "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
+    "junction_yq_ratio": 1.793,
+    "cond_yq_ratio": 3.867,
+    "share_end_y": 0.4035,
+    "share_start_q": 0.1444,
+    "immediate_repeat_share": 0.0089
+  },
+  "models": {
+    "k1_через_пробел": {
+      "ttr": {
+        "mean": 0.2984,
+        "sd": 0.0003
+      },
+      "hapax_share_of_types": {
+        "mean": 0.8282,
+        "sd": 0.0018
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.3352,
+        "sd": 0.0083
+      },
+      "mean_word_glyphs": {
+        "mean": 4.4843,
+        "sd": 0.0183
+      },
+      "cond_yq_ratio": {
+        "mean": 1.0137,
+        "sd": 0.0318
+      },
+      "junction_yq_ratio": {
+        "mean": 1.0083,
+        "sd": 0.0189
+      }
+    },
+    "k1_сброс_на_слове": {
+      "ttr": {
+        "mean": 0.2977,
+        "sd": 0.0008
+      },
+      "hapax_share_of_types": {
+        "mean": 0.8282,
+        "sd": 0.0013
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.3234,
+        "sd": 0.0102
+      },
+      "mean_word_glyphs": {
+        "mean": 4.4847,
+        "sd": 0.0116
+      },
+      "cond_yq_ratio": {
+        "mean": 0.988,
+        "sd": 0.0243
+      },
+      "junction_yq_ratio": {
+        "mean": 0.9923,
+        "sd": 0.015
+      }
+    },
+    "k2_через_пробел": {
+      "ttr": {
+        "mean": 0.2287,
+        "sd": 0.0027
+      },
+      "hapax_share_of_types": {
+        "mean": 0.7384,
+        "sd": 0.0042
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.4909,
+        "sd": 0.0069
+      },
+      "mean_word_glyphs": {
+        "mean": 4.4763,
+        "sd": 0.0153
+      },
+      "cond_yq_ratio": {
+        "mean": 3.8907,
+        "sd": 0.0538
+      },
+      "junction_yq_ratio": {
+        "mean": 1.7993,
+        "sd": 0.0038
+      }
+    },
+    "k2_сброс_на_слове": {
+      "ttr": {
+        "mean": 0.2301,
+        "sd": 0.0026
+      },
+      "hapax_share_of_types": {
+        "mean": 0.737,
+        "sd": 0.0021
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.5314,
+        "sd": 0.0129
+      },
+      "mean_word_glyphs": {
+        "mean": 4.4893,
+        "sd": 0.0116
+      },
+      "cond_yq_ratio": {
+        "mean": 0.992,
+        "sd": 0.0329
+      },
+      "junction_yq_ratio": {
+        "mean": 0.9953,
+        "sd": 0.0199
+      }
+    },
+    "k3_через_пробел": {
+      "ttr": {
+        "mean": 0.2039,
+        "sd": 0.001
+      },
+      "hapax_share_of_types": {
+        "mean": 0.6711,
+        "sd": 0.0009
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.5385,
+        "sd": 0.0094
+      },
+      "mean_word_glyphs": {
+        "mean": 4.4793,
+        "sd": 0.0061
+      },
+      "cond_yq_ratio": {
+        "mean": 3.7243,
+        "sd": 0.1599
+      },
+      "junction_yq_ratio": {
+        "mean": 1.7713,
+        "sd": 0.015
+      }
+    },
+    "k3_сброс_на_слове": {
+      "ttr": {
+        "mean": 0.2032,
+        "sd": 0.0014
+      },
+      "hapax_share_of_types": {
+        "mean": 0.6664,
+        "sd": 0.0047
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.6154,
+        "sd": 0.013
+      },
+      "mean_word_glyphs": {
+        "mean": 4.487,
+        "sd": 0.0128
+      },
+      "cond_yq_ratio": {
+        "mean": 1.0393,
+        "sd": 0.0245
+      },
+      "junction_yq_ratio": {
+        "mean": 1.023,
+        "sd": 0.014
+      }
+    },
+    "k4_через_пробел": {
+      "ttr": {
+        "mean": 0.1831,
+        "sd": 0.0006
+      },
+      "hapax_share_of_types": {
+        "mean": 0.5822,
+        "sd": 0.0038
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.5503,
+        "sd": 0.0136
+      },
+      "mean_word_glyphs": {
+        "mean": 4.4667,
+        "sd": 0.008
+      },
+      "cond_yq_ratio": {
+        "mean": 3.845,
+        "sd": 0.174
+      },
+      "junction_yq_ratio": {
+        "mean": 1.7967,
+        "sd": 0.0256
+      }
+    },
+    "k4_сброс_на_слове": {
+      "ttr": {
+        "mean": 0.1843,
+        "sd": 0.0013
+      },
+      "hapax_share_of_types": {
+        "mean": 0.5812,
+        "sd": 0.0072
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.6754,
+        "sd": 0.0077
+      },
+      "mean_word_glyphs": {
+        "mean": 4.483,
+        "sd": 0.0036
+      },
+      "cond_yq_ratio": {
+        "mean": 0.986,
+        "sd": 0.0276
+      },
+      "junction_yq_ratio": {
+        "mean": 0.9913,
+        "sd": 0.0167
+      }
+    },
+    "k6_через_пробел": {
+      "ttr": {
+        "mean": 0.1575,
+        "sd": 0.0004
+      },
+      "hapax_share_of_types": {
+        "mean": 0.4247,
+        "sd": 0.005
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.4021,
+        "sd": 0.0152
+      },
+      "mean_word_glyphs": {
+        "mean": 4.481,
+        "sd": 0.0177
+      },
+      "cond_yq_ratio": {
+        "mean": 3.8,
+        "sd": 0.1071
+      },
+      "junction_yq_ratio": {
+        "mean": 1.7837,
+        "sd": 0.0221
+      }
+    },
+    "k6_сброс_на_слове": {
+      "ttr": {
+        "mean": 0.1576,
+        "sd": 0.0013
+      },
+      "hapax_share_of_types": {
+        "mean": 0.4259,
+        "sd": 0.0047
+      },
+      "word_cond_entropy_bits_H(w|prev)": {
+        "mean": 4.7434,
+        "sd": 0.0166
+      },
+      "mean_word_glyphs": {
+        "mean": 4.4897,
+        "sd": 0.0145
+      },
+      "cond_yq_ratio": {
+        "mean": 1.0033,
+        "sd": 0.038
+      },
+      "junction_yq_ratio": {
+        "mean": 1.002,
+        "sd": 0.0223
+      }
+    }
+  }
+}
