@@ -1,0 +1,1102 @@
+{
+  "ZL3b": {
+    "tokens": 39017,
+    "types": 8360,
+    "ttr": 0.2143,
+    "mattr_500": 0.6158,
+    "hapax_share_of_types": 0.7012,
+    "zipf_slope_top1000": -1.019,
+    "mean_word_glyphs": 4.483,
+    "word_len_entropy_bits": 2.783,
+    "word_entropy_bits": 10.4424,
+    "word_cond_entropy_bits_H(w|prev)": 4.3963,
+    "glyph_entropy_bits": 3.909,
+    "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
+    "junction_yq_ratio": 1.793,
+    "share_end_y": 0.4035,
+    "share_start_q": 0.1444,
+    "immediate_repeat_share": 0.0089
+  },
+  "controls": {
+    "naibbe_la": {
+      "description": "шифр Naibbe поверх латыни",
+      "runs": [
+        {
+          "tokens": 39017,
+          "types": 6031,
+          "ttr": 0.1546,
+          "mattr_500": 0.6571,
+          "hapax_share_of_types": 0.3905,
+          "zipf_slope_top1000": -0.919,
+          "mean_word_glyphs": 4.83,
+          "word_len_entropy_bits": 2.627,
+          "word_entropy_bits": 10.1909,
+          "word_cond_entropy_bits_H(w|prev)": 4.4651,
+          "glyph_entropy_bits": 3.8492,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.1024,
+          "junction_yq_ratio": 0.974,
+          "share_end_y": 0.3809,
+          "share_start_q": 0.181,
+          "immediate_repeat_share": 0.0012
+        },
+        {
+          "tokens": 39017,
+          "types": 6004,
+          "ttr": 0.1539,
+          "mattr_500": 0.6519,
+          "hapax_share_of_types": 0.3917,
+          "zipf_slope_top1000": -0.92,
+          "mean_word_glyphs": 4.83,
+          "word_len_entropy_bits": 2.6273,
+          "word_entropy_bits": 10.1643,
+          "word_cond_entropy_bits_H(w|prev)": 4.4882,
+          "glyph_entropy_bits": 3.8485,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.1001,
+          "junction_yq_ratio": 0.978,
+          "share_end_y": 0.377,
+          "share_start_q": 0.1824,
+          "immediate_repeat_share": 0.0017
+        },
+        {
+          "tokens": 39017,
+          "types": 6020,
+          "ttr": 0.1543,
+          "mattr_500": 0.6591,
+          "hapax_share_of_types": 0.3837,
+          "zipf_slope_top1000": -0.916,
+          "mean_word_glyphs": 4.835,
+          "word_len_entropy_bits": 2.6286,
+          "word_entropy_bits": 10.2115,
+          "word_cond_entropy_bits_H(w|prev)": 4.4512,
+          "glyph_entropy_bits": 3.8485,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.1035,
+          "junction_yq_ratio": 0.982,
+          "share_end_y": 0.3775,
+          "share_start_q": 0.1808,
+          "immediate_repeat_share": 0.0015
+        },
+        {
+          "tokens": 39017,
+          "types": 5860,
+          "ttr": 0.1502,
+          "mattr_500": 0.6515,
+          "hapax_share_of_types": 0.3812,
+          "zipf_slope_top1000": -0.919,
+          "mean_word_glyphs": 4.833,
+          "word_len_entropy_bits": 2.6178,
+          "word_entropy_bits": 10.1361,
+          "word_cond_entropy_bits_H(w|prev)": 4.4997,
+          "glyph_entropy_bits": 3.844,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.0918,
+          "junction_yq_ratio": 0.994,
+          "share_end_y": 0.3939,
+          "share_start_q": 0.1826,
+          "immediate_repeat_share": 0.0011
+        },
+        {
+          "tokens": 39017,
+          "types": 5940,
+          "ttr": 0.1522,
+          "mattr_500": 0.6567,
+          "hapax_share_of_types": 0.3843,
+          "zipf_slope_top1000": -0.923,
+          "mean_word_glyphs": 4.847,
+          "word_len_entropy_bits": 2.6274,
+          "word_entropy_bits": 10.1783,
+          "word_cond_entropy_bits_H(w|prev)": 4.4829,
+          "glyph_entropy_bits": 3.8444,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.0977,
+          "junction_yq_ratio": 1.002,
+          "share_end_y": 0.3817,
+          "share_start_q": 0.182,
+          "immediate_repeat_share": 0.0011
+        }
+      ],
+      "stats": {
+        "ttr": {
+          "mean": 0.153,
+          "sd": 0.0018,
+          "zl": 0.2143,
+          "z_zl": 33.31
+        },
+        "mattr_500": {
+          "mean": 0.6553,
+          "sd": 0.0034,
+          "zl": 0.6158,
+          "z_zl": -11.68
+        },
+        "hapax_share_of_types": {
+          "mean": 0.3863,
+          "sd": 0.0046,
+          "zl": 0.7012,
+          "z_zl": 68.9
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.9194,
+          "sd": 0.0025,
+          "zl": -1.019,
+          "z_zl": -39.68
+        },
+        "mean_word_glyphs": {
+          "mean": 4.835,
+          "sd": 0.007,
+          "zl": 4.483,
+          "z_zl": -50.03
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.6256,
+          "sd": 0.0044,
+          "zl": 2.783,
+          "z_zl": 35.66
+        },
+        "word_entropy_bits": {
+          "mean": 10.1762,
+          "sd": 0.0284,
+          "zl": 10.4424,
+          "z_zl": 9.39
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 4.4774,
+          "sd": 0.0192,
+          "zl": 4.3963,
+          "z_zl": -4.21
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.8469,
+          "sd": 0.0025,
+          "zl": 3.909,
+          "z_zl": 24.8
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.0991,
+          "sd": 0.0047,
+          "zl": 2.2715,
+          "z_zl": 37.07
+        },
+        "junction_yq_ratio": {
+          "mean": 0.986,
+          "sd": 0.0117,
+          "zl": 1.793,
+          "z_zl": 69.2
+        },
+        "share_end_y": {
+          "mean": 0.3822,
+          "sd": 0.0069,
+          "zl": 0.4035,
+          "z_zl": 3.11
+        },
+        "share_start_q": {
+          "mean": 0.1818,
+          "sd": 0.0008,
+          "zl": 0.1444,
+          "z_zl": -45.71
+        },
+        "immediate_repeat_share": {
+          "mean": 0.0013,
+          "sd": 0.0003,
+          "zl": 0.0089,
+          "z_zl": 28.25
+        }
+      }
+    },
+    "naibbe_it": {
+      "description": "шифр Naibbe поверх итальянского",
+      "runs": [
+        {
+          "tokens": 39017,
+          "types": 5743,
+          "ttr": 0.1472,
+          "mattr_500": 0.6613,
+          "hapax_share_of_types": 0.3604,
+          "zipf_slope_top1000": -0.892,
+          "mean_word_glyphs": 4.777,
+          "word_len_entropy_bits": 2.7014,
+          "word_entropy_bits": 10.1971,
+          "word_cond_entropy_bits_H(w|prev)": 4.4711,
+          "glyph_entropy_bits": 3.8644,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.1245,
+          "junction_yq_ratio": 0.978,
+          "share_end_y": 0.3691,
+          "share_start_q": 0.1632,
+          "immediate_repeat_share": 0.0022
+        },
+        {
+          "tokens": 39017,
+          "types": 5772,
+          "ttr": 0.1479,
+          "mattr_500": 0.6603,
+          "hapax_share_of_types": 0.3602,
+          "zipf_slope_top1000": -0.903,
+          "mean_word_glyphs": 4.772,
+          "word_len_entropy_bits": 2.6954,
+          "word_entropy_bits": 10.1907,
+          "word_cond_entropy_bits_H(w|prev)": 4.465,
+          "glyph_entropy_bits": 3.8638,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.1227,
+          "junction_yq_ratio": 0.991,
+          "share_end_y": 0.3692,
+          "share_start_q": 0.1627,
+          "immediate_repeat_share": 0.0021
+        },
+        {
+          "tokens": 39017,
+          "types": 5700,
+          "ttr": 0.1461,
+          "mattr_500": 0.6584,
+          "hapax_share_of_types": 0.3539,
+          "zipf_slope_top1000": -0.905,
+          "mean_word_glyphs": 4.766,
+          "word_len_entropy_bits": 2.6947,
+          "word_entropy_bits": 10.1682,
+          "word_cond_entropy_bits_H(w|prev)": 4.4928,
+          "glyph_entropy_bits": 3.8623,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.1208,
+          "junction_yq_ratio": 0.974,
+          "share_end_y": 0.3741,
+          "share_start_q": 0.1635,
+          "immediate_repeat_share": 0.0022
+        },
+        {
+          "tokens": 39017,
+          "types": 5694,
+          "ttr": 0.1459,
+          "mattr_500": 0.6611,
+          "hapax_share_of_types": 0.3523,
+          "zipf_slope_top1000": -0.899,
+          "mean_word_glyphs": 4.763,
+          "word_len_entropy_bits": 2.6922,
+          "word_entropy_bits": 10.1965,
+          "word_cond_entropy_bits_H(w|prev)": 4.4618,
+          "glyph_entropy_bits": 3.8625,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.1267,
+          "junction_yq_ratio": 0.967,
+          "share_end_y": 0.3661,
+          "share_start_q": 0.1589,
+          "immediate_repeat_share": 0.0019
+        },
+        {
+          "tokens": 39017,
+          "types": 5760,
+          "ttr": 0.1476,
+          "mattr_500": 0.664,
+          "hapax_share_of_types": 0.3566,
+          "zipf_slope_top1000": -0.895,
+          "mean_word_glyphs": 4.778,
+          "word_len_entropy_bits": 2.705,
+          "word_entropy_bits": 10.2076,
+          "word_cond_entropy_bits_H(w|prev)": 4.4612,
+          "glyph_entropy_bits": 3.866,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.1233,
+          "junction_yq_ratio": 0.959,
+          "share_end_y": 0.368,
+          "share_start_q": 0.1649,
+          "immediate_repeat_share": 0.0023
+        }
+      ],
+      "stats": {
+        "ttr": {
+          "mean": 0.1469,
+          "sd": 0.0009,
+          "zl": 0.2143,
+          "z_zl": 75.17
+        },
+        "mattr_500": {
+          "mean": 0.661,
+          "sd": 0.002,
+          "zl": 0.6158,
+          "z_zl": -22.37
+        },
+        "hapax_share_of_types": {
+          "mean": 0.3567,
+          "sd": 0.0036,
+          "zl": 0.7012,
+          "z_zl": 94.52
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.8988,
+          "sd": 0.0054,
+          "zl": -1.019,
+          "z_zl": -22.24
+        },
+        "mean_word_glyphs": {
+          "mean": 4.7712,
+          "sd": 0.0066,
+          "zl": 4.483,
+          "z_zl": -43.6
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.6977,
+          "sd": 0.0053,
+          "zl": 2.783,
+          "z_zl": 16.15
+        },
+        "word_entropy_bits": {
+          "mean": 10.192,
+          "sd": 0.0146,
+          "zl": 10.4424,
+          "z_zl": 17.1
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 4.4704,
+          "sd": 0.0131,
+          "zl": 4.3963,
+          "z_zl": -5.64
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.8638,
+          "sd": 0.0015,
+          "zl": 3.909,
+          "z_zl": 29.9
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.1236,
+          "sd": 0.0022,
+          "zl": 2.2715,
+          "z_zl": 67.58
+        },
+        "junction_yq_ratio": {
+          "mean": 0.9738,
+          "sd": 0.012,
+          "zl": 1.793,
+          "z_zl": 68.1
+        },
+        "share_end_y": {
+          "mean": 0.3693,
+          "sd": 0.003,
+          "zl": 0.4035,
+          "z_zl": 11.56
+        },
+        "share_start_q": {
+          "mean": 0.1626,
+          "sd": 0.0022,
+          "zl": 0.1444,
+          "z_zl": -8.13
+        },
+        "immediate_repeat_share": {
+          "mean": 0.0021,
+          "sd": 0.0002,
+          "zl": 0.0089,
+          "z_zl": 44.57
+        }
+      }
+    },
+    "markov_zl": {
+      "description": "цепь Маркова 2-го порядка, обученная на ZL3b",
+      "runs": [
+        {
+          "tokens": 39017,
+          "types": 8949,
+          "ttr": 0.2294,
+          "mattr_500": 0.6644,
+          "hapax_share_of_types": 0.7408,
+          "zipf_slope_top1000": -1.078,
+          "mean_word_glyphs": 4.49,
+          "word_len_entropy_bits": 2.9651,
+          "word_entropy_bits": 10.3469,
+          "word_cond_entropy_bits_H(w|prev)": 4.4571,
+          "glyph_entropy_bits": 3.9086,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.2628,
+          "junction_yq_ratio": 1.007,
+          "share_end_y": 0.405,
+          "share_start_q": 0.1397,
+          "immediate_repeat_share": 0.0036
+        },
+        {
+          "tokens": 39017,
+          "types": 8899,
+          "ttr": 0.2281,
+          "mattr_500": 0.6692,
+          "hapax_share_of_types": 0.7303,
+          "zipf_slope_top1000": -1.063,
+          "mean_word_glyphs": 4.486,
+          "word_len_entropy_bits": 2.9725,
+          "word_entropy_bits": 10.3732,
+          "word_cond_entropy_bits_H(w|prev)": 4.4288,
+          "glyph_entropy_bits": 3.9082,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.2612,
+          "junction_yq_ratio": 1.015,
+          "share_end_y": 0.4024,
+          "share_start_q": 0.1364,
+          "immediate_repeat_share": 0.0034
+        },
+        {
+          "tokens": 39017,
+          "types": 9040,
+          "ttr": 0.2317,
+          "mattr_500": 0.668,
+          "hapax_share_of_types": 0.744,
+          "zipf_slope_top1000": -1.063,
+          "mean_word_glyphs": 4.484,
+          "word_len_entropy_bits": 2.9795,
+          "word_entropy_bits": 10.3815,
+          "word_cond_entropy_bits_H(w|prev)": 4.4099,
+          "glyph_entropy_bits": 3.9089,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.273,
+          "junction_yq_ratio": 1.01,
+          "share_end_y": 0.4008,
+          "share_start_q": 0.1393,
+          "immediate_repeat_share": 0.0038
+        },
+        {
+          "tokens": 39017,
+          "types": 8939,
+          "ttr": 0.2291,
+          "mattr_500": 0.6679,
+          "hapax_share_of_types": 0.7426,
+          "zipf_slope_top1000": -1.061,
+          "mean_word_glyphs": 4.492,
+          "word_len_entropy_bits": 2.9756,
+          "word_entropy_bits": 10.367,
+          "word_cond_entropy_bits_H(w|prev)": 4.4385,
+          "glyph_entropy_bits": 3.9076,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.2667,
+          "junction_yq_ratio": 0.985,
+          "share_end_y": 0.4042,
+          "share_start_q": 0.1391,
+          "immediate_repeat_share": 0.0038
+        },
+        {
+          "tokens": 39017,
+          "types": 8951,
+          "ttr": 0.2294,
+          "mattr_500": 0.6691,
+          "hapax_share_of_types": 0.7359,
+          "zipf_slope_top1000": -1.061,
+          "mean_word_glyphs": 4.493,
+          "word_len_entropy_bits": 2.9751,
+          "word_entropy_bits": 10.3798,
+          "word_cond_entropy_bits_H(w|prev)": 4.4134,
+          "glyph_entropy_bits": 3.9092,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.2678,
+          "junction_yq_ratio": 1.009,
+          "share_end_y": 0.4043,
+          "share_start_q": 0.14,
+          "immediate_repeat_share": 0.0034
+        }
+      ],
+      "stats": {
+        "ttr": {
+          "mean": 0.2295,
+          "sd": 0.0013,
+          "zl": 0.2143,
+          "z_zl": -11.54
+        },
+        "mattr_500": {
+          "mean": 0.6677,
+          "sd": 0.002,
+          "zl": 0.6158,
+          "z_zl": -26.61
+        },
+        "hapax_share_of_types": {
+          "mean": 0.7387,
+          "sd": 0.0056,
+          "zl": 0.7012,
+          "z_zl": -6.68
+        },
+        "zipf_slope_top1000": {
+          "mean": -1.0652,
+          "sd": 0.0072,
+          "zl": -1.019,
+          "z_zl": 6.39
+        },
+        "mean_word_glyphs": {
+          "mean": 4.489,
+          "sd": 0.0039,
+          "zl": 4.483,
+          "z_zl": -1.55
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.9736,
+          "sd": 0.0054,
+          "zl": 2.783,
+          "z_zl": -35.62
+        },
+        "word_entropy_bits": {
+          "mean": 10.3697,
+          "sd": 0.014,
+          "zl": 10.4424,
+          "z_zl": 5.21
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 4.4295,
+          "sd": 0.0193,
+          "zl": 4.3963,
+          "z_zl": -1.72
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9085,
+          "sd": 0.0006,
+          "zl": 3.909,
+          "z_zl": 0.8
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.2663,
+          "sd": 0.0046,
+          "zl": 2.2715,
+          "z_zl": 1.12
+        },
+        "junction_yq_ratio": {
+          "mean": 1.0052,
+          "sd": 0.0117,
+          "zl": 1.793,
+          "z_zl": 67.5
+        },
+        "share_end_y": {
+          "mean": 0.4033,
+          "sd": 0.0017,
+          "zl": 0.4035,
+          "z_zl": 0.09
+        },
+        "share_start_q": {
+          "mean": 0.1389,
+          "sd": 0.0014,
+          "zl": 0.1444,
+          "z_zl": 3.82
+        },
+        "immediate_repeat_share": {
+          "mean": 0.0036,
+          "sd": 0.0002,
+          "zl": 0.0089,
+          "z_zl": 26.5
+        }
+      }
+    },
+    "shuffle_zl": {
+      "description": "слова ZL3b перемешаны",
+      "runs": [
+        {
+          "tokens": 39017,
+          "types": 8360,
+          "ttr": 0.2143,
+          "mattr_500": 0.6853,
+          "hapax_share_of_types": 0.7012,
+          "zipf_slope_top1000": -1.019,
+          "mean_word_glyphs": 4.483,
+          "word_len_entropy_bits": 2.783,
+          "word_entropy_bits": 10.4424,
+          "word_cond_entropy_bits_H(w|prev)": 4.4176,
+          "glyph_entropy_bits": 3.909,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
+          "junction_yq_ratio": 1.015,
+          "share_end_y": 0.4012,
+          "share_start_q": 0.1382,
+          "immediate_repeat_share": 0.0031
+        },
+        {
+          "tokens": 39017,
+          "types": 8360,
+          "ttr": 0.2143,
+          "mattr_500": 0.6861,
+          "hapax_share_of_types": 0.7012,
+          "zipf_slope_top1000": -1.019,
+          "mean_word_glyphs": 4.483,
+          "word_len_entropy_bits": 2.783,
+          "word_entropy_bits": 10.4424,
+          "word_cond_entropy_bits_H(w|prev)": 4.4178,
+          "glyph_entropy_bits": 3.909,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
+          "junction_yq_ratio": 1.014,
+          "share_end_y": 0.4031,
+          "share_start_q": 0.1384,
+          "immediate_repeat_share": 0.0029
+        },
+        {
+          "tokens": 39017,
+          "types": 8360,
+          "ttr": 0.2143,
+          "mattr_500": 0.6856,
+          "hapax_share_of_types": 0.7012,
+          "zipf_slope_top1000": -1.019,
+          "mean_word_glyphs": 4.483,
+          "word_len_entropy_bits": 2.783,
+          "word_entropy_bits": 10.4424,
+          "word_cond_entropy_bits_H(w|prev)": 4.4138,
+          "glyph_entropy_bits": 3.909,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
+          "junction_yq_ratio": 0.978,
+          "share_end_y": 0.4029,
+          "share_start_q": 0.138,
+          "immediate_repeat_share": 0.0034
+        },
+        {
+          "tokens": 39017,
+          "types": 8360,
+          "ttr": 0.2143,
+          "mattr_500": 0.6857,
+          "hapax_share_of_types": 0.7012,
+          "zipf_slope_top1000": -1.019,
+          "mean_word_glyphs": 4.483,
+          "word_len_entropy_bits": 2.783,
+          "word_entropy_bits": 10.4424,
+          "word_cond_entropy_bits_H(w|prev)": 4.4139,
+          "glyph_entropy_bits": 3.909,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
+          "junction_yq_ratio": 0.996,
+          "share_end_y": 0.402,
+          "share_start_q": 0.1393,
+          "immediate_repeat_share": 0.0034
+        },
+        {
+          "tokens": 39017,
+          "types": 8360,
+          "ttr": 0.2143,
+          "mattr_500": 0.6856,
+          "hapax_share_of_types": 0.7012,
+          "zipf_slope_top1000": -1.019,
+          "mean_word_glyphs": 4.483,
+          "word_len_entropy_bits": 2.783,
+          "word_entropy_bits": 10.4424,
+          "word_cond_entropy_bits_H(w|prev)": 4.4103,
+          "glyph_entropy_bits": 3.909,
+          "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
+          "junction_yq_ratio": 0.987,
+          "share_end_y": 0.4039,
+          "share_start_q": 0.1375,
+          "immediate_repeat_share": 0.0028
+        }
+      ],
+      "stats": {
+        "ttr": {
+          "mean": 0.2143,
+          "sd": 0.0,
+          "zl": 0.2143,
+          "z_zl": null
+        },
+        "mattr_500": {
+          "mean": 0.6857,
+          "sd": 0.0003,
+          "zl": 0.6158,
+          "z_zl": -242.49
+        },
+        "hapax_share_of_types": {
+          "mean": 0.7012,
+          "sd": 0.0,
+          "zl": 0.7012,
+          "z_zl": null
+        },
+        "zipf_slope_top1000": {
+          "mean": -1.019,
+          "sd": 0.0,
+          "zl": -1.019,
+          "z_zl": null
+        },
+        "mean_word_glyphs": {
+          "mean": 4.483,
+          "sd": 0.0,
+          "zl": 4.483,
+          "z_zl": null
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.783,
+          "sd": 0.0,
+          "zl": 2.783,
+          "z_zl": null
+        },
+        "word_entropy_bits": {
+          "mean": 10.4424,
+          "sd": 0.0,
+          "zl": 10.4424,
+          "z_zl": null
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 4.4147,
+          "sd": 0.0031,
+          "zl": 4.3963,
+          "z_zl": -5.9
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.909,
+          "sd": 0.0,
+          "zl": 3.909,
+          "z_zl": null
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.2715,
+          "sd": 0.0,
+          "zl": 2.2715,
+          "z_zl": null
+        },
+        "junction_yq_ratio": {
+          "mean": 0.998,
+          "sd": 0.0164,
+          "zl": 1.793,
+          "z_zl": 48.61
+        },
+        "share_end_y": {
+          "mean": 0.4026,
+          "sd": 0.001,
+          "zl": 0.4035,
+          "z_zl": 0.84
+        },
+        "share_start_q": {
+          "mean": 0.1383,
+          "sd": 0.0007,
+          "zl": 0.1444,
+          "z_zl": 9.26
+        },
+        "immediate_repeat_share": {
+          "mean": 0.0031,
+          "sd": 0.0003,
+          "zl": 0.0089,
+          "z_zl": 20.83
+        }
+      }
+    },
+    "plain_la": {
+      "description": "естественная латынь (буквы)",
+      "runs": [
+        {
+          "tokens": 39017,
+          "types": 9560,
+          "ttr": 0.245,
+          "mattr_500": 0.6141,
+          "hapax_share_of_types": 0.636,
+          "zipf_slope_top1000": -0.898,
+          "mean_word_glyphs": 5.341,
+          "word_len_entropy_bits": 3.2981,
+          "word_entropy_bits": 10.6865,
+          "word_cond_entropy_bits_H(w|prev)": 3.7641,
+          "glyph_entropy_bits": 4.005,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.1913,
+          "junction_yq_ratio": null,
+          "share_end_y": 0.0,
+          "share_start_q": 0.0626,
+          "immediate_repeat_share": 0.0013
+        },
+        {
+          "tokens": 39017,
+          "types": 6387,
+          "ttr": 0.1637,
+          "mattr_500": 0.5518,
+          "hapax_share_of_types": 0.5425,
+          "zipf_slope_top1000": -0.959,
+          "mean_word_glyphs": 5.106,
+          "word_len_entropy_bits": 3.2222,
+          "word_entropy_bits": 9.7892,
+          "word_cond_entropy_bits_H(w|prev)": 4.2128,
+          "glyph_entropy_bits": 3.9759,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.1559,
+          "junction_yq_ratio": null,
+          "share_end_y": 0.0,
+          "share_start_q": 0.0586,
+          "immediate_repeat_share": 0.001
+        },
+        {
+          "tokens": 39017,
+          "types": 7858,
+          "ttr": 0.2014,
+          "mattr_500": 0.5696,
+          "hapax_share_of_types": 0.6002,
+          "zipf_slope_top1000": -0.961,
+          "mean_word_glyphs": 5.377,
+          "word_len_entropy_bits": 3.3262,
+          "word_entropy_bits": 10.1437,
+          "word_cond_entropy_bits_H(w|prev)": 4.1025,
+          "glyph_entropy_bits": 3.9769,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.1752,
+          "junction_yq_ratio": null,
+          "share_end_y": 0.0,
+          "share_start_q": 0.0592,
+          "immediate_repeat_share": 0.0004
+        },
+        {
+          "tokens": 39017,
+          "types": 11250,
+          "ttr": 0.2883,
+          "mattr_500": 0.6827,
+          "hapax_share_of_types": 0.6732,
+          "zipf_slope_top1000": -0.934,
+          "mean_word_glyphs": 5.38,
+          "word_len_entropy_bits": 3.3059,
+          "word_entropy_bits": 11.1168,
+          "word_cond_entropy_bits_H(w|prev)": 3.5553,
+          "glyph_entropy_bits": 4.0617,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.1926,
+          "junction_yq_ratio": null,
+          "share_end_y": 0.0,
+          "share_start_q": 0.0651,
+          "immediate_repeat_share": 0.0004
+        },
+        {
+          "tokens": 39017,
+          "types": 9688,
+          "ttr": 0.2483,
+          "mattr_500": 0.6741,
+          "hapax_share_of_types": 0.6218,
+          "zipf_slope_top1000": -0.886,
+          "mean_word_glyphs": 5.701,
+          "word_len_entropy_bits": 3.3995,
+          "word_entropy_bits": 10.9705,
+          "word_cond_entropy_bits_H(w|prev)": 3.6582,
+          "glyph_entropy_bits": 4.0189,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.15,
+          "junction_yq_ratio": null,
+          "share_end_y": 0.0,
+          "share_start_q": 0.0799,
+          "immediate_repeat_share": 0.0001
+        }
+      ],
+      "stats": {
+        "ttr": {
+          "mean": 0.2293,
+          "sd": 0.0479,
+          "zl": 0.2143,
+          "z_zl": -0.31
+        },
+        "mattr_500": {
+          "mean": 0.6185,
+          "sd": 0.0593,
+          "zl": 0.6158,
+          "z_zl": -0.04
+        },
+        "hapax_share_of_types": {
+          "mean": 0.6147,
+          "sd": 0.0483,
+          "zl": 0.7012,
+          "z_zl": 1.79
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.9276,
+          "sd": 0.0345,
+          "zl": -1.019,
+          "z_zl": -2.65
+        },
+        "mean_word_glyphs": {
+          "mean": 5.381,
+          "sd": 0.2119,
+          "zl": 4.483,
+          "z_zl": -4.24
+        },
+        "word_len_entropy_bits": {
+          "mean": 3.3104,
+          "sd": 0.0635,
+          "zl": 2.783,
+          "z_zl": -8.3
+        },
+        "word_entropy_bits": {
+          "mean": 10.5413,
+          "sd": 0.5613,
+          "zl": 10.4424,
+          "z_zl": -0.18
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 3.8586,
+          "sd": 0.2855,
+          "zl": 4.3963,
+          "z_zl": 1.88
+        },
+        "glyph_entropy_bits": {
+          "mean": 4.0077,
+          "sd": 0.0354,
+          "zl": 3.909,
+          "z_zl": -2.79
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 3.173,
+          "sd": 0.0197,
+          "zl": 2.2715,
+          "z_zl": -45.87
+        },
+        "share_end_y": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "zl": 0.4035,
+          "z_zl": null
+        },
+        "share_start_q": {
+          "mean": 0.0651,
+          "sd": 0.0087,
+          "zl": 0.1444,
+          "z_zl": 9.12
+        },
+        "immediate_repeat_share": {
+          "mean": 0.0006,
+          "sd": 0.0005,
+          "zl": 0.0089,
+          "z_zl": 16.76
+        }
+      }
+    },
+    "plain_it": {
+      "description": "естественный итальянский (буквы)",
+      "runs": [
+        {
+          "tokens": 39017,
+          "types": 9220,
+          "ttr": 0.2363,
+          "mattr_500": 0.6079,
+          "hapax_share_of_types": 0.6177,
+          "zipf_slope_top1000": -0.926,
+          "mean_word_glyphs": 5.095,
+          "word_len_entropy_bits": 3.4418,
+          "word_entropy_bits": 10.424,
+          "word_cond_entropy_bits_H(w|prev)": 4.022,
+          "glyph_entropy_bits": 3.993,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.098,
+          "junction_yq_ratio": 0.0,
+          "share_end_y": 0.0018,
+          "share_start_q": 0.0171,
+          "immediate_repeat_share": 0.0004
+        },
+        {
+          "tokens": 39017,
+          "types": 8717,
+          "ttr": 0.2234,
+          "mattr_500": 0.5647,
+          "hapax_share_of_types": 0.6117,
+          "zipf_slope_top1000": -0.928,
+          "mean_word_glyphs": 5.068,
+          "word_len_entropy_bits": 3.441,
+          "word_entropy_bits": 10.3162,
+          "word_cond_entropy_bits_H(w|prev)": 4.047,
+          "glyph_entropy_bits": 3.9834,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.0733,
+          "junction_yq_ratio": 0.0,
+          "share_end_y": 0.0009,
+          "share_start_q": 0.0161,
+          "immediate_repeat_share": 0.0002
+        },
+        {
+          "tokens": 39017,
+          "types": 7501,
+          "ttr": 0.1922,
+          "mattr_500": 0.555,
+          "hapax_share_of_types": 0.5786,
+          "zipf_slope_top1000": -0.928,
+          "mean_word_glyphs": 5.347,
+          "word_len_entropy_bits": 3.523,
+          "word_entropy_bits": 10.0951,
+          "word_cond_entropy_bits_H(w|prev)": 4.0985,
+          "glyph_entropy_bits": 3.9636,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.0409,
+          "junction_yq_ratio": 0.0,
+          "share_end_y": 0.0005,
+          "share_start_q": 0.0147,
+          "immediate_repeat_share": 0.0001
+        },
+        {
+          "tokens": 39017,
+          "types": 8229,
+          "ttr": 0.2109,
+          "mattr_500": 0.5348,
+          "hapax_share_of_types": 0.6031,
+          "zipf_slope_top1000": -0.956,
+          "mean_word_glyphs": 5.122,
+          "word_len_entropy_bits": 3.4497,
+          "word_entropy_bits": 10.1239,
+          "word_cond_entropy_bits_H(w|prev)": 3.8443,
+          "glyph_entropy_bits": 4.0166,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.0806,
+          "junction_yq_ratio": 3.779,
+          "share_end_y": 0.0035,
+          "share_start_q": 0.04,
+          "immediate_repeat_share": 0.0002
+        },
+        {
+          "tokens": 39017,
+          "types": 7674,
+          "ttr": 0.1967,
+          "mattr_500": 0.5414,
+          "hapax_share_of_types": 0.5641,
+          "zipf_slope_top1000": -0.907,
+          "mean_word_glyphs": 5.154,
+          "word_len_entropy_bits": 3.4561,
+          "word_entropy_bits": 10.174,
+          "word_cond_entropy_bits_H(w|prev)": 4.0178,
+          "glyph_entropy_bits": 3.9928,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.1193,
+          "junction_yq_ratio": 0.0,
+          "share_end_y": 0.0018,
+          "share_start_q": 0.0138,
+          "immediate_repeat_share": 0.0004
+        }
+      ],
+      "stats": {
+        "ttr": {
+          "mean": 0.2119,
+          "sd": 0.0184,
+          "zl": 0.2143,
+          "z_zl": 0.13
+        },
+        "mattr_500": {
+          "mean": 0.5608,
+          "sd": 0.0288,
+          "zl": 0.6158,
+          "z_zl": 1.91
+        },
+        "hapax_share_of_types": {
+          "mean": 0.595,
+          "sd": 0.0228,
+          "zl": 0.7012,
+          "z_zl": 4.65
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.929,
+          "sd": 0.0175,
+          "zl": -1.019,
+          "z_zl": -5.14
+        },
+        "mean_word_glyphs": {
+          "mean": 5.1572,
+          "sd": 0.1108,
+          "zl": 4.483,
+          "z_zl": -6.09
+        },
+        "word_len_entropy_bits": {
+          "mean": 3.4623,
+          "sd": 0.0345,
+          "zl": 2.783,
+          "z_zl": -19.7
+        },
+        "word_entropy_bits": {
+          "mean": 10.2266,
+          "sd": 0.1393,
+          "zl": 10.4424,
+          "z_zl": 1.55
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 4.0059,
+          "sd": 0.0959,
+          "zl": 4.3963,
+          "z_zl": 4.07
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9899,
+          "sd": 0.0191,
+          "zl": 3.909,
+          "z_zl": -4.23
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 3.0824,
+          "sd": 0.0292,
+          "zl": 2.2715,
+          "z_zl": -27.76
+        },
+        "junction_yq_ratio": {
+          "mean": 0.7558,
+          "sd": 1.69,
+          "zl": 1.793,
+          "z_zl": 0.61
+        },
+        "share_end_y": {
+          "mean": 0.0017,
+          "sd": 0.0012,
+          "zl": 0.4035,
+          "z_zl": 347.75
+        },
+        "share_start_q": {
+          "mean": 0.0203,
+          "sd": 0.0111,
+          "zl": 0.1444,
+          "z_zl": 11.21
+        },
+        "immediate_repeat_share": {
+          "mean": 0.0003,
+          "sd": 0.0001,
+          "zl": 0.0089,
+          "z_zl": 64.4
+        }
+      }
+    }
+  }
+}

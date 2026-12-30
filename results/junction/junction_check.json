@@ -1,0 +1,517 @@
+{
+  "ZL3b-n.txt": {
+    "loci": 5385,
+    "within_line": {
+      "pairs": 33632,
+      "yq_observed": 3513,
+      "yq_expected": 1959.3,
+      "ratio": 1.793
+    },
+    "across_line_same_page": {
+      "pairs": 5158,
+      "yq_observed": 214,
+      "yq_expected": 216.9,
+      "ratio": 0.986
+    },
+    "conditional_within_line": {
+      "n_y": 13570,
+      "p_q_given_y": 0.2589,
+      "p_q_given_other": 0.0669,
+      "ratio": 3.867
+    },
+    "conditional_across_line": {
+      "n_y": 2057,
+      "p_q_given_y": 0.104,
+      "p_q_given_other": 0.1064,
+      "ratio": 0.978
+    },
+    "currier_A_within_line": {
+      "pairs": 9798,
+      "yq_observed": 450,
+      "yq_expected": 284.4,
+      "ratio": 1.582
+    },
+    "currier_A_across_line": {
+      "pairs": 1707,
+      "yq_observed": 68,
+      "yq_expected": 73.7,
+      "ratio": 0.922
+    },
+    "currier_A_conditional_within_line": {
+      "n_y": 3076,
+      "p_q_given_y": 0.1463,
+      "p_q_given_other": 0.0678,
+      "ratio": 2.157
+    },
+    "currier_B_within_line": {
+      "pairs": 21256,
+      "yq_observed": 3020,
+      "yq_expected": 1741.2,
+      "ratio": 1.734
+    },
+    "currier_B_across_line": {
+      "pairs": 2726,
+      "yq_observed": 142,
+      "yq_expected": 134.2,
+      "ratio": 1.058
+    },
+    "currier_B_conditional_within_line": {
+      "n_y": 9549,
+      "p_q_given_y": 0.3163,
+      "p_q_given_other": 0.0731,
+      "ratio": 4.325
+    }
+  },
+  "IT2a-n.txt": {
+    "loci": 5215,
+    "within_line": {
+      "pairs": 32679,
+      "yq_observed": 3494,
+      "yq_expected": 1976.1,
+      "ratio": 1.768
+    },
+    "across_line_same_page": {
+      "pairs": 4982,
+      "yq_observed": 217,
+      "yq_expected": 216.4,
+      "ratio": 1.003
+    },
+    "conditional_within_line": {
+      "n_y": 13337,
+      "p_q_given_y": 0.262,
+      "p_q_given_other": 0.0697,
+      "ratio": 3.759
+    },
+    "conditional_across_line": {
+      "n_y": 1975,
+      "p_q_given_y": 0.1099,
+      "p_q_given_other": 0.1094,
+      "ratio": 1.004
+    },
+    "currier_A_within_line": {
+      "pairs": 9596,
+      "yq_observed": 443,
+      "yq_expected": 286.4,
+      "ratio": 1.547
+    },
+    "currier_A_across_line": {
+      "pairs": 1695,
+      "yq_observed": 71,
+      "yq_expected": 75.0,
+      "ratio": 0.947
+    },
+    "currier_A_conditional_within_line": {
+      "n_y": 3030,
+      "p_q_given_y": 0.1462,
+      "p_q_given_other": 0.0707,
+      "ratio": 2.069
+    },
+    "currier_B_within_line": {
+      "pairs": 20556,
+      "yq_observed": 3009,
+      "yq_expected": 1764.6,
+      "ratio": 1.705
+    },
+    "currier_B_across_line": {
+      "pairs": 2564,
+      "yq_observed": 142,
+      "yq_expected": 133.7,
+      "ratio": 1.062
+    },
+    "currier_B_conditional_within_line": {
+      "n_y": 9395,
+      "p_q_given_y": 0.3203,
+      "p_q_given_other": 0.0763,
+      "ratio": 4.196
+    }
+  },
+  "IT_ivtff_1a.txt": {
+    "loci": 5215,
+    "within_line": {
+      "pairs": 32679,
+      "yq_observed": 3494,
+      "yq_expected": 1976.1,
+      "ratio": 1.768
+    },
+    "across_line_same_page": {
+      "pairs": 4982,
+      "yq_observed": 217,
+      "yq_expected": 216.4,
+      "ratio": 1.003
+    },
+    "conditional_within_line": {
+      "n_y": 13337,
+      "p_q_given_y": 0.262,
+      "p_q_given_other": 0.0697,
+      "ratio": 3.759
+    },
+    "conditional_across_line": {
+      "n_y": 1975,
+      "p_q_given_y": 0.1099,
+      "p_q_given_other": 0.1094,
+      "ratio": 1.004
+    },
+    "currier_A_within_line": {
+      "pairs": 9596,
+      "yq_observed": 443,
+      "yq_expected": 286.4,
+      "ratio": 1.547
+    },
+    "currier_A_across_line": {
+      "pairs": 1695,
+      "yq_observed": 71,
+      "yq_expected": 75.0,
+      "ratio": 0.947
+    },
+    "currier_A_conditional_within_line": {
+      "n_y": 3030,
+      "p_q_given_y": 0.1462,
+      "p_q_given_other": 0.0707,
+      "ratio": 2.069
+    },
+    "currier_B_within_line": {
+      "pairs": 20556,
+      "yq_observed": 3009,
+      "yq_expected": 1764.6,
+      "ratio": 1.705
+    },
+    "currier_B_across_line": {
+      "pairs": 2564,
+      "yq_observed": 142,
+      "yq_expected": 133.7,
+      "ratio": 1.062
+    },
+    "currier_B_conditional_within_line": {
+      "n_y": 9395,
+      "p_q_given_y": 0.3203,
+      "p_q_given_other": 0.0763,
+      "ratio": 4.196
+    }
+  },
+  "RF1b-e.txt": {
+    "loci": 5385,
+    "within_line": {
+      "pairs": 33130,
+      "yq_observed": 3419,
+      "yq_expected": 1910.5,
+      "ratio": 1.79
+    },
+    "across_line_same_page": {
+      "pairs": 5158,
+      "yq_observed": 213,
+      "yq_expected": 215.1,
+      "ratio": 0.99
+    },
+    "conditional_within_line": {
+      "n_y": 13053,
+      "p_q_given_y": 0.2619,
+      "p_q_given_other": 0.0712,
+      "ratio": 3.677
+    },
+    "conditional_across_line": {
+      "n_y": 2036,
+      "p_q_given_y": 0.1046,
+      "p_q_given_other": 0.1063,
+      "ratio": 0.984
+    },
+    "currier_A_within_line": {
+      "pairs": 9540,
+      "yq_observed": 443,
+      "yq_expected": 281.0,
+      "ratio": 1.577
+    },
+    "currier_A_across_line": {
+      "pairs": 1707,
+      "yq_observed": 68,
+      "yq_expected": 73.7,
+      "ratio": 0.922
+    },
+    "currier_A_conditional_within_line": {
+      "n_y": 2965,
+      "p_q_given_y": 0.1494,
+      "p_q_given_other": 0.0701,
+      "ratio": 2.131
+    },
+    "currier_B_within_line": {
+      "pairs": 21116,
+      "yq_observed": 2934,
+      "yq_expected": 1683.4,
+      "ratio": 1.743
+    },
+    "currier_B_across_line": {
+      "pairs": 2726,
+      "yq_observed": 141,
+      "yq_expected": 132.5,
+      "ratio": 1.064
+    },
+    "currier_B_conditional_within_line": {
+      "n_y": 9178,
+      "p_q_given_y": 0.3197,
+      "p_q_given_other": 0.0787,
+      "ratio": 4.064
+    }
+  },
+  "VT0e-n.txt": {
+    "loci": 5207,
+    "within_line": {
+      "pairs": 32679,
+      "yq_observed": 3494,
+      "yq_expected": 1976.7,
+      "ratio": 1.768
+    },
+    "across_line_same_page": {
+      "pairs": 4982,
+      "yq_observed": 218,
+      "yq_expected": 216.6,
+      "ratio": 1.007
+    },
+    "conditional_within_line": {
+      "n_y": 13341,
+      "p_q_given_y": 0.2619,
+      "p_q_given_other": 0.0697,
+      "ratio": 3.757
+    },
+    "conditional_across_line": {
+      "n_y": 1976,
+      "p_q_given_y": 0.1103,
+      "p_q_given_other": 0.1091,
+      "ratio": 1.011
+    },
+    "currier_A_within_line": {
+      "pairs": 9596,
+      "yq_observed": 443,
+      "yq_expected": 286.7,
+      "ratio": 1.545
+    },
+    "currier_A_across_line": {
+      "pairs": 1695,
+      "yq_observed": 71,
+      "yq_expected": 75.0,
+      "ratio": 0.947
+    },
+    "currier_A_conditional_within_line": {
+      "n_y": 3033,
+      "p_q_given_y": 0.1461,
+      "p_q_given_other": 0.0707,
+      "ratio": 2.066
+    },
+    "currier_B_within_line": {
+      "pairs": 20556,
+      "yq_observed": 3009,
+      "yq_expected": 1764.6,
+      "ratio": 1.705
+    },
+    "currier_B_across_line": {
+      "pairs": 2564,
+      "yq_observed": 142,
+      "yq_expected": 133.7,
+      "ratio": 1.062
+    },
+    "currier_B_conditional_within_line": {
+      "n_y": 9395,
+      "p_q_given_y": 0.3203,
+      "p_q_given_other": 0.0763,
+      "ratio": 4.196
+    }
+  },
+  "CD2a-n.txt": {
+    "loci": 2196,
+    "within_line": {
+      "pairs": 0
+    },
+    "across_line_same_page": {
+      "pairs": 0
+    },
+    "conditional_within_line": {
+      "n_y": 0,
+      "ratio": null
+    },
+    "conditional_across_line": {
+      "n_y": 0,
+      "ratio": null
+    },
+    "currier_A_within_line": {
+      "pairs": 0
+    },
+    "currier_A_across_line": {
+      "pairs": 0
+    },
+    "currier_A_conditional_within_line": {
+      "n_y": 0,
+      "ratio": null
+    },
+    "currier_B_within_line": {
+      "pairs": 0
+    },
+    "currier_B_across_line": {
+      "pairs": 0
+    },
+    "currier_B_conditional_within_line": {
+      "n_y": 0,
+      "ratio": null
+    }
+  },
+  "FG2a-n.txt": {
+    "loci": 4060,
+    "within_line": {
+      "pairs": 0
+    },
+    "across_line_same_page": {
+      "pairs": 0
+    },
+    "conditional_within_line": {
+      "n_y": 0,
+      "ratio": null
+    },
+    "conditional_across_line": {
+      "n_y": 0,
+      "ratio": null
+    },
+    "currier_A_within_line": {
+      "pairs": 0
+    },
+    "currier_A_across_line": {
+      "pairs": 0
+    },
+    "currier_A_conditional_within_line": {
+      "n_y": 0,
+      "ratio": null
+    },
+    "currier_B_within_line": {
+      "pairs": 0
+    },
+    "currier_B_across_line": {
+      "pairs": 0
+    },
+    "currier_B_conditional_within_line": {
+      "n_y": 0,
+      "ratio": null
+    }
+  },
+  "GC2a-n.txt": {
+    "loci": 5367,
+    "within_line": {
+      "pairs": 32706,
+      "yq_observed": 0,
+      "yq_expected": 0.0,
+      "ratio": null
+    },
+    "across_line_same_page": {
+      "pairs": 5105,
+      "yq_observed": 0,
+      "yq_expected": 0.0,
+      "ratio": null
+    },
+    "conditional_within_line": {
+      "n_y": 4984,
+      "p_q_given_y": 0.0,
+      "p_q_given_other": 0.0,
+      "ratio": null
+    },
+    "conditional_across_line": {
+      "n_y": 474,
+      "p_q_given_y": 0.0,
+      "p_q_given_other": 0.0,
+      "ratio": null
+    },
+    "currier_A_within_line": {
+      "pairs": 9139,
+      "yq_observed": 0,
+      "yq_expected": 0.0,
+      "ratio": null
+    },
+    "currier_A_across_line": {
+      "pairs": 1697,
+      "yq_observed": 0,
+      "yq_expected": 0.0,
+      "ratio": null
+    },
+    "currier_A_conditional_within_line": {
+      "n_y": 1616,
+      "p_q_given_y": 0.0,
+      "p_q_given_other": 0.0,
+      "ratio": null
+    },
+    "currier_B_within_line": {
+      "pairs": 21124,
+      "yq_observed": 0,
+      "yq_expected": 0.0,
+      "ratio": null
+    },
+    "currier_B_across_line": {
+      "pairs": 2692,
+      "yq_observed": 0,
+      "yq_expected": 0.0,
+      "ratio": null
+    },
+    "currier_B_conditional_within_line": {
+      "n_y": 3013,
+      "p_q_given_y": 0.0,
+      "p_q_given_other": 0.0,
+      "ratio": null
+    }
+  },
+  "LSI_ivtff_0d.txt": {
+    "loci": 17344,
+    "within_line": {
+      "pairs": 104636,
+      "yq_observed": 11524,
+      "yq_expected": 6469.4,
+      "ratio": 1.781
+    },
+    "across_line_same_page": {
+      "pairs": 17037,
+      "yq_observed": 755,
+      "yq_expected": 753.4,
+      "ratio": 1.002
+    },
+    "conditional_within_line": {
+      "n_y": 43194,
+      "p_q_given_y": 0.2668,
+      "p_q_given_other": 0.0675,
+      "ratio": 3.952
+    },
+    "conditional_across_line": {
+      "n_y": 6784,
+      "p_q_given_y": 0.1113,
+      "p_q_given_other": 0.1109,
+      "ratio": 1.004
+    },
+    "currier_A_within_line": {
+      "pairs": 31052,
+      "yq_observed": 1393,
+      "yq_expected": 894.7,
+      "ratio": 1.557
+    },
+    "currier_A_across_line": {
+      "pairs": 5927,
+      "yq_observed": 222,
+      "yq_expected": 243.5,
+      "ratio": 0.912
+    },
+    "currier_A_conditional_within_line": {
+      "n_y": 9793,
+      "p_q_given_y": 0.1422,
+      "p_q_given_other": 0.0679,
+      "ratio": 2.094
+    },
+    "currier_B_within_line": {
+      "pairs": 66544,
+      "yq_observed": 10001,
+      "yq_expected": 5844.7,
+      "ratio": 1.711
+    },
+    "currier_B_across_line": {
+      "pairs": 8782,
+      "yq_observed": 516,
+      "yq_expected": 492.6,
+      "ratio": 1.048
+    },
+    "currier_B_conditional_within_line": {
+      "n_y": 30875,
+      "p_q_given_y": 0.3239,
+      "p_q_given_other": 0.0728,
+      "ratio": 4.451
+    }
+  }
+}
