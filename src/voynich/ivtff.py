@@ -47,15 +47,20 @@ def _strip_markup(text: str, variant: int = 0) -> str:
     t = re.sub(r"<@[A-Z]=[^>]*>", "", t)     # теги переменных (обрабатываются отдельно)
     t = t.replace("<%>", "").replace("<$>", "")
     t = t.replace("<->", ".").replace("<~>", ".")
-    t = re.sub(r"\[([^\]:]*)(?::[^\]]*)?\]", lambda m: m.group(1), t)  # [a:b] -> a; [:y] -> ""
+    def _pick(m: re.Match) -> str:
+        opts = m.group(1).split(":")
+        return opts[variant] if variant < len(opts) else opts[0]
+    t = re.sub(r"\[([^\]]*)\]", _pick, t)  # [a:b] -> a (variant=0); variant=1 -> b; [:y] -> "" (первый)
     t = re.sub(r"\{([^}]*)\}", r"\1", t)     # {ct} -> ct
     t = re.sub(r"\s+", "", t)
     t = t.replace("/", "")                   # перенос строки склеиваем
     return t
 
 
-def load_ivtff(path: str | Path) -> list[Locus]:
-    """Читает IVTFF-файл и возвращает список локусов в порядке файла."""
+def load_ivtff(path: str | Path, variant: int = 0) -> list[Locus]:
+    """Читает IVTFF-файл и возвращает список локусов в порядке файла.
+
+    variant: какой вариант чтения [a:b:c] брать (0 — первый, самый вероятный; 1 — второй; ...)."""
     path = Path(path)
     loci: list[Locus] = []
     page_vars: dict[str, dict[str, str]] = {}
@@ -88,7 +93,7 @@ def load_ivtff(path: str | Path) -> list[Locus]:
         for var, val in TAG_RE.findall(body):
             cur = dict(cur)
             cur[var] = val
-        text = _strip_markup(body)
+        text = _strip_markup(body, variant)
         loci.append(
             Locus(
                 page=page,
