@@ -15,6 +15,7 @@
 - `scripts/fetch_data.py` — загрузка транскрипций с проверкой хэшей.
 - `scripts/baseline.py` — базовые статистики, результаты в `results/baseline/`.
 - `scripts/section_analysis.py` — разделы рукописи (тег `$I`) × Currier, прогноз по разделам; результаты в `results/sections/`.
+- `scripts/section_model.py` — цепь с параметрами по разделам, проверка на отложенных страницах; результаты в `results/sections/`.
 - `tests/` — тесты парсера (`pytest`).
 
 ## Быстрый старт

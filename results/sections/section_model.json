@@ -1,0 +1,1514 @@
+{
+  "A:H": {
+    "section_name": "гербарий",
+    "currier": "A",
+    "orders": {
+      "k2": {
+        "tokens_test_per_half": 4031,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.033,
+            "sd": 0.029
+          },
+          "ttr": {
+            "mean": 0.3809,
+            "sd": 0.0011
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7258,
+            "sd": 0.0029
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.5411,
+            "sd": 0.007
+          },
+          "cond_yq_ratio": {
+            "mean": 2.023,
+            "sd": 0.012
+          },
+          "junction_yq_ratio": {
+            "mean": 1.5295,
+            "sd": 0.0155
+          },
+          "vocab_reuse": {
+            "mean": 0.7231,
+            "sd": 0.0029
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.0248,
+            "sd": 0.0299
+          },
+          "ttr": {
+            "mean": 0.3566,
+            "sd": 0.0073
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7076,
+            "sd": 0.0085
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.7469,
+            "sd": 0.0522
+          },
+          "cond_yq_ratio": {
+            "mean": 2.0197,
+            "sd": 0.2234
+          },
+          "junction_yq_ratio": {
+            "mean": 1.5237,
+            "sd": 0.0869
+          },
+          "vocab_reuse": {
+            "mean": 0.7592,
+            "sd": 0.0084
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.5365,
+            "sd": 0.0284
+          },
+          "ttr": {
+            "mean": 0.3851,
+            "sd": 0.0069
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7444,
+            "sd": 0.0138
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.7303,
+            "sd": 0.0535
+          },
+          "cond_yq_ratio": {
+            "mean": 2.4617,
+            "sd": 0.3079
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6912,
+            "sd": 0.0854
+          },
+          "vocab_reuse": {
+            "mean": 0.641,
+            "sd": 0.0107
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.5668,
+            "sd": 0.0366
+          },
+          "ttr": {
+            "mean": 0.3856,
+            "sd": 0.0071
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7456,
+            "sd": 0.0038
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.7028,
+            "sd": 0.029
+          },
+          "cond_yq_ratio": {
+            "mean": 2.4918,
+            "sd": 0.2154
+          },
+          "junction_yq_ratio": {
+            "mean": 1.693,
+            "sd": 0.0603
+          },
+          "vocab_reuse": {
+            "mean": 0.641,
+            "sd": 0.014
+          }
+        }
+      },
+      "k3": {
+        "tokens_test_per_half": 4031,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.033,
+            "sd": 0.029
+          },
+          "ttr": {
+            "mean": 0.3809,
+            "sd": 0.0011
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7258,
+            "sd": 0.0029
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.5411,
+            "sd": 0.007
+          },
+          "cond_yq_ratio": {
+            "mean": 2.023,
+            "sd": 0.012
+          },
+          "junction_yq_ratio": {
+            "mean": 1.5295,
+            "sd": 0.0155
+          },
+          "vocab_reuse": {
+            "mean": 0.7231,
+            "sd": 0.0029
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.0357,
+            "sd": 0.0462
+          },
+          "ttr": {
+            "mean": 0.3286,
+            "sd": 0.0059
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6305,
+            "sd": 0.0082
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.7585,
+            "sd": 0.0565
+          },
+          "cond_yq_ratio": {
+            "mean": 2.0467,
+            "sd": 0.2203
+          },
+          "junction_yq_ratio": {
+            "mean": 1.534,
+            "sd": 0.0939
+          },
+          "vocab_reuse": {
+            "mean": 0.8361,
+            "sd": 0.0039
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.5672,
+            "sd": 0.0089
+          },
+          "ttr": {
+            "mean": 0.345,
+            "sd": 0.0044
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6319,
+            "sd": 0.0044
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.7804,
+            "sd": 0.0231
+          },
+          "cond_yq_ratio": {
+            "mean": 2.4667,
+            "sd": 0.1598
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6808,
+            "sd": 0.06
+          },
+          "vocab_reuse": {
+            "mean": 0.6349,
+            "sd": 0.009
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.5497,
+            "sd": 0.0252
+          },
+          "ttr": {
+            "mean": 0.3403,
+            "sd": 0.0063
+          },
+          "hapax_share_of_types": {
+            "mean": 0.647,
+            "sd": 0.0147
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.8226,
+            "sd": 0.0424
+          },
+          "cond_yq_ratio": {
+            "mean": 2.5775,
+            "sd": 0.2064
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7263,
+            "sd": 0.0688
+          },
+          "vocab_reuse": {
+            "mean": 0.6404,
+            "sd": 0.0118
+          }
+        }
+      }
+    }
+  },
+  "A:P": {
+    "section_name": "фармация",
+    "currier": "A",
+    "orders": {
+      "k2": {
+        "tokens_test_per_half": 1294,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.5625,
+            "sd": 0.1245
+          },
+          "ttr": {
+            "mean": 0.5253,
+            "sd": 0.0001
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7676,
+            "sd": 0.0039
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.7642,
+            "sd": 0.0034
+          },
+          "cond_yq_ratio": {
+            "mean": 2.4975,
+            "sd": 0.0095
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7005,
+            "sd": 0.0345
+          },
+          "vocab_reuse": {
+            "mean": 0.5856,
+            "sd": 0.0048
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.5725,
+            "sd": 0.1435
+          },
+          "ttr": {
+            "mean": 0.4998,
+            "sd": 0.0072
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7532,
+            "sd": 0.0112
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.8109,
+            "sd": 0.0617
+          },
+          "cond_yq_ratio": {
+            "mean": 2.5837,
+            "sd": 0.2834
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7242,
+            "sd": 0.0765
+          },
+          "vocab_reuse": {
+            "mean": 0.6406,
+            "sd": 0.0113
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.0057,
+            "sd": 0.0634
+          },
+          "ttr": {
+            "mean": 0.4944,
+            "sd": 0.0078
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7466,
+            "sd": 0.0085
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.7813,
+            "sd": 0.0215
+          },
+          "cond_yq_ratio": {
+            "mean": 2.2987,
+            "sd": 0.1528
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6368,
+            "sd": 0.0631
+          },
+          "vocab_reuse": {
+            "mean": 0.5391,
+            "sd": 0.0136
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.0605,
+            "sd": 0.1125
+          },
+          "ttr": {
+            "mean": 0.473,
+            "sd": 0.0173
+          },
+          "hapax_share_of_types": {
+            "mean": 0.725,
+            "sd": 0.0183
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.8703,
+            "sd": 0.0814
+          },
+          "cond_yq_ratio": {
+            "mean": 2.1942,
+            "sd": 0.8494
+          },
+          "junction_yq_ratio": {
+            "mean": 1.5437,
+            "sd": 0.3321
+          },
+          "vocab_reuse": {
+            "mean": 0.5186,
+            "sd": 0.0054
+          }
+        }
+      },
+      "k3": {
+        "tokens_test_per_half": 1294,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.5625,
+            "sd": 0.1245
+          },
+          "ttr": {
+            "mean": 0.5253,
+            "sd": 0.0001
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7676,
+            "sd": 0.0039
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.7642,
+            "sd": 0.0034
+          },
+          "cond_yq_ratio": {
+            "mean": 2.4975,
+            "sd": 0.0095
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7005,
+            "sd": 0.0345
+          },
+          "vocab_reuse": {
+            "mean": 0.5856,
+            "sd": 0.0048
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.5645,
+            "sd": 0.1344
+          },
+          "ttr": {
+            "mean": 0.4544,
+            "sd": 0.0111
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6675,
+            "sd": 0.0095
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.9014,
+            "sd": 0.0461
+          },
+          "cond_yq_ratio": {
+            "mean": 2.7398,
+            "sd": 0.3794
+          },
+          "junction_yq_ratio": {
+            "mean": 1.775,
+            "sd": 0.1378
+          },
+          "vocab_reuse": {
+            "mean": 0.758,
+            "sd": 0.0103
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.0395,
+            "sd": 0.0358
+          },
+          "ttr": {
+            "mean": 0.4863,
+            "sd": 0.0077
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7219,
+            "sd": 0.0054
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.7554,
+            "sd": 0.0445
+          },
+          "cond_yq_ratio": {
+            "mean": 1.8722,
+            "sd": 0.2903
+          },
+          "junction_yq_ratio": {
+            "mean": 1.4488,
+            "sd": 0.1195
+          },
+          "vocab_reuse": {
+            "mean": 0.5272,
+            "sd": 0.0096
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.0498,
+            "sd": 0.0804
+          },
+          "ttr": {
+            "mean": 0.4419,
+            "sd": 0.0155
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6307,
+            "sd": 0.0254
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.8966,
+            "sd": 0.1105
+          },
+          "cond_yq_ratio": {
+            "mean": 2.2152,
+            "sd": 0.6356
+          },
+          "junction_yq_ratio": {
+            "mean": 1.571,
+            "sd": 0.2648
+          },
+          "vocab_reuse": {
+            "mean": 0.5211,
+            "sd": 0.0178
+          }
+        }
+      }
+    }
+  },
+  "B:B": {
+    "section_name": "биология",
+    "currier": "B",
+    "orders": {
+      "k2": {
+        "tokens_test_per_half": 3193,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.5405,
+            "sd": 0.0055
+          },
+          "ttr": {
+            "mean": 0.2895,
+            "sd": 0.0093
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6803,
+            "sd": 0.0091
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 3.0773,
+            "sd": 0.0946
+          },
+          "cond_yq_ratio": {
+            "mean": 5.9285,
+            "sd": 0.3005
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6325,
+            "sd": 0.0105
+          },
+          "vocab_reuse": {
+            "mean": 0.7966,
+            "sd": 0.0001
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.5677,
+            "sd": 0.0178
+          },
+          "ttr": {
+            "mean": 0.2893,
+            "sd": 0.0039
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6702,
+            "sd": 0.0101
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 3.0831,
+            "sd": 0.0401
+          },
+          "cond_yq_ratio": {
+            "mean": 5.8653,
+            "sd": 0.6116
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6305,
+            "sd": 0.0162
+          },
+          "vocab_reuse": {
+            "mean": 0.8117,
+            "sd": 0.0072
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.6413,
+            "sd": 0.0373
+          },
+          "ttr": {
+            "mean": 0.4084,
+            "sd": 0.0067
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7285,
+            "sd": 0.0048
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.399,
+            "sd": 0.0485
+          },
+          "cond_yq_ratio": {
+            "mean": 3.8762,
+            "sd": 0.4716
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7373,
+            "sd": 0.0602
+          },
+          "vocab_reuse": {
+            "mean": 0.6223,
+            "sd": 0.0079
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.6443,
+            "sd": 0.0699
+          },
+          "ttr": {
+            "mean": 0.3965,
+            "sd": 0.0124
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7117,
+            "sd": 0.0093
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.4297,
+            "sd": 0.0876
+          },
+          "cond_yq_ratio": {
+            "mean": 3.582,
+            "sd": 0.7368
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7188,
+            "sd": 0.1272
+          },
+          "vocab_reuse": {
+            "mean": 0.6158,
+            "sd": 0.0137
+          }
+        }
+      },
+      "k3": {
+        "tokens_test_per_half": 3193,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.5405,
+            "sd": 0.0055
+          },
+          "ttr": {
+            "mean": 0.2895,
+            "sd": 0.0093
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6803,
+            "sd": 0.0091
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 3.0773,
+            "sd": 0.0946
+          },
+          "cond_yq_ratio": {
+            "mean": 5.9285,
+            "sd": 0.3005
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6325,
+            "sd": 0.0105
+          },
+          "vocab_reuse": {
+            "mean": 0.7966,
+            "sd": 0.0001
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.5438,
+            "sd": 0.0239
+          },
+          "ttr": {
+            "mean": 0.256,
+            "sd": 0.0033
+          },
+          "hapax_share_of_types": {
+            "mean": 0.582,
+            "sd": 0.0073
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 3.1657,
+            "sd": 0.0357
+          },
+          "cond_yq_ratio": {
+            "mean": 5.9712,
+            "sd": 0.7737
+          },
+          "junction_yq_ratio": {
+            "mean": 1.637,
+            "sd": 0.0321
+          },
+          "vocab_reuse": {
+            "mean": 0.8844,
+            "sd": 0.0091
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.651,
+            "sd": 0.0157
+          },
+          "ttr": {
+            "mean": 0.3986,
+            "sd": 0.0143
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6993,
+            "sd": 0.0195
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.3454,
+            "sd": 0.0598
+          },
+          "cond_yq_ratio": {
+            "mean": 3.7912,
+            "sd": 0.2118
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7257,
+            "sd": 0.0491
+          },
+          "vocab_reuse": {
+            "mean": 0.6233,
+            "sd": 0.0151
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.6355,
+            "sd": 0.0708
+          },
+          "ttr": {
+            "mean": 0.3642,
+            "sd": 0.0096
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6236,
+            "sd": 0.0083
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.4456,
+            "sd": 0.0685
+          },
+          "cond_yq_ratio": {
+            "mean": 3.6465,
+            "sd": 0.681
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7288,
+            "sd": 0.1195
+          },
+          "vocab_reuse": {
+            "mean": 0.6186,
+            "sd": 0.0161
+          }
+        }
+      }
+    }
+  },
+  "B:H": {
+    "section_name": "гербарий",
+    "currier": "B",
+    "orders": {
+      "k2": {
+        "tokens_test_per_half": 1738,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.3815,
+            "sd": 0.0305
+          },
+          "ttr": {
+            "mean": 0.4643,
+            "sd": 0.0122
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7348,
+            "sd": 0.0059
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.8837,
+            "sd": 0.0433
+          },
+          "cond_yq_ratio": {
+            "mean": 2.661,
+            "sd": 0.314
+          },
+          "junction_yq_ratio": {
+            "mean": 1.4985,
+            "sd": 0.0465
+          },
+          "vocab_reuse": {
+            "mean": 0.6505,
+            "sd": 0.012
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.3787,
+            "sd": 0.06
+          },
+          "ttr": {
+            "mean": 0.4365,
+            "sd": 0.0095
+          },
+          "hapax_share_of_types": {
+            "mean": 0.711,
+            "sd": 0.0197
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.0813,
+            "sd": 0.0449
+          },
+          "cond_yq_ratio": {
+            "mean": 2.5338,
+            "sd": 0.524
+          },
+          "junction_yq_ratio": {
+            "mean": 1.462,
+            "sd": 0.0882
+          },
+          "vocab_reuse": {
+            "mean": 0.7092,
+            "sd": 0.0101
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.6735,
+            "sd": 0.077
+          },
+          "ttr": {
+            "mean": 0.4448,
+            "sd": 0.003
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7323,
+            "sd": 0.009
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.0588,
+            "sd": 0.0527
+          },
+          "cond_yq_ratio": {
+            "mean": 5.1473,
+            "sd": 0.9478
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7998,
+            "sd": 0.0951
+          },
+          "vocab_reuse": {
+            "mean": 0.6218,
+            "sd": 0.0128
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.5652,
+            "sd": 0.1113
+          },
+          "ttr": {
+            "mean": 0.4236,
+            "sd": 0.0293
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6931,
+            "sd": 0.0132
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.1015,
+            "sd": 0.1682
+          },
+          "cond_yq_ratio": {
+            "mean": 4.6422,
+            "sd": 0.4799
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7802,
+            "sd": 0.0811
+          },
+          "vocab_reuse": {
+            "mean": 0.6246,
+            "sd": 0.0326
+          }
+        }
+      },
+      "k3": {
+        "tokens_test_per_half": 1738,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.3815,
+            "sd": 0.0305
+          },
+          "ttr": {
+            "mean": 0.4643,
+            "sd": 0.0122
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7348,
+            "sd": 0.0059
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.8837,
+            "sd": 0.0433
+          },
+          "cond_yq_ratio": {
+            "mean": 2.661,
+            "sd": 0.314
+          },
+          "junction_yq_ratio": {
+            "mean": 1.4985,
+            "sd": 0.0465
+          },
+          "vocab_reuse": {
+            "mean": 0.6505,
+            "sd": 0.012
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.3678,
+            "sd": 0.0547
+          },
+          "ttr": {
+            "mean": 0.3963,
+            "sd": 0.0095
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6105,
+            "sd": 0.0176
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.1024,
+            "sd": 0.0573
+          },
+          "cond_yq_ratio": {
+            "mean": 2.979,
+            "sd": 0.4642
+          },
+          "junction_yq_ratio": {
+            "mean": 1.5548,
+            "sd": 0.0581
+          },
+          "vocab_reuse": {
+            "mean": 0.8141,
+            "sd": 0.0045
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.6622,
+            "sd": 0.0037
+          },
+          "ttr": {
+            "mean": 0.4392,
+            "sd": 0.0026
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7039,
+            "sd": 0.0112
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.0217,
+            "sd": 0.0267
+          },
+          "cond_yq_ratio": {
+            "mean": 4.633,
+            "sd": 1.0357
+          },
+          "junction_yq_ratio": {
+            "mean": 1.708,
+            "sd": 0.0515
+          },
+          "vocab_reuse": {
+            "mean": 0.6265,
+            "sd": 0.0071
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.576,
+            "sd": 0.1075
+          },
+          "ttr": {
+            "mean": 0.3836,
+            "sd": 0.0283
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6062,
+            "sd": 0.0145
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.1548,
+            "sd": 0.1634
+          },
+          "cond_yq_ratio": {
+            "mean": 4.4295,
+            "sd": 0.8391
+          },
+          "junction_yq_ratio": {
+            "mean": 1.759,
+            "sd": 0.1242
+          },
+          "vocab_reuse": {
+            "mean": 0.6272,
+            "sd": 0.0335
+          }
+        }
+      }
+    }
+  },
+  "B:S": {
+    "section_name": "звёздчатые рецепты",
+    "currier": "B",
+    "orders": {
+      "k2": {
+        "tokens_test_per_half": 5445,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.771,
+            "sd": 0.006
+          },
+          "ttr": {
+            "mean": 0.3506,
+            "sd": 0.0051
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7042,
+            "sd": 0.0072
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.7954,
+            "sd": 0.0024
+          },
+          "cond_yq_ratio": {
+            "mean": 3.987,
+            "sd": 0.243
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7935,
+            "sd": 0.0685
+          },
+          "vocab_reuse": {
+            "mean": 0.7511,
+            "sd": 0.0146
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.7833,
+            "sd": 0.0311
+          },
+          "ttr": {
+            "mean": 0.3473,
+            "sd": 0.015
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7108,
+            "sd": 0.0081
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.8807,
+            "sd": 0.1112
+          },
+          "cond_yq_ratio": {
+            "mean": 4.0257,
+            "sd": 0.3464
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7927,
+            "sd": 0.0695
+          },
+          "vocab_reuse": {
+            "mean": 0.7529,
+            "sd": 0.0045
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.4715,
+            "sd": 0.0185
+          },
+          "ttr": {
+            "mean": 0.3016,
+            "sd": 0.0077
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7108,
+            "sd": 0.0063
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 3.1999,
+            "sd": 0.0665
+          },
+          "cond_yq_ratio": {
+            "mean": 4.8528,
+            "sd": 0.459
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6517,
+            "sd": 0.049
+          },
+          "vocab_reuse": {
+            "mean": 0.7531,
+            "sd": 0.0053
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.476,
+            "sd": 0.0245
+          },
+          "ttr": {
+            "mean": 0.292,
+            "sd": 0.0142
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6993,
+            "sd": 0.011
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 3.2624,
+            "sd": 0.1123
+          },
+          "cond_yq_ratio": {
+            "mean": 4.771,
+            "sd": 0.2971
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6823,
+            "sd": 0.0288
+          },
+          "vocab_reuse": {
+            "mean": 0.7591,
+            "sd": 0.0055
+          }
+        }
+      },
+      "k3": {
+        "tokens_test_per_half": 5445,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.771,
+            "sd": 0.006
+          },
+          "ttr": {
+            "mean": 0.3506,
+            "sd": 0.0051
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7042,
+            "sd": 0.0072
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.7954,
+            "sd": 0.0024
+          },
+          "cond_yq_ratio": {
+            "mean": 3.987,
+            "sd": 0.243
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7935,
+            "sd": 0.0685
+          },
+          "vocab_reuse": {
+            "mean": 0.7511,
+            "sd": 0.0146
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.7588,
+            "sd": 0.0296
+          },
+          "ttr": {
+            "mean": 0.3143,
+            "sd": 0.019
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6358,
+            "sd": 0.0189
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 2.9456,
+            "sd": 0.1211
+          },
+          "cond_yq_ratio": {
+            "mean": 4.1317,
+            "sd": 0.4605
+          },
+          "junction_yq_ratio": {
+            "mean": 1.8022,
+            "sd": 0.0817
+          },
+          "vocab_reuse": {
+            "mean": 0.8262,
+            "sd": 0.0057
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.4777,
+            "sd": 0.0104
+          },
+          "ttr": {
+            "mean": 0.2796,
+            "sd": 0.0072
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6545,
+            "sd": 0.0046
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 3.2187,
+            "sd": 0.0679
+          },
+          "cond_yq_ratio": {
+            "mean": 4.8135,
+            "sd": 0.2183
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6538,
+            "sd": 0.0087
+          },
+          "vocab_reuse": {
+            "mean": 0.775,
+            "sd": 0.0084
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.4717,
+            "sd": 0.0248
+          },
+          "ttr": {
+            "mean": 0.2584,
+            "sd": 0.0166
+          },
+          "hapax_share_of_types": {
+            "mean": 0.5994,
+            "sd": 0.0216
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 3.3222,
+            "sd": 0.1328
+          },
+          "cond_yq_ratio": {
+            "mean": 4.4515,
+            "sd": 0.4892
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6507,
+            "sd": 0.0334
+          },
+          "vocab_reuse": {
+            "mean": 0.7794,
+            "sd": 0.0052
+          }
+        }
+      }
+    }
+  },
+  "B:T": {
+    "section_name": "только текст",
+    "currier": "B",
+    "orders": {
+      "k2": {
+        "tokens_test_per_half": 1072,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.416,
+            "sd": 0.024
+          },
+          "ttr": {
+            "mean": 0.4936,
+            "sd": 0.0493
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7098,
+            "sd": 0.0219
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.6218,
+            "sd": 0.2491
+          },
+          "cond_yq_ratio": {
+            "mean": 3.7135,
+            "sd": 0.1485
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7165,
+            "sd": 0.0115
+          },
+          "vocab_reuse": {
+            "mean": 0.5955,
+            "sd": 0.0564
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.43,
+            "sd": 0.0864
+          },
+          "ttr": {
+            "mean": 0.4714,
+            "sd": 0.044
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6973,
+            "sd": 0.0188
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.7545,
+            "sd": 0.2413
+          },
+          "cond_yq_ratio": {
+            "mean": 3.941,
+            "sd": 0.5489
+          },
+          "junction_yq_ratio": {
+            "mean": 1.711,
+            "sd": 0.0934
+          },
+          "vocab_reuse": {
+            "mean": 0.6921,
+            "sd": 0.0435
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.5965,
+            "sd": 0.0606
+          },
+          "ttr": {
+            "mean": 0.5063,
+            "sd": 0.0058
+          },
+          "hapax_share_of_types": {
+            "mean": 0.741,
+            "sd": 0.0111
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.6384,
+            "sd": 0.0339
+          },
+          "cond_yq_ratio": {
+            "mean": 4.5203,
+            "sd": 0.3582
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7467,
+            "sd": 0.0598
+          },
+          "vocab_reuse": {
+            "mean": 0.5808,
+            "sd": 0.0077
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.5495,
+            "sd": 0.204
+          },
+          "ttr": {
+            "mean": 0.4379,
+            "sd": 0.049
+          },
+          "hapax_share_of_types": {
+            "mean": 0.6797,
+            "sd": 0.0416
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.955,
+            "sd": 0.2182
+          },
+          "cond_yq_ratio": {
+            "mean": 5.0267,
+            "sd": 1.6967
+          },
+          "junction_yq_ratio": {
+            "mean": 1.6477,
+            "sd": 0.1519
+          },
+          "vocab_reuse": {
+            "mean": 0.6112,
+            "sd": 0.045
+          }
+        }
+      },
+      "k3": {
+        "tokens_test_per_half": 1072,
+        "real": {
+          "mean_word_glyphs": {
+            "mean": 4.416,
+            "sd": 0.024
+          },
+          "ttr": {
+            "mean": 0.4936,
+            "sd": 0.0493
+          },
+          "hapax_share_of_types": {
+            "mean": 0.7098,
+            "sd": 0.0219
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.6218,
+            "sd": 0.2491
+          },
+          "cond_yq_ratio": {
+            "mean": 3.7135,
+            "sd": 0.1485
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7165,
+            "sd": 0.0115
+          },
+          "vocab_reuse": {
+            "mean": 0.5955,
+            "sd": 0.0564
+          }
+        },
+        "section_model": {
+          "mean_word_glyphs": {
+            "mean": 4.472,
+            "sd": 0.122
+          },
+          "ttr": {
+            "mean": 0.4275,
+            "sd": 0.0484
+          },
+          "hapax_share_of_types": {
+            "mean": 0.599,
+            "sd": 0.0327
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.8197,
+            "sd": 0.2181
+          },
+          "cond_yq_ratio": {
+            "mean": 3.9422,
+            "sd": 0.5953
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7052,
+            "sd": 0.0692
+          },
+          "vocab_reuse": {
+            "mean": 0.8119,
+            "sd": 0.0345
+          }
+        },
+        "pooled_other_sections": {
+          "mean_word_glyphs": {
+            "mean": 4.6278,
+            "sd": 0.0082
+          },
+          "ttr": {
+            "mean": 0.5111,
+            "sd": 0.0122
+          },
+          "hapax_share_of_types": {
+            "mean": 0.727,
+            "sd": 0.0073
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.5879,
+            "sd": 0.0295
+          },
+          "cond_yq_ratio": {
+            "mean": 4.8805,
+            "sd": 0.9608
+          },
+          "junction_yq_ratio": {
+            "mean": 1.749,
+            "sd": 0.0609
+          },
+          "vocab_reuse": {
+            "mean": 0.5907,
+            "sd": 0.0104
+          }
+        },
+        "pooled_size_matched": {
+          "mean_word_glyphs": {
+            "mean": 4.5208,
+            "sd": 0.2067
+          },
+          "ttr": {
+            "mean": 0.4031,
+            "sd": 0.0526
+          },
+          "hapax_share_of_types": {
+            "mean": 0.5927,
+            "sd": 0.0415
+          },
+          "word_cond_entropy_bits_H(w|prev)": {
+            "mean": 1.9837,
+            "sd": 0.294
+          },
+          "cond_yq_ratio": {
+            "mean": 6.0213,
+            "sd": 2.6148
+          },
+          "junction_yq_ratio": {
+            "mean": 1.7252,
+            "sd": 0.17
+          },
+          "vocab_reuse": {
+            "mean": 0.6047,
+            "sd": 0.0508
+          }
+        }
+      }
+    }
+  }
+}
