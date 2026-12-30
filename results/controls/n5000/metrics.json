@@ -1,0 +1,686 @@
+{
+  "N": 5000,
+  "chunks": 20,
+  "ZL3b": {
+    "mean": {
+      "ttr": 0.3614,
+      "mattr_500": 0.6138,
+      "hapax_share_of_types": 0.7144,
+      "zipf_slope_top1000": -0.9437,
+      "mean_word_glyphs": 4.4954,
+      "word_len_entropy_bits": 2.7593,
+      "word_entropy_bits": 9.4259,
+      "word_cond_entropy_bits_H(w|prev)": 2.7147,
+      "glyph_entropy_bits": 3.8814,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.1826,
+      "cond_yq_ratio": 3.8192,
+      "junction_yq_ratio": 1.697
+    },
+    "sd": {
+      "ttr": 0.0425,
+      "mattr_500": 0.0463,
+      "hapax_share_of_types": 0.0166,
+      "zipf_slope_top1000": 0.0281,
+      "mean_word_glyphs": 0.2638,
+      "word_len_entropy_bits": 0.0507,
+      "word_entropy_bits": 0.3589,
+      "word_cond_entropy_bits_H(w|prev)": 0.2957,
+      "glyph_entropy_bits": 0.0539,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.1735,
+      "cond_yq_ratio": 1.5597,
+      "junction_yq_ratio": 0.1101
+    }
+  },
+  "controls": {
+    "naibbe_la": {
+      "description": "Naibbe поверх латыни (блоки предложений)",
+      "stats": {
+        "ttr": {
+          "mean": 0.3895,
+          "sd": 0.0057,
+          "z_zl": -4.88
+        },
+        "mattr_500": {
+          "mean": 0.6585,
+          "sd": 0.0059,
+          "z_zl": -7.61
+        },
+        "hapax_share_of_types": {
+          "mean": 0.6918,
+          "sd": 0.0088,
+          "z_zl": 2.57
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.8784,
+          "sd": 0.0067,
+          "z_zl": -9.81
+        },
+        "mean_word_glyphs": {
+          "mean": 4.8298,
+          "sd": 0.0232,
+          "z_zl": -14.43
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.6256,
+          "sd": 0.0119,
+          "z_zl": 11.27
+        },
+        "word_entropy_bits": {
+          "mean": 9.5478,
+          "sd": 0.0406,
+          "z_zl": -3.0
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 2.5163,
+          "sd": 0.0353,
+          "z_zl": 5.62
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.849,
+          "sd": 0.0042,
+          "z_zl": 7.65
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.0961,
+          "sd": 0.0125,
+          "z_zl": 6.93
+        },
+        "cond_yq_ratio": {
+          "mean": 0.9549,
+          "sd": 0.0859,
+          "z_zl": 33.35
+        },
+        "junction_yq_ratio": {
+          "mean": 0.9704,
+          "sd": 0.0541,
+          "z_zl": 13.43
+        }
+      },
+      "n_variants": 20
+    },
+    "plain_la": {
+      "description": "естественный латинский текст (буквы)",
+      "stats": {
+        "ttr": {
+          "mean": 0.3908,
+          "sd": 0.0641,
+          "z_zl": -0.46
+        },
+        "mattr_500": {
+          "mean": 0.6224,
+          "sd": 0.0656,
+          "z_zl": -0.13
+        },
+        "hapax_share_of_types": {
+          "mean": 0.6911,
+          "sd": 0.0466,
+          "z_zl": 0.5
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.8676,
+          "sd": 0.043,
+          "z_zl": -1.77
+        },
+        "mean_word_glyphs": {
+          "mean": 5.3931,
+          "sd": 0.2706,
+          "z_zl": -3.32
+        },
+        "word_len_entropy_bits": {
+          "mean": 3.3059,
+          "sd": 0.0744,
+          "z_zl": -7.35
+        },
+        "word_entropy_bits": {
+          "mean": 9.4816,
+          "sd": 0.4517,
+          "z_zl": -0.12
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 2.383,
+          "sd": 0.3052,
+          "z_zl": 1.09
+        },
+        "glyph_entropy_bits": {
+          "mean": 4.0056,
+          "sd": 0.0597,
+          "z_zl": -2.08
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 3.136,
+          "sd": 0.0328,
+          "z_zl": -29.06
+        }
+      },
+      "n_variants": 20
+    },
+    "naibbe_it": {
+      "description": "Naibbe поверх итальянского (блоки предложений)",
+      "stats": {
+        "ttr": {
+          "mean": 0.3894,
+          "sd": 0.0072,
+          "z_zl": -3.88
+        },
+        "mattr_500": {
+          "mean": 0.6616,
+          "sd": 0.0066,
+          "z_zl": -7.22
+        },
+        "hapax_share_of_types": {
+          "mean": 0.6824,
+          "sd": 0.0115,
+          "z_zl": 2.79
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.8679,
+          "sd": 0.0068,
+          "z_zl": -11.19
+        },
+        "mean_word_glyphs": {
+          "mean": 4.7823,
+          "sd": 0.0183,
+          "z_zl": -15.72
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.6998,
+          "sd": 0.0129,
+          "z_zl": 4.62
+        },
+        "word_entropy_bits": {
+          "mean": 9.5548,
+          "sd": 0.041,
+          "z_zl": -3.14
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 2.4989,
+          "sd": 0.0399,
+          "z_zl": 5.41
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.8622,
+          "sd": 0.0063,
+          "z_zl": 3.03
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.1145,
+          "sd": 0.0134,
+          "z_zl": 5.09
+        },
+        "cond_yq_ratio": {
+          "mean": 0.9528,
+          "sd": 0.0691,
+          "z_zl": 41.5
+        },
+        "junction_yq_ratio": {
+          "mean": 0.9685,
+          "sd": 0.0452,
+          "z_zl": 16.1
+        }
+      },
+      "n_variants": 20
+    },
+    "plain_it": {
+      "description": "естественный итальянский текст (буквы)",
+      "stats": {
+        "ttr": {
+          "mean": 0.3457,
+          "sd": 0.0564,
+          "z_zl": 0.28
+        },
+        "mattr_500": {
+          "mean": 0.5568,
+          "sd": 0.0536,
+          "z_zl": 1.06
+        },
+        "hapax_share_of_types": {
+          "mean": 0.6734,
+          "sd": 0.0691,
+          "z_zl": 0.59
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.8983,
+          "sd": 0.036,
+          "z_zl": -1.26
+        },
+        "mean_word_glyphs": {
+          "mean": 5.1627,
+          "sd": 0.2466,
+          "z_zl": -2.71
+        },
+        "word_len_entropy_bits": {
+          "mean": 3.4506,
+          "sd": 0.0706,
+          "z_zl": -9.79
+        },
+        "word_entropy_bits": {
+          "mean": 9.1051,
+          "sd": 0.2994,
+          "z_zl": 1.07
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 2.5779,
+          "sd": 0.0973,
+          "z_zl": 1.41
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9838,
+          "sd": 0.0272,
+          "z_zl": -3.76
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 3.0372,
+          "sd": 0.0444,
+          "z_zl": -19.26
+        },
+        "cond_yq_ratio": {
+          "mean": 0.3309,
+          "sd": 0.9267,
+          "z_zl": 3.76
+        },
+        "junction_yq_ratio": {
+          "mean": 0.3277,
+          "sd": 0.9162,
+          "z_zl": 1.49
+        }
+      },
+      "n_variants": 20
+    },
+    "shuffle_zl": {
+      "description": "слова ZL3b перемешаны",
+      "stats": {
+        "ttr": {
+          "mean": 0.3884,
+          "sd": 0.0055,
+          "z_zl": -4.93
+        },
+        "mattr_500": {
+          "mean": 0.6856,
+          "sd": 0.0062,
+          "z_zl": -11.58
+        },
+        "hapax_share_of_types": {
+          "mean": 0.7209,
+          "sd": 0.0081,
+          "z_zl": -0.8
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.9277,
+          "sd": 0.0077,
+          "z_zl": -2.07
+        },
+        "mean_word_glyphs": {
+          "mean": 4.4721,
+          "sd": 0.0196,
+          "z_zl": 1.19
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.7844,
+          "sd": 0.0148,
+          "z_zl": -1.7
+        },
+        "word_entropy_bits": {
+          "mean": 9.6774,
+          "sd": 0.0355,
+          "z_zl": -7.08
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 2.4263,
+          "sd": 0.0355,
+          "z_zl": 8.12
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9049,
+          "sd": 0.0076,
+          "z_zl": -3.12
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.2592,
+          "sd": 0.0102,
+          "z_zl": -7.54
+        },
+        "cond_yq_ratio": {
+          "mean": 1.0062,
+          "sd": 0.0761,
+          "z_zl": 36.98
+        },
+        "junction_yq_ratio": {
+          "mean": 1.0022,
+          "sd": 0.044,
+          "z_zl": 15.81
+        }
+      },
+      "n_variants": 20
+    },
+    "markov_zl (k=2, слово)": {
+      "description": "глифовая цепь 2-го порядка внутри слов",
+      "stats": {
+        "ttr": {
+          "mean": 0.3895,
+          "sd": 0.0056,
+          "z_zl": -5.03
+        },
+        "mattr_500": {
+          "mean": 0.6662,
+          "sd": 0.0052,
+          "z_zl": -10.14
+        },
+        "hapax_share_of_types": {
+          "mean": 0.7459,
+          "sd": 0.0055,
+          "z_zl": -5.74
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.9371,
+          "sd": 0.0046,
+          "z_zl": -1.44
+        },
+        "mean_word_glyphs": {
+          "mean": 4.4817,
+          "sd": 0.0279,
+          "z_zl": 0.49
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.9695,
+          "sd": 0.0179,
+          "z_zl": -11.73
+        },
+        "word_entropy_bits": {
+          "mean": 9.565,
+          "sd": 0.0417,
+          "z_zl": -3.33
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 2.52,
+          "sd": 0.0348,
+          "z_zl": 5.59
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9073,
+          "sd": 0.0087,
+          "z_zl": -2.96
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.2466,
+          "sd": 0.0112,
+          "z_zl": -5.73
+        },
+        "cond_yq_ratio": {
+          "mean": 0.9864,
+          "sd": 0.0551,
+          "z_zl": 51.38
+        },
+        "junction_yq_ratio": {
+          "mean": 0.991,
+          "sd": 0.033,
+          "z_zl": 21.39
+        }
+      },
+      "n_variants": 20
+    },
+    "rugg_zl": {
+      "description": "упрощённая решётка Кардано",
+      "stats": {
+        "ttr": {
+          "mean": 0.5667,
+          "sd": 0.0055,
+          "z_zl": -37.6
+        },
+        "mattr_500": {
+          "mean": 0.8025,
+          "sd": 0.0068,
+          "z_zl": -27.6
+        },
+        "hapax_share_of_types": {
+          "mean": 0.8146,
+          "sd": 0.0057,
+          "z_zl": -17.51
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.805,
+          "sd": 0.007,
+          "z_zl": -19.68
+        },
+        "mean_word_glyphs": {
+          "mean": 4.5854,
+          "sd": 0.016,
+          "z_zl": -5.62
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.1321,
+          "sd": 0.0177,
+          "z_zl": 35.47
+        },
+        "word_entropy_bits": {
+          "mean": 10.5763,
+          "sd": 0.0383,
+          "z_zl": -30.06
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 1.5927,
+          "sd": 0.0372,
+          "z_zl": 30.18
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9329,
+          "sd": 0.0053,
+          "z_zl": -9.72
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 3.011,
+          "sd": 0.0102,
+          "z_zl": -81.48
+        },
+        "cond_yq_ratio": {
+          "mean": 0.9975,
+          "sd": 0.0657,
+          "z_zl": 42.96
+        },
+        "junction_yq_ratio": {
+          "mean": 0.9976,
+          "sd": 0.038,
+          "z_zl": 18.4
+        }
+      },
+      "n_variants": 20
+    },
+    "copymod_zl": {
+      "description": "копирование с мутацией (калибровка на полном объёме)",
+      "stats": {
+        "ttr": {
+          "mean": 0.2817,
+          "sd": 0.0117,
+          "z_zl": 6.8
+        },
+        "mattr_500": {
+          "mean": 0.6,
+          "sd": 0.0148,
+          "z_zl": 0.94
+        },
+        "hapax_share_of_types": {
+          "mean": 0.4744,
+          "sd": 0.0098,
+          "z_zl": 24.45
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.8681,
+          "sd": 0.0288,
+          "z_zl": -2.63
+        },
+        "mean_word_glyphs": {
+          "mean": 4.0575,
+          "sd": 0.2034,
+          "z_zl": 2.15
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.8925,
+          "sd": 0.071,
+          "z_zl": -1.88
+        },
+        "word_entropy_bits": {
+          "mean": 9.5468,
+          "sd": 0.111,
+          "z_zl": -1.09
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 2.5408,
+          "sd": 0.1038,
+          "z_zl": 1.68
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.947,
+          "sd": 0.028,
+          "z_zl": -2.35
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 3.4454,
+          "sd": 0.0469,
+          "z_zl": -26.92
+        },
+        "cond_yq_ratio": {
+          "mean": 1.0228,
+          "sd": 0.3703,
+          "z_zl": 7.55
+        },
+        "junction_yq_ratio": {
+          "mean": 1.0046,
+          "sd": 0.2975,
+          "z_zl": 2.33
+        }
+      },
+      "n_variants": 20
+    },
+    "charmarkov_k2_через_пробел": {
+      "description": "символьная цепь порядка 2 через пробел",
+      "stats": {
+        "ttr": {
+          "mean": 0.3893,
+          "sd": 0.0087,
+          "z_zl": -3.2
+        },
+        "mattr_500": {
+          "mean": 0.668,
+          "sd": 0.0072,
+          "z_zl": -7.47
+        },
+        "hapax_share_of_types": {
+          "mean": 0.7449,
+          "sd": 0.0078,
+          "z_zl": -3.9
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.9373,
+          "sd": 0.0075,
+          "z_zl": -0.86
+        },
+        "mean_word_glyphs": {
+          "mean": 4.4751,
+          "sd": 0.0463,
+          "z_zl": 0.44
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.9662,
+          "sd": 0.0229,
+          "z_zl": -9.05
+        },
+        "word_entropy_bits": {
+          "mean": 9.5718,
+          "sd": 0.0564,
+          "z_zl": -2.58
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 2.5994,
+          "sd": 0.05,
+          "z_zl": 2.31
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9072,
+          "sd": 0.0072,
+          "z_zl": -3.59
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.2534,
+          "sd": 0.0139,
+          "z_zl": -5.08
+        },
+        "cond_yq_ratio": {
+          "mean": 3.8039,
+          "sd": 0.3004,
+          "z_zl": 0.05
+        },
+        "junction_yq_ratio": {
+          "mean": 1.7873,
+          "sd": 0.0487,
+          "z_zl": -1.86
+        }
+      },
+      "n_variants": 20
+    },
+    "charmarkov_k3_через_пробел": {
+      "description": "символьная цепь порядка 3 через пробел",
+      "stats": {
+        "ttr": {
+          "mean": 0.3804,
+          "sd": 0.0037,
+          "z_zl": -5.15
+        },
+        "mattr_500": {
+          "mean": 0.6802,
+          "sd": 0.0064,
+          "z_zl": -10.43
+        },
+        "hapax_share_of_types": {
+          "mean": 0.7128,
+          "sd": 0.0088,
+          "z_zl": 0.18
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.9311,
+          "sd": 0.0059,
+          "z_zl": -2.14
+        },
+        "mean_word_glyphs": {
+          "mean": 4.4741,
+          "sd": 0.033,
+          "z_zl": 0.64
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.8383,
+          "sd": 0.0154,
+          "z_zl": -5.13
+        },
+        "word_entropy_bits": {
+          "mean": 9.6371,
+          "sd": 0.0288,
+          "z_zl": -7.32
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 2.5746,
+          "sd": 0.0285,
+          "z_zl": 4.92
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9061,
+          "sd": 0.0065,
+          "z_zl": -3.78
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 2.2529,
+          "sd": 0.0115,
+          "z_zl": -6.12
+        },
+        "cond_yq_ratio": {
+          "mean": 3.8563,
+          "sd": 0.3891,
+          "z_zl": -0.1
+        },
+        "junction_yq_ratio": {
+          "mean": 1.7927,
+          "sd": 0.0594,
+          "z_zl": -1.61
+        }
+      },
+      "n_variants": 20
+    }
+  }
+}
