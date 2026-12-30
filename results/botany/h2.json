@@ -1,0 +1,9 @@
+{
+  "pages": 113,
+  "words_tested": 200,
+  "pairs": 600,
+  "significant_q05": 0,
+  "perms": 500,
+  "expected_under_null_p05": 30.0,
+  "top": []
+}
