@@ -30,7 +30,11 @@
 
 Корпусы UD — только для локального некоммерческого исследования, в git не коммитятся.
 
-## Не удалось скачать
+## Скан манускрипта Yale (Beinecke MS 408)
 
-- **Скан манускрипта Yale (Beinecke MS 408, PDF ~113 МБ).** Ни `yale.edu`, ни `release-assets.githubusercontent.com` из песочницы недоступны. Если нужен скан для анализа изображений, загрузите файл в `data/raw/beinecke-ms408-yale.pdf` вручную. Ссылка на источник: https://collections.library.yale.edu/catalog/2002046
+- Файл: `beinecke-ms408-yale.pdf`, 118 428 581 байт (~117 МБ). Больше лимита git, поэтому в репозитории не хранится.
+- Хранится как **GitHub Release** `2002046` (asset `2002046.pdf`) в AlexGalosha/AI. Размер совпадает с зеркалом lobsterflo/voynich-manuscript (тот же размер, предположительно тот же файл; хэш не сверен).
+- Загрузка: `python scripts/fetch_data.py --scan` (нужен `gh`).
+- Из песочницы скачать asset нельзя: `release-assets.githubusercontent.com` недоступен. Поэтому скан в анализе пока не используется.
+- Источник: https://collections.library.yale.edu/catalog/2002046
 - **voynich.nu напрямую** и **raw.githubusercontent.com** недоступны. Файлы берутся через `git clone` зеркал на github.com.
