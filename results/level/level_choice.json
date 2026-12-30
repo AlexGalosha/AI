@@ -1,0 +1,157 @@
+{
+  "transcriptions": [
+    {
+      "transcription": "ZL3b-n",
+      "tokens": 39017,
+      "types": 8360,
+      "ttr_full": 0.2143,
+      "mean_word_glyphs": 4.483,
+      "junction_full": 1.793,
+      "ttr_N": 0.3506,
+      "junction_N": 1.612
+    },
+    {
+      "transcription": "IT2a-n",
+      "tokens": 37886,
+      "types": 8148,
+      "ttr_full": 0.2151,
+      "mean_word_glyphs": 4.539,
+      "junction_full": 1.768,
+      "ttr_N": 0.358,
+      "junction_N": 1.566
+    },
+    {
+      "transcription": "IT_ivtff_1a",
+      "tokens": 37886,
+      "types": 8148,
+      "ttr_full": 0.2151,
+      "mean_word_glyphs": 4.539,
+      "junction_full": 1.768,
+      "ttr_N": 0.358,
+      "junction_N": 1.566
+    },
+    {
+      "transcription": "RF1b-e",
+      "tokens": 38515,
+      "types": 9578,
+      "ttr_full": 0.2487,
+      "mean_word_glyphs": 4.55,
+      "junction_full": 1.79,
+      "ttr_N": 0.3936,
+      "junction_N": 1.601
+    },
+    {
+      "transcription": "VT0e-n",
+      "tokens": 37886,
+      "types": 8078,
+      "ttr_full": 0.2132,
+      "mean_word_glyphs": 4.533,
+      "junction_full": 1.768,
+      "ttr_N": 0.3558,
+      "junction_N": 1.566
+    },
+    {
+      "transcription": "LSI_ivtff_0d",
+      "tokens": 121900,
+      "types": 14611,
+      "ttr_full": 0.1199,
+      "mean_word_glyphs": 4.643,
+      "junction_full": 1.781,
+      "ttr_N": 0.2068,
+      "junction_N": 1.498
+    }
+  ],
+  "separation": [
+    {
+      "metric": "ttr",
+      "level": "слово/лексика",
+      "z": {
+        "naibbe_la": -0.7,
+        "naibbe_it": -0.6,
+        "markov_zl (k=2, слово)": -0.7,
+        "shuffle_zl": -0.6,
+        "rugg_zl": -4.8,
+        "copymod_zl": 1.8,
+        "charmarkov_k2_через_пробел": -0.6
+      }
+    },
+    {
+      "metric": "hapax_share_of_types",
+      "level": "слово/лексика",
+      "z": {
+        "naibbe_la": 1.2,
+        "naibbe_it": 1.6,
+        "markov_zl (k=2, слово)": -1.8,
+        "shuffle_zl": -0.4,
+        "rugg_zl": -5.7,
+        "copymod_zl": 12.5,
+        "charmarkov_k2_через_пробел": -1.7
+      }
+    },
+    {
+      "metric": "mean_word_glyphs",
+      "level": "слово/лексика",
+      "z": {
+        "naibbe_la": -1.3,
+        "naibbe_it": -1.1,
+        "markov_zl (k=2, слово)": 0.1,
+        "shuffle_zl": 0.1,
+        "rugg_zl": -0.3,
+        "copymod_zl": 1.3,
+        "charmarkov_k2_через_пробел": 0.1
+      }
+    },
+    {
+      "metric": "word_cond_entropy_bits_H(w|prev)",
+      "level": "слово/лексика",
+      "z": {
+        "naibbe_la": 0.7,
+        "naibbe_it": 0.7,
+        "markov_zl (k=2, слово)": 0.7,
+        "shuffle_zl": 1.0,
+        "rugg_zl": 3.8,
+        "copymod_zl": 0.6,
+        "charmarkov_k2_через_пробел": 0.4
+      }
+    },
+    {
+      "metric": "glyph_cond_entropy_bits_H(g|prev)",
+      "level": "глиф",
+      "z": {
+        "naibbe_la": 0.5,
+        "naibbe_it": 0.4,
+        "markov_zl (k=2, слово)": -0.4,
+        "shuffle_zl": -0.4,
+        "rugg_zl": -4.8,
+        "copymod_zl": -7.0,
+        "charmarkov_k2_через_пробел": -0.4
+      }
+    },
+    {
+      "metric": "cond_yq_ratio",
+      "level": "глиф",
+      "z": {
+        "naibbe_la": 1.8,
+        "naibbe_it": 1.8,
+        "markov_zl (k=2, слово)": 1.8,
+        "shuffle_zl": 1.8,
+        "rugg_zl": 1.8,
+        "copymod_zl": 1.7,
+        "charmarkov_k2_через_пробел": 0.0
+      }
+    },
+    {
+      "metric": "junction_yq_ratio",
+      "level": "глиф",
+      "z": {
+        "naibbe_la": 5.9,
+        "naibbe_it": 6.1,
+        "markov_zl (k=2, слово)": 6.1,
+        "shuffle_zl": 5.9,
+        "rugg_zl": 6.0,
+        "copymod_zl": 2.2,
+        "charmarkov_k2_через_пробел": -0.8
+      }
+    }
+  ]
+}
