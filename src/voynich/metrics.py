@@ -71,6 +71,16 @@ def metrics(lines: Lines, glyph_fn: Callable[[str], list[str]] = glyphs_of) -> d
         yq += ea == "y" and sb == "q"
     exp_yq = end_y * start_q / pairs_n if pairs_n else 0.0
 
+    # условная версия: P(q-начало | конец y) / P(q-начало | прочие концы), внутри строки (как в S22)
+    y_next = [b for a, b in bigrams if a[-1:] == "y"]
+    o_next = [b for a, b in bigrams if a[-1:] != "y"]
+    if y_next and o_next:
+        py = sum(b[:1] == "q" for b in y_next) / len(y_next)
+        po = sum(b[:1] == "q" for b in o_next) / len(o_next)
+        cond_yq = round(py / po, 3) if po else None
+    else:
+        cond_yq = None
+
     return {
         "tokens": n,
         "types": types,
@@ -85,6 +95,7 @@ def metrics(lines: Lines, glyph_fn: Callable[[str], list[str]] = glyphs_of) -> d
         "glyph_entropy_bits": round(_entropy(gc), 4),
         "glyph_cond_entropy_bits_H(g|prev)": round(_cond_entropy(within), 4),
         "junction_yq_ratio": round(yq / exp_yq, 3) if exp_yq else None,
+        "cond_yq_ratio": cond_yq,
         "share_end_y": round(end_y / pairs_n, 4) if pairs_n else None,
         "share_start_q": round(start_q / pairs_n, 4) if pairs_n else None,
         "immediate_repeat_share": round(sum(1 for a, b in bigrams if a == b) / len(bigrams), 4) if bigrams else None,

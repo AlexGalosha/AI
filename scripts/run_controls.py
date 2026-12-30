@@ -25,6 +25,8 @@ GROUPS = {
     "naibbe_it": ("naibbe_it_{k}.txt", glyphs_of, "шифр Naibbe поверх итальянского"),
     "markov_zl": ("markov_zl_{k}.txt", glyphs_of, "цепь Маркова 2-го порядка, обученная на ZL3b"),
     "shuffle_zl": ("shuffle_zl_{k}.txt", glyphs_of, "слова ZL3b перемешаны"),
+    "rugg_zl": ("rugg_zl_{k}.txt", glyphs_of, "упрощённая решётка Кардано (Rugg), фрагменты из ZL3b"),
+    "copymod_zl": ("copymod_zl_{k}.txt", glyphs_of, "копирование с мутацией (упрощённо, Timm & Schinner)"),
     "plain_la": ("plain_la_{k}.txt", list, "естественная латынь (буквы)"),
     "plain_it": ("plain_it_{k}.txt", list, "естественный итальянский (буквы)"),
 }
@@ -34,7 +36,7 @@ FEATURES = [
     "ttr", "mattr_500", "hapax_share_of_types", "zipf_slope_top1000", "mean_word_glyphs",
     "word_len_entropy_bits", "word_entropy_bits", "word_cond_entropy_bits_H(w|prev)",
     "glyph_entropy_bits", "glyph_cond_entropy_bits_H(g|prev)",
-    "junction_yq_ratio", "share_end_y", "share_start_q", "immediate_repeat_share",
+    "junction_yq_ratio", "cond_yq_ratio", "share_end_y", "share_start_q", "immediate_repeat_share",
 ]
 
 

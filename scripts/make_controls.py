@@ -9,6 +9,8 @@
   plain_la / plain_it     — сами латинские / итальянские слова без шифра (естественный текст)
   shuffle_zl              — слова ZL3b перемешаны (та же частота слов, без порядка)
   markov_zl               — глифовая цепь 2-го порядка, обученная на ZL3b (та же «локальная» статистика)
+  rugg_zl                 — упрощённая модель решётки Кардано (фрагменты из ZL3b, без зависимостей)
+  copymod_zl              — копирование недавнего слова с мутацией (упрощённо по Timm & Schinner)
 """
 from __future__ import annotations
 
@@ -32,6 +34,8 @@ UD = ROOT / "data" / "external"
 OUT = ROOT / "data" / "generated"
 N_CHUNKS = 5
 SEED = 20261230
+# параметры copy-and-modify, выбранные калибровкой по лексике ZL3b (scripts/calibrate_copymod.py)
+COPYMOD = {"window": 1000, "p_new": 0.02, "p_exact": 0.7, "p_two": 0.95}
 
 
 def conllu_sentences(path_glob: str) -> list[str]:
@@ -111,6 +115,70 @@ def markov_words(lines_zl: list[list[str]], n_tokens: int, seed: int) -> list[li
     return rechunk(out_words, lens)
 
 
+def rugg_grille_words(lines_zl: list[list[str]], n_tokens: int, seed: int) -> list[str]:
+    """Упрощённая модель «решётки Кардано» (Rugg 2004): слово = начало + середина* + конец,
+    каждый фрагмент берётся из таблиц ZL3b; фрагменты выбираются независимо для каждого слова.
+    Это НЕ точная копия метода Rugg: порядок чтения решётки и исходная таблица не воспроизведены."""
+    rng = random.Random(seed)
+    inits, mids, fins, lens = [], [], [], []
+    for line in lines_zl:
+        for w in line:
+            g = glyphs_of(w)
+            lens.append(len(g))
+            if len(g) >= 2:
+                inits.append("".join(g[:2]))
+                fins.append("".join(g[-2:]))
+            if len(g) >= 4:
+                mids.append("".join(g[2:4]))
+    out: list[str] = []
+    count = 0
+    while count < n_tokens:
+        target = rng.choice(lens)
+        w = rng.choice(inits)
+        while len(glyphs_of(w)) < target - 2 and mids:
+            w += rng.choice(mids)
+        w = w[:max(2, target - 2)] + rng.choice(fins)
+        out.append(w)
+        count += 1
+    return out
+
+
+def copy_modify_words(lines_zl: list[list[str]], n_tokens: int, seed: int,
+                      window: int = 30, p_new: float = 0.1, p_exact: float = 0.0,
+                      p_two: float = 0.3) -> list[str]:
+    """Копирование с мутацией (упрощённо по Timm & Schinner 2020): писец копирует слово из последних
+    window слов, меняет один или два глифа (замена/вставка/удаление); с вероятностью p_new пишет новое слово
+    из глифовых частот ZL3b. Параметры не подгонялись под рукопись."""
+    rng = random.Random(seed)
+    glyph_pool = [g for line in lines_zl for w in line for g in glyphs_of(w)]
+    init = [w for line in lines_zl[:50] for w in line][:200]
+    hist = list(init)
+    def new_word() -> str:
+        L = max(1, round(rng.gauss(4.5, 1.5)))
+        return "".join(rng.choice(glyph_pool) for _ in range(L))
+    while len(hist) < n_tokens + len(init):
+        if rng.random() < p_new:
+            hist.append(new_word())
+            continue
+        src = rng.choice(hist[-window:])
+        if rng.random() < p_exact:          # точная копия без мутаций
+            hist.append(src)
+            continue
+        g = glyphs_of(src)
+        m = 2 if rng.random() < p_two else 1
+        for _ in range(m):
+            op = rng.random()
+            if op < 0.6 or not g:
+                if g:
+                    g[rng.randrange(len(g))] = rng.choice(glyph_pool)
+            elif op < 0.8:
+                g.insert(rng.randrange(len(g) + 1), rng.choice(glyph_pool))
+            elif len(g) > 1:
+                del g[rng.randrange(len(g))]
+        hist.append("".join(g) if g else new_word())
+    return hist[len(init):len(init) + n_tokens]
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     loci = load_ivtff(ROOT / "data" / "raw" / "ZL3b-n.txt")
@@ -133,6 +201,11 @@ def main() -> None:
     # --- Markov на ZL
     for k in range(N_CHUNKS):
         write_lines(OUT / f"markov_zl_{k}.txt", markov_words(zl_lines, n_tokens, SEED + k))
+
+    # --- упрощённая «решётка Кардано» и копирование с мутацией
+    for k in range(N_CHUNKS):
+        write_lines(OUT / f"rugg_zl_{k}.txt", rechunk(rugg_grille_words(zl_lines, n_tokens, SEED + 7 * k), line_lengths))
+        write_lines(OUT / f"copymod_zl_{k}.txt", rechunk(copy_modify_words(zl_lines, n_tokens, SEED + 13 * k, **COPYMOD), line_lengths))
 
     # --- Naibbe и естественный текст: разные непересекающиеся блоки предложений
     sys.path.insert(0, str(NAIBBE_DIR))

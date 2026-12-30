@@ -13,6 +13,7 @@
     "glyph_entropy_bits": 3.909,
     "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
     "junction_yq_ratio": 1.793,
+    "cond_yq_ratio": 3.867,
     "share_end_y": 0.4035,
     "share_start_q": 0.1444,
     "immediate_repeat_share": 0.0089
@@ -35,6 +36,7 @@
           "glyph_entropy_bits": 3.8492,
           "glyph_cond_entropy_bits_H(g|prev)": 2.1024,
           "junction_yq_ratio": 0.974,
+          "cond_yq_ratio": 0.958,
           "share_end_y": 0.3809,
           "share_start_q": 0.181,
           "immediate_repeat_share": 0.0012
@@ -53,6 +55,7 @@
           "glyph_entropy_bits": 3.8485,
           "glyph_cond_entropy_bits_H(g|prev)": 2.1001,
           "junction_yq_ratio": 0.978,
+          "cond_yq_ratio": 0.965,
           "share_end_y": 0.377,
           "share_start_q": 0.1824,
           "immediate_repeat_share": 0.0017
@@ -71,6 +74,7 @@
           "glyph_entropy_bits": 3.8485,
           "glyph_cond_entropy_bits_H(g|prev)": 2.1035,
           "junction_yq_ratio": 0.982,
+          "cond_yq_ratio": 0.972,
           "share_end_y": 0.3775,
           "share_start_q": 0.1808,
           "immediate_repeat_share": 0.0015
@@ -89,6 +93,7 @@
           "glyph_entropy_bits": 3.844,
           "glyph_cond_entropy_bits_H(g|prev)": 2.0918,
           "junction_yq_ratio": 0.994,
+          "cond_yq_ratio": 0.99,
           "share_end_y": 0.3939,
           "share_start_q": 0.1826,
           "immediate_repeat_share": 0.0011
@@ -107,6 +112,7 @@
           "glyph_entropy_bits": 3.8444,
           "glyph_cond_entropy_bits_H(g|prev)": 2.0977,
           "junction_yq_ratio": 1.002,
+          "cond_yq_ratio": 1.003,
           "share_end_y": 0.3817,
           "share_start_q": 0.182,
           "immediate_repeat_share": 0.0011
@@ -179,6 +185,12 @@
           "zl": 1.793,
           "z_zl": 69.2
         },
+        "cond_yq_ratio": {
+          "mean": 0.9776,
+          "sd": 0.0185,
+          "zl": 3.867,
+          "z_zl": 155.94
+        },
         "share_end_y": {
           "mean": 0.3822,
           "sd": 0.0069,
@@ -216,6 +228,7 @@
           "glyph_entropy_bits": 3.8644,
           "glyph_cond_entropy_bits_H(g|prev)": 2.1245,
           "junction_yq_ratio": 0.978,
+          "cond_yq_ratio": 0.965,
           "share_end_y": 0.3691,
           "share_start_q": 0.1632,
           "immediate_repeat_share": 0.0022
@@ -234,6 +247,7 @@
           "glyph_entropy_bits": 3.8638,
           "glyph_cond_entropy_bits_H(g|prev)": 2.1227,
           "junction_yq_ratio": 0.991,
+          "cond_yq_ratio": 0.986,
           "share_end_y": 0.3692,
           "share_start_q": 0.1627,
           "immediate_repeat_share": 0.0021
@@ -252,6 +266,7 @@
           "glyph_entropy_bits": 3.8623,
           "glyph_cond_entropy_bits_H(g|prev)": 2.1208,
           "junction_yq_ratio": 0.974,
+          "cond_yq_ratio": 0.959,
           "share_end_y": 0.3741,
           "share_start_q": 0.1635,
           "immediate_repeat_share": 0.0022
@@ -270,6 +285,7 @@
           "glyph_entropy_bits": 3.8625,
           "glyph_cond_entropy_bits_H(g|prev)": 2.1267,
           "junction_yq_ratio": 0.967,
+          "cond_yq_ratio": 0.949,
           "share_end_y": 0.3661,
           "share_start_q": 0.1589,
           "immediate_repeat_share": 0.0019
@@ -288,6 +304,7 @@
           "glyph_entropy_bits": 3.866,
           "glyph_cond_entropy_bits_H(g|prev)": 2.1233,
           "junction_yq_ratio": 0.959,
+          "cond_yq_ratio": 0.937,
           "share_end_y": 0.368,
           "share_start_q": 0.1649,
           "immediate_repeat_share": 0.0023
@@ -360,6 +377,12 @@
           "zl": 1.793,
           "z_zl": 68.1
         },
+        "cond_yq_ratio": {
+          "mean": 0.9592,
+          "sd": 0.0184,
+          "zl": 3.867,
+          "z_zl": 158.35
+        },
         "share_end_y": {
           "mean": 0.3693,
           "sd": 0.003,
@@ -397,6 +420,7 @@
           "glyph_entropy_bits": 3.9086,
           "glyph_cond_entropy_bits_H(g|prev)": 2.2628,
           "junction_yq_ratio": 1.007,
+          "cond_yq_ratio": 1.012,
           "share_end_y": 0.405,
           "share_start_q": 0.1397,
           "immediate_repeat_share": 0.0036
@@ -415,6 +439,7 @@
           "glyph_entropy_bits": 3.9082,
           "glyph_cond_entropy_bits_H(g|prev)": 2.2612,
           "junction_yq_ratio": 1.015,
+          "cond_yq_ratio": 1.025,
           "share_end_y": 0.4024,
           "share_start_q": 0.1364,
           "immediate_repeat_share": 0.0034
@@ -433,6 +458,7 @@
           "glyph_entropy_bits": 3.9089,
           "glyph_cond_entropy_bits_H(g|prev)": 2.273,
           "junction_yq_ratio": 1.01,
+          "cond_yq_ratio": 1.017,
           "share_end_y": 0.4008,
           "share_start_q": 0.1393,
           "immediate_repeat_share": 0.0038
@@ -451,6 +477,7 @@
           "glyph_entropy_bits": 3.9076,
           "glyph_cond_entropy_bits_H(g|prev)": 2.2667,
           "junction_yq_ratio": 0.985,
+          "cond_yq_ratio": 0.976,
           "share_end_y": 0.4042,
           "share_start_q": 0.1391,
           "immediate_repeat_share": 0.0038
@@ -469,6 +496,7 @@
           "glyph_entropy_bits": 3.9092,
           "glyph_cond_entropy_bits_H(g|prev)": 2.2678,
           "junction_yq_ratio": 1.009,
+          "cond_yq_ratio": 1.015,
           "share_end_y": 0.4043,
           "share_start_q": 0.14,
           "immediate_repeat_share": 0.0034
@@ -541,6 +569,12 @@
           "zl": 1.793,
           "z_zl": 67.5
         },
+        "cond_yq_ratio": {
+          "mean": 1.009,
+          "sd": 0.0191,
+          "zl": 3.867,
+          "z_zl": 149.9
+        },
         "share_end_y": {
           "mean": 0.4033,
           "sd": 0.0017,
@@ -578,6 +612,7 @@
           "glyph_entropy_bits": 3.909,
           "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
           "junction_yq_ratio": 1.015,
+          "cond_yq_ratio": 1.025,
           "share_end_y": 0.4012,
           "share_start_q": 0.1382,
           "immediate_repeat_share": 0.0031
@@ -596,6 +631,7 @@
           "glyph_entropy_bits": 3.909,
           "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
           "junction_yq_ratio": 1.014,
+          "cond_yq_ratio": 1.023,
           "share_end_y": 0.4031,
           "share_start_q": 0.1384,
           "immediate_repeat_share": 0.0029
@@ -614,6 +650,7 @@
           "glyph_entropy_bits": 3.909,
           "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
           "junction_yq_ratio": 0.978,
+          "cond_yq_ratio": 0.964,
           "share_end_y": 0.4029,
           "share_start_q": 0.138,
           "immediate_repeat_share": 0.0034
@@ -632,6 +669,7 @@
           "glyph_entropy_bits": 3.909,
           "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
           "junction_yq_ratio": 0.996,
+          "cond_yq_ratio": 0.994,
           "share_end_y": 0.402,
           "share_start_q": 0.1393,
           "immediate_repeat_share": 0.0034
@@ -650,6 +688,7 @@
           "glyph_entropy_bits": 3.909,
           "glyph_cond_entropy_bits_H(g|prev)": 2.2715,
           "junction_yq_ratio": 0.987,
+          "cond_yq_ratio": 0.978,
           "share_end_y": 0.4039,
           "share_start_q": 0.1375,
           "immediate_repeat_share": 0.0028
@@ -722,6 +761,12 @@
           "zl": 1.793,
           "z_zl": 48.61
         },
+        "cond_yq_ratio": {
+          "mean": 0.9968,
+          "sd": 0.027,
+          "zl": 3.867,
+          "z_zl": 106.25
+        },
         "share_end_y": {
           "mean": 0.4026,
           "sd": 0.001,
@@ -742,6 +787,390 @@
         }
       }
     },
+    "rugg_zl": {
+      "description": "упрощённая решётка Кардано (Rugg), фрагменты из ZL3b",
+      "runs": [
+        {
+          "tokens": 39017,
+          "types": 14218,
+          "ttr": 0.3644,
+          "mattr_500": 0.8013,
+          "hapax_share_of_types": 0.7579,
+          "zipf_slope_top1000": -0.885,
+          "mean_word_glyphs": 4.583,
+          "word_len_entropy_bits": 2.1342,
+          "word_entropy_bits": 11.8215,
+          "word_cond_entropy_bits_H(w|prev)": 3.2003,
+          "glyph_entropy_bits": 3.9356,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.0309,
+          "junction_yq_ratio": 0.984,
+          "cond_yq_ratio": 0.972,
+          "share_end_y": 0.4118,
+          "share_start_q": 0.1458,
+          "immediate_repeat_share": 0.0019
+        },
+        {
+          "tokens": 39017,
+          "types": 14150,
+          "ttr": 0.3627,
+          "mattr_500": 0.7994,
+          "hapax_share_of_types": 0.7573,
+          "zipf_slope_top1000": -0.885,
+          "mean_word_glyphs": 4.579,
+          "word_len_entropy_bits": 2.1345,
+          "word_entropy_bits": 11.7952,
+          "word_cond_entropy_bits_H(w|prev)": 3.2366,
+          "glyph_entropy_bits": 3.9297,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.0241,
+          "junction_yq_ratio": 0.979,
+          "cond_yq_ratio": 0.965,
+          "share_end_y": 0.4093,
+          "share_start_q": 0.1444,
+          "immediate_repeat_share": 0.0018
+        },
+        {
+          "tokens": 39017,
+          "types": 14218,
+          "ttr": 0.3644,
+          "mattr_500": 0.7995,
+          "hapax_share_of_types": 0.7568,
+          "zipf_slope_top1000": -0.889,
+          "mean_word_glyphs": 4.583,
+          "word_len_entropy_bits": 2.1382,
+          "word_entropy_bits": 11.8205,
+          "word_cond_entropy_bits_H(w|prev)": 3.2018,
+          "glyph_entropy_bits": 3.9317,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.0329,
+          "junction_yq_ratio": 0.997,
+          "cond_yq_ratio": 0.995,
+          "share_end_y": 0.4144,
+          "share_start_q": 0.1437,
+          "immediate_repeat_share": 0.0021
+        },
+        {
+          "tokens": 39017,
+          "types": 14201,
+          "ttr": 0.364,
+          "mattr_500": 0.8022,
+          "hapax_share_of_types": 0.7589,
+          "zipf_slope_top1000": -0.884,
+          "mean_word_glyphs": 4.586,
+          "word_len_entropy_bits": 2.1267,
+          "word_entropy_bits": 11.8194,
+          "word_cond_entropy_bits_H(w|prev)": 3.2072,
+          "glyph_entropy_bits": 3.9304,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.0272,
+          "junction_yq_ratio": 1.02,
+          "cond_yq_ratio": 1.035,
+          "share_end_y": 0.407,
+          "share_start_q": 0.1439,
+          "immediate_repeat_share": 0.0017
+        },
+        {
+          "tokens": 39017,
+          "types": 14261,
+          "ttr": 0.3655,
+          "mattr_500": 0.7994,
+          "hapax_share_of_types": 0.7638,
+          "zipf_slope_top1000": -0.88,
+          "mean_word_glyphs": 4.585,
+          "word_len_entropy_bits": 2.1413,
+          "word_entropy_bits": 11.8089,
+          "word_cond_entropy_bits_H(w|prev)": 3.2105,
+          "glyph_entropy_bits": 3.9372,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.0305,
+          "junction_yq_ratio": 1.009,
+          "cond_yq_ratio": 1.015,
+          "share_end_y": 0.4066,
+          "share_start_q": 0.1451,
+          "immediate_repeat_share": 0.0017
+        }
+      ],
+      "stats": {
+        "ttr": {
+          "mean": 0.3642,
+          "sd": 0.001,
+          "zl": 0.2143,
+          "z_zl": -148.79
+        },
+        "mattr_500": {
+          "mean": 0.8004,
+          "sd": 0.0013,
+          "zl": 0.6158,
+          "z_zl": -141.01
+        },
+        "hapax_share_of_types": {
+          "mean": 0.7589,
+          "sd": 0.0028,
+          "zl": 0.7012,
+          "z_zl": -20.42
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.8846,
+          "sd": 0.0032,
+          "zl": -1.019,
+          "z_zl": -41.88
+        },
+        "mean_word_glyphs": {
+          "mean": 4.5832,
+          "sd": 0.0027,
+          "zl": 4.483,
+          "z_zl": -37.34
+        },
+        "word_len_entropy_bits": {
+          "mean": 2.135,
+          "sd": 0.0055,
+          "zl": 2.783,
+          "z_zl": 118.46
+        },
+        "word_entropy_bits": {
+          "mean": 11.8131,
+          "sd": 0.0112,
+          "zl": 10.4424,
+          "z_zl": -122.23
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 3.2113,
+          "sd": 0.0147,
+          "zl": 4.3963,
+          "z_zl": 80.41
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9329,
+          "sd": 0.0033,
+          "zl": 3.909,
+          "z_zl": -7.24
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 3.0291,
+          "sd": 0.0035,
+          "zl": 2.2715,
+          "z_zl": -218.14
+        },
+        "junction_yq_ratio": {
+          "mean": 0.9978,
+          "sd": 0.017,
+          "zl": 1.793,
+          "z_zl": 46.64
+        },
+        "cond_yq_ratio": {
+          "mean": 0.9964,
+          "sd": 0.0292,
+          "zl": 3.867,
+          "z_zl": 98.18
+        },
+        "share_end_y": {
+          "mean": 0.4098,
+          "sd": 0.0033,
+          "zl": 0.4035,
+          "z_zl": -1.92
+        },
+        "share_start_q": {
+          "mean": 0.1446,
+          "sd": 0.0009,
+          "zl": 0.1444,
+          "z_zl": -0.21
+        },
+        "immediate_repeat_share": {
+          "mean": 0.0018,
+          "sd": 0.0002,
+          "zl": 0.0089,
+          "z_zl": 42.19
+        }
+      }
+    },
+    "copymod_zl": {
+      "description": "копирование с мутацией (упрощённо, Timm & Schinner)",
+      "runs": [
+        {
+          "tokens": 39017,
+          "types": 9255,
+          "ttr": 0.2372,
+          "mattr_500": 0.6135,
+          "hapax_share_of_types": 0.464,
+          "zipf_slope_top1000": -0.6,
+          "mean_word_glyphs": 4.779,
+          "word_len_entropy_bits": 3.3132,
+          "word_entropy_bits": 11.8044,
+          "word_cond_entropy_bits_H(w|prev)": 3.2155,
+          "glyph_entropy_bits": 3.9134,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.8048,
+          "junction_yq_ratio": 0.929,
+          "cond_yq_ratio": 0.921,
+          "share_end_y": 0.1041,
+          "share_start_q": 0.0258,
+          "immediate_repeat_share": 0.0034
+        },
+        {
+          "tokens": 39017,
+          "types": 9790,
+          "ttr": 0.2509,
+          "mattr_500": 0.6329,
+          "hapax_share_of_types": 0.4655,
+          "zipf_slope_top1000": -0.562,
+          "mean_word_glyphs": 4.72,
+          "word_len_entropy_bits": 3.1495,
+          "word_entropy_bits": 12.0871,
+          "word_cond_entropy_bits_H(w|prev)": 2.9656,
+          "glyph_entropy_bits": 3.915,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.8321,
+          "junction_yq_ratio": 1.163,
+          "cond_yq_ratio": 1.188,
+          "share_end_y": 0.1156,
+          "share_start_q": 0.0181,
+          "immediate_repeat_share": 0.0025
+        },
+        {
+          "tokens": 39017,
+          "types": 9048,
+          "ttr": 0.2319,
+          "mattr_500": 0.6071,
+          "hapax_share_of_types": 0.4693,
+          "zipf_slope_top1000": -0.614,
+          "mean_word_glyphs": 4.362,
+          "word_len_entropy_bits": 3.1226,
+          "word_entropy_bits": 11.7451,
+          "word_cond_entropy_bits_H(w|prev)": 3.2799,
+          "glyph_entropy_bits": 3.9831,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.8644,
+          "junction_yq_ratio": 1.087,
+          "cond_yq_ratio": 1.098,
+          "share_end_y": 0.1049,
+          "share_start_q": 0.0284,
+          "immediate_repeat_share": 0.0043
+        },
+        {
+          "tokens": 39017,
+          "types": 9056,
+          "ttr": 0.2321,
+          "mattr_500": 0.6178,
+          "hapax_share_of_types": 0.4609,
+          "zipf_slope_top1000": -0.622,
+          "mean_word_glyphs": 4.566,
+          "word_len_entropy_bits": 3.2408,
+          "word_entropy_bits": 11.812,
+          "word_cond_entropy_bits_H(w|prev)": 3.2291,
+          "glyph_entropy_bits": 3.8811,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.8052,
+          "junction_yq_ratio": 0.863,
+          "cond_yq_ratio": 0.849,
+          "share_end_y": 0.1065,
+          "share_start_q": 0.023,
+          "immediate_repeat_share": 0.0029
+        },
+        {
+          "tokens": 39017,
+          "types": 9037,
+          "ttr": 0.2316,
+          "mattr_500": 0.6036,
+          "hapax_share_of_types": 0.4663,
+          "zipf_slope_top1000": -0.603,
+          "mean_word_glyphs": 4.619,
+          "word_len_entropy_bits": 3.2828,
+          "word_entropy_bits": 11.7399,
+          "word_cond_entropy_bits_H(w|prev)": 3.2692,
+          "glyph_entropy_bits": 3.9065,
+          "glyph_cond_entropy_bits_H(g|prev)": 3.8122,
+          "junction_yq_ratio": 0.936,
+          "cond_yq_ratio": 0.928,
+          "share_end_y": 0.1117,
+          "share_start_q": 0.0236,
+          "immediate_repeat_share": 0.004
+        }
+      ],
+      "stats": {
+        "ttr": {
+          "mean": 0.2367,
+          "sd": 0.0082,
+          "zl": 0.2143,
+          "z_zl": -2.72
+        },
+        "mattr_500": {
+          "mean": 0.615,
+          "sd": 0.0114,
+          "zl": 0.6158,
+          "z_zl": 0.07
+        },
+        "hapax_share_of_types": {
+          "mean": 0.4652,
+          "sd": 0.0031,
+          "zl": 0.7012,
+          "z_zl": 76.53
+        },
+        "zipf_slope_top1000": {
+          "mean": -0.6002,
+          "sd": 0.0231,
+          "zl": -1.019,
+          "z_zl": -18.14
+        },
+        "mean_word_glyphs": {
+          "mean": 4.6092,
+          "sd": 0.1614,
+          "zl": 4.483,
+          "z_zl": -0.78
+        },
+        "word_len_entropy_bits": {
+          "mean": 3.2218,
+          "sd": 0.0829,
+          "zl": 2.783,
+          "z_zl": -5.29
+        },
+        "word_entropy_bits": {
+          "mean": 11.8377,
+          "sd": 0.1433,
+          "zl": 10.4424,
+          "z_zl": -9.74
+        },
+        "word_cond_entropy_bits_H(w|prev)": {
+          "mean": 3.1919,
+          "sd": 0.1293,
+          "zl": 4.3963,
+          "z_zl": 9.32
+        },
+        "glyph_entropy_bits": {
+          "mean": 3.9198,
+          "sd": 0.0379,
+          "zl": 3.909,
+          "z_zl": -0.29
+        },
+        "glyph_cond_entropy_bits_H(g|prev)": {
+          "mean": 3.8237,
+          "sd": 0.0253,
+          "zl": 2.2715,
+          "z_zl": -61.37
+        },
+        "junction_yq_ratio": {
+          "mean": 0.9956,
+          "sd": 0.1244,
+          "zl": 1.793,
+          "z_zl": 6.41
+        },
+        "cond_yq_ratio": {
+          "mean": 0.9968,
+          "sd": 0.1406,
+          "zl": 3.867,
+          "z_zl": 20.41
+        },
+        "share_end_y": {
+          "mean": 0.1086,
+          "sd": 0.0049,
+          "zl": 0.4035,
+          "z_zl": 59.91
+        },
+        "share_start_q": {
+          "mean": 0.0238,
+          "sd": 0.0038,
+          "zl": 0.1444,
+          "z_zl": 31.59
+        },
+        "immediate_repeat_share": {
+          "mean": 0.0034,
+          "sd": 0.0007,
+          "zl": 0.0089,
+          "z_zl": 7.34
+        }
+      }
+    },
     "plain_la": {
       "description": "естественная латынь (буквы)",
       "runs": [
@@ -759,6 +1188,7 @@
           "glyph_entropy_bits": 4.005,
           "glyph_cond_entropy_bits_H(g|prev)": 3.1913,
           "junction_yq_ratio": null,
+          "cond_yq_ratio": null,
           "share_end_y": 0.0,
           "share_start_q": 0.0626,
           "immediate_repeat_share": 0.0013
@@ -777,6 +1207,7 @@
           "glyph_entropy_bits": 3.9759,
           "glyph_cond_entropy_bits_H(g|prev)": 3.1559,
           "junction_yq_ratio": null,
+          "cond_yq_ratio": null,
           "share_end_y": 0.0,
           "share_start_q": 0.0586,
           "immediate_repeat_share": 0.001
@@ -795,6 +1226,7 @@
           "glyph_entropy_bits": 3.9769,
           "glyph_cond_entropy_bits_H(g|prev)": 3.1752,
           "junction_yq_ratio": null,
+          "cond_yq_ratio": null,
           "share_end_y": 0.0,
           "share_start_q": 0.0592,
           "immediate_repeat_share": 0.0004
@@ -813,6 +1245,7 @@
           "glyph_entropy_bits": 4.0617,
           "glyph_cond_entropy_bits_H(g|prev)": 3.1926,
           "junction_yq_ratio": null,
+          "cond_yq_ratio": null,
           "share_end_y": 0.0,
           "share_start_q": 0.0651,
           "immediate_repeat_share": 0.0004
@@ -831,6 +1264,7 @@
           "glyph_entropy_bits": 4.0189,
           "glyph_cond_entropy_bits_H(g|prev)": 3.15,
           "junction_yq_ratio": null,
+          "cond_yq_ratio": null,
           "share_end_y": 0.0,
           "share_start_q": 0.0799,
           "immediate_repeat_share": 0.0001
@@ -934,6 +1368,7 @@
           "glyph_entropy_bits": 3.993,
           "glyph_cond_entropy_bits_H(g|prev)": 3.098,
           "junction_yq_ratio": 0.0,
+          "cond_yq_ratio": 0.0,
           "share_end_y": 0.0018,
           "share_start_q": 0.0171,
           "immediate_repeat_share": 0.0004
@@ -952,6 +1387,7 @@
           "glyph_entropy_bits": 3.9834,
           "glyph_cond_entropy_bits_H(g|prev)": 3.0733,
           "junction_yq_ratio": 0.0,
+          "cond_yq_ratio": 0.0,
           "share_end_y": 0.0009,
           "share_start_q": 0.0161,
           "immediate_repeat_share": 0.0002
@@ -970,6 +1406,7 @@
           "glyph_entropy_bits": 3.9636,
           "glyph_cond_entropy_bits_H(g|prev)": 3.0409,
           "junction_yq_ratio": 0.0,
+          "cond_yq_ratio": 0.0,
           "share_end_y": 0.0005,
           "share_start_q": 0.0147,
           "immediate_repeat_share": 0.0001
@@ -988,6 +1425,7 @@
           "glyph_entropy_bits": 4.0166,
           "glyph_cond_entropy_bits_H(g|prev)": 3.0806,
           "junction_yq_ratio": 3.779,
+          "cond_yq_ratio": 3.817,
           "share_end_y": 0.0035,
           "share_start_q": 0.04,
           "immediate_repeat_share": 0.0002
@@ -1006,6 +1444,7 @@
           "glyph_entropy_bits": 3.9928,
           "glyph_cond_entropy_bits_H(g|prev)": 3.1193,
           "junction_yq_ratio": 0.0,
+          "cond_yq_ratio": 0.0,
           "share_end_y": 0.0018,
           "share_start_q": 0.0138,
           "immediate_repeat_share": 0.0004
@@ -1077,6 +1516,12 @@
           "sd": 1.69,
           "zl": 1.793,
           "z_zl": 0.61
+        },
+        "cond_yq_ratio": {
+          "mean": 0.7634,
+          "sd": 1.707,
+          "zl": 3.867,
+          "z_zl": 1.82
         },
         "share_end_y": {
           "mean": 0.0017,
