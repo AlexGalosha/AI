@@ -1,0 +1,341 @@
+{
+  "source": "ZL3b-n.txt",
+  "uncertain_spaces": "split",
+  "loci": 5385,
+  "pages": 227,
+  "overall": {
+    "tokens": 39017,
+    "types": 8360,
+    "hapax_types": 5862,
+    "hapax_share_of_types": 0.7012,
+    "ttr": 0.2143,
+    "zipf_slope_top1000": -1.019,
+    "mean_word_glyphs": 4.483,
+    "glyph_entropy_bits": 3.909,
+    "glyph_cond_entropy_bits_H(next|prev)": 2.2715,
+    "top20": [
+      [
+        "daiin",
+        848
+      ],
+      [
+        "ol",
+        560
+      ],
+      [
+        "chedy",
+        506
+      ],
+      [
+        "aiin",
+        504
+      ],
+      [
+        "shedy",
+        434
+      ],
+      [
+        "ar",
+        403
+      ],
+      [
+        "chol",
+        395
+      ],
+      [
+        "or",
+        390
+      ],
+      [
+        "chey",
+        351
+      ],
+      [
+        "s",
+        350
+      ],
+      [
+        "dar",
+        323
+      ],
+      [
+        "qokeey",
+        307
+      ],
+      [
+        "qokeedy",
+        307
+      ],
+      [
+        "y",
+        305
+      ],
+      [
+        "qokain",
+        279
+      ],
+      [
+        "shey",
+        278
+      ],
+      [
+        "qokedy",
+        276
+      ],
+      [
+        "dy",
+        274
+      ],
+      [
+        "qokaiin",
+        265
+      ],
+      [
+        "al",
+        261
+      ]
+    ],
+    "length_distribution_glyphs": {
+      "1": 1464,
+      "2": 3230,
+      "3": 6375,
+      "4": 8641,
+      "5": 8807,
+      "6": 6134,
+      "7": 3083,
+      "8": 857,
+      "9": 307,
+      "10": 80,
+      "11": 29,
+      "12": 7,
+      "13": 2,
+      "15": 1
+    }
+  },
+  "currier": {
+    "A": {
+      "tokens": 11619,
+      "types": 3498,
+      "hapax_types": 2468,
+      "hapax_share_of_types": 0.7055,
+      "ttr": 0.3011,
+      "zipf_slope_top1000": -0.96,
+      "mean_word_glyphs": 4.182,
+      "glyph_entropy_bits": 3.9496,
+      "glyph_cond_entropy_bits_H(next|prev)": 2.3453,
+      "top20": [
+        [
+          "daiin",
+          498
+        ],
+        [
+          "chol",
+          276
+        ],
+        [
+          "s",
+          200
+        ],
+        [
+          "chor",
+          179
+        ],
+        [
+          "dy",
+          125
+        ],
+        [
+          "shol",
+          118
+        ],
+        [
+          "chy",
+          111
+        ],
+        [
+          "ol",
+          106
+        ],
+        [
+          "or",
+          104
+        ],
+        [
+          "sho",
+          103
+        ],
+        [
+          "dar",
+          100
+        ],
+        [
+          "dain",
+          99
+        ],
+        [
+          "y",
+          94
+        ],
+        [
+          "cthy",
+          94
+        ],
+        [
+          "chey",
+          87
+        ],
+        [
+          "aiin",
+          84
+        ],
+        [
+          "dal",
+          80
+        ],
+        [
+          "shor",
+          69
+        ],
+        [
+          "o",
+          68
+        ],
+        [
+          "cheol",
+          66
+        ]
+      ],
+      "length_distribution_glyphs": {
+        "1": 544,
+        "2": 1168,
+        "3": 2495,
+        "4": 2517,
+        "5": 2582,
+        "6": 1373,
+        "7": 633,
+        "8": 214,
+        "9": 71,
+        "10": 15,
+        "11": 5,
+        "12": 1,
+        "13": 1
+      }
+    },
+    "B": {
+      "tokens": 24065,
+      "types": 5148,
+      "hapax_types": 3552,
+      "hapax_share_of_types": 0.69,
+      "ttr": 0.2139,
+      "zipf_slope_top1000": -1.065,
+      "mean_word_glyphs": 4.617,
+      "glyph_entropy_bits": 3.8691,
+      "glyph_cond_entropy_bits_H(next|prev)": 2.0766,
+      "top20": [
+        [
+          "chedy",
+          496
+        ],
+        [
+          "ol",
+          438
+        ],
+        [
+          "shedy",
+          424
+        ],
+        [
+          "aiin",
+          375
+        ],
+        [
+          "daiin",
+          313
+        ],
+        [
+          "qokeedy",
+          307
+        ],
+        [
+          "ar",
+          282
+        ],
+        [
+          "or",
+          277
+        ],
+        [
+          "qokedy",
+          275
+        ],
+        [
+          "qokain",
+          275
+        ],
+        [
+          "qokeey",
+          262
+        ],
+        [
+          "chey",
+          247
+        ],
+        [
+          "qokaiin",
+          243
+        ],
+        [
+          "shey",
+          201
+        ],
+        [
+          "al",
+          191
+        ],
+        [
+          "dar",
+          190
+        ],
+        [
+          "qokal",
+          174
+        ],
+        [
+          "y",
+          173
+        ],
+        [
+          "okaiin",
+          171
+        ],
+        [
+          "otedy",
+          160
+        ]
+      ],
+      "length_distribution_glyphs": {
+        "1": 683,
+        "2": 1789,
+        "3": 3442,
+        "4": 5468,
+        "5": 5525,
+        "6": 4235,
+        "7": 2147,
+        "8": 509,
+        "9": 190,
+        "10": 48,
+        "11": 22,
+        "12": 6,
+        "13": 1
+      }
+    },
+    "type_jaccard_A_B": 0.151,
+    "shared_types": 1134
+  },
+  "junction_y_q": {
+    "adjacent_pairs": 33632,
+    "pairs_y_then_q": 3513,
+    "expected_if_independent": 1959.3,
+    "ratio_observed_over_expected": 1.793
+  }
+}

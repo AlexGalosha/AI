@@ -1,0 +1,9 @@
+# окружение и кэш
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# сторонние данные: скачиваются скриптами (scripts/fetch_data.py), в git не коммитятся
+data/raw/
+data/external/
+*.pdf

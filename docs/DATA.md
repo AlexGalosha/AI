@@ -1,0 +1,36 @@
+# Данные: происхождение, лицензии, как получить
+
+Сторонние данные не хранятся в git. Они скачиваются скриптами; в репозитории лежат манифест с SHA-256 и это описание.
+
+## Транскрипции (data/raw/, скачиваются `python scripts/fetch_data.py`)
+
+| Файл | Что это | Источник | Лицензия |
+|---|---|---|---|
+| ZL3b-n.txt | Zandbergen–Landini, EVA, v3b (13.05.2025). **Основная** | voynich.nu (зеркало: noah-chelednik/voynich-data) | CC0 (заявлено voynich.nu) |
+| IT2a-n.txt | Takahashi, EVA, v2a | voynich.nu | CC0 (заявлено) |
+| IT_ivtff_1a.txt | Takahashi, v1a | voynich.nu | CC0 (заявлено) |
+| RF1b-e.txt | Референсная транскрипция (GC+ZL) | voynich.nu | уточнить |
+| VT0e-n.txt | Takahashi для voynichese.com | voynich.nu | CC0 (заявлено) |
+| CD2a-n.txt | Currier (алфавит Currier) | voynich.nu | CC0 (заявлено) |
+| FG2a-n.txt | First Study Group (алфавит FSG) | voynich.nu | CC0 (заявлено) |
+| GC2a-n.txt | Glen Claston | voynich.nu | CC0 (заявлено) |
+| LSI_ivtff_0d.txt | Landini–Stolfi Interlinear (несколько читателей на строку) | voynich.nu / зеркало lobsterflo/voynich-manuscript | уточнить |
+
+Лицензия CC0 указана со слов voynich.nu (см. `license_statement` в `sources.yaml` репозитория noah-chelednik/voynich-data). Перед публикацией стоит перепроверить на сайте.
+
+Формат: IVTFF 2.0 (спецификация внутри voynich-data, `docs/eva_alphabet.md`). Правила разбора — в `src/voynich/ivtff.py`.
+
+## Контрольные тексты (data/external/, `git clone` вручную или через скрипт)
+
+| Репозиторий | Что | Лицензия | Для чего |
+|---|---|---|---|
+| greshko/naibbe-cipher | Реализация шифра Naibbe (Greshko 2025) | MIT (с условием цитирования) | контроль: «подделка», которая воспроизводит часть статистик |
+| UniversalDependencies/UD_Latin-PROIEL | Латинский корпус (CoNLL-U, текст) | CC BY-NC-SA | контроль: естественный латинский текст |
+| UniversalDependencies/UD_Italian-ISDT | Итальянский корпус | CC BY-NC-SA | контроль: естественный итальянский текст |
+
+Корпусы UD — только для локального некоммерческого исследования, в git не коммитятся.
+
+## Не удалось скачать
+
+- **Скан манускрипта Yale (Beinecke MS 408, PDF ~113 МБ).** Ни `yale.edu`, ни `release-assets.githubusercontent.com` из песочницы недоступны. Если нужен скан для анализа изображений, загрузите файл в `data/raw/beinecke-ms408-yale.pdf` вручную. Ссылка на источник: https://collections.library.yale.edu/catalog/2002046
+- **voynich.nu напрямую** и **raw.githubusercontent.com** недоступны. Файлы берутся через `git clone` зеркал на github.com.
