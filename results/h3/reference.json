@@ -1,0 +1,134 @@
+[
+  {
+    "lang": "it",
+    "file": "Alberti_theogenius_s15.txt",
+    "full": {
+      "tokens": 18596,
+      "types": 4291,
+      "ttr": 0.2307,
+      "hapax_share": 0.6425,
+      "mean_word_len": 4.77
+    },
+    "first_N": {
+      "tokens": 5000,
+      "types": 1647,
+      "ttr": 0.3294,
+      "hapax_share": 0.6885,
+      "mean_word_len": 4.75
+    }
+  },
+  {
+    "lang": "it",
+    "file": "alberti_ecatonfilea.txt",
+    "full": {
+      "tokens": 8378,
+      "types": 2243,
+      "ttr": 0.2677,
+      "hapax_share": 0.6416,
+      "mean_word_len": 4.68
+    },
+    "first_N": {
+      "tokens": 5000,
+      "types": 1578,
+      "ttr": 0.3156,
+      "hapax_share": 0.6584,
+      "mean_word_len": 4.68
+    }
+  },
+  {
+    "lang": "it",
+    "file": "alberti_profugiorum.txt",
+    "full": {
+      "tokens": 28400,
+      "types": 5843,
+      "ttr": 0.2057,
+      "hapax_share": 0.6411,
+      "mean_word_len": 4.68
+    },
+    "first_N": {
+      "tokens": 5000,
+      "types": 1600,
+      "ttr": 0.32,
+      "hapax_share": 0.6725,
+      "mean_word_len": 4.62
+    }
+  },
+  {
+    "lang": "it",
+    "file": "arienti_novelle.txt",
+    "full": {
+      "tokens": 131329,
+      "types": 13513,
+      "ttr": 0.1029,
+      "hapax_share": 0.5308,
+      "mean_word_len": 4.64
+    },
+    "first_N": {
+      "tokens": 5000,
+      "types": 1733,
+      "ttr": 0.3466,
+      "hapax_share": 0.6659,
+      "mean_word_len": 4.72
+    }
+  },
+  {
+    "lang": "it",
+    "file": "Gyneveradonne_arienti.txt",
+    "full": {
+      "tokens": 60149,
+      "types": 8537,
+      "ttr": 0.1419,
+      "hapax_share": 0.5668,
+      "mean_word_len": 4.81
+    },
+    "first_N": {
+      "tokens": 5000,
+      "types": 1650,
+      "ttr": 0.33,
+      "hapax_share": 0.6642,
+      "mean_word_len": 4.91
+    }
+  },
+  {
+    "lang": "la",
+    "file": "poggio_Facetiae.txt",
+    "full": {
+      "tokens": 30087,
+      "types": 9294,
+      "ttr": 0.3089,
+      "hapax_share": 0.6426,
+      "mean_word_len": 5.87
+    },
+    "first_N": {
+      "tokens": 5000,
+      "types": 2474,
+      "ttr": 0.4948,
+      "hapax_share": 0.7312,
+      "mean_word_len": 5.86
+    }
+  },
+  {
+    "lang": "la",
+    "file": "Beccadelli_alphonsiregis.txt",
+    "full": {
+      "tokens": 1897,
+      "types": 1243,
+      "ttr": 0.6552,
+      "hapax_share": 0.7916,
+      "mean_word_len": 6.47
+    },
+    "first_N": null
+  },
+  {
+    "lang": "la",
+    "file": "alberti_deporcaria.txt",
+    "full": {
+      "tokens": 2358,
+      "types": 1371,
+      "ttr": 0.5814,
+      "hapax_share": 0.7892,
+      "mean_word_len": 6.01
+    },
+    "first_N": null
+  }
+]
