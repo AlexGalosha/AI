@@ -1,0 +1,192 @@
+[
+  {
+    "currier": "B",
+    "junction": "certain",
+    "pairs": 15001,
+    "y_then_q": 2491,
+    "R": 4.07,
+    "R_ci95_their_bootstrap": [
+      3.59,
+      4.6253
+    ],
+    "obs_exp": 1.66,
+    "obs_exp_ci95": [
+      1.63,
+      1.7
+    ],
+    "share_y_end": 0.471,
+    "share_q_start": 0.212,
+    "P_q_given_y": 0.353
+  },
+  {
+    "currier": "B",
+    "junction": "uncertain",
+    "pairs": 1317,
+    "y_then_q": 30,
+    "R": 8.84,
+    "R_ci95_their_bootstrap": [
+      5.3435,
+      17.9919
+    ],
+    "obs_exp": 3.61,
+    "obs_exp_ci95": [
+      2.88,
+      4.42
+    ],
+    "share_y_end": 0.185,
+    "share_q_start": 0.034,
+    "P_q_given_y": 0.123
+  },
+  {
+    "currier": "B",
+    "junction": "drawing",
+    "pairs": 165,
+    "y_then_q": 7,
+    "R": 1.12,
+    "R_ci95_their_bootstrap": [
+      0.2869,
+      2.3226
+    ],
+    "obs_exp": 1.06,
+    "obs_exp_ci95": [
+      0.5,
+      1.57
+    ],
+    "share_y_end": 0.509,
+    "share_q_start": 0.079,
+    "P_q_given_y": 0.083
+  },
+  {
+    "currier": "B",
+    "junction": "line break",
+    "pairs": 1591,
+    "y_then_q": 116,
+    "R": 1.18,
+    "R_ci95_their_bootstrap": [
+      0.9732,
+      1.4194
+    ],
+    "obs_exp": 1.1,
+    "obs_exp_ci95": [
+      0.97,
+      1.23
+    ],
+    "share_y_end": 0.412,
+    "share_q_start": 0.161,
+    "P_q_given_y": 0.177
+  },
+  {
+    "currier": "B",
+    "junction": "paragraph break",
+    "pairs": 314,
+    "y_then_q": 5,
+    "R": 1.37,
+    "R_ci95_their_bootstrap": [
+      0.29,
+      6.4681
+    ],
+    "obs_exp": 1.16,
+    "obs_exp_ci95": [
+      0.46,
+      1.9
+    ],
+    "share_y_end": 0.478,
+    "share_q_start": 0.029,
+    "P_q_given_y": 0.033
+  },
+  {
+    "currier": "A",
+    "junction": "certain",
+    "pairs": 4946,
+    "y_then_q": 232,
+    "R": 2.0,
+    "R_ci95_their_bootstrap": [
+      1.6836,
+      2.3929
+    ],
+    "obs_exp": 1.52,
+    "obs_exp_ci95": [
+      1.39,
+      1.65
+    ],
+    "share_y_end": 0.32,
+    "share_q_start": 0.097,
+    "P_q_given_y": 0.147
+  },
+  {
+    "currier": "A",
+    "junction": "uncertain",
+    "pairs": 469,
+    "y_then_q": 2,
+    "R": 2.7,
+    "R_ci95_their_bootstrap": [
+      0.0,
+      15.0707
+    ],
+    "obs_exp": 2.02,
+    "obs_exp_ci95": [
+      0.0,
+      5.01
+    ],
+    "share_y_end": 0.198,
+    "share_q_start": 0.011,
+    "P_q_given_y": 0.022
+  },
+  {
+    "currier": "A",
+    "junction": "drawing",
+    "pairs": 384,
+    "y_then_q": 2,
+    "R": 1.01,
+    "R_ci95_their_bootstrap": [
+      0.0,
+      5.773
+    ],
+    "obs_exp": 1.0,
+    "obs_exp_ci95": [
+      0.0,
+      2.46
+    ],
+    "share_y_end": 0.398,
+    "share_q_start": 0.013,
+    "P_q_given_y": 0.013
+  },
+  {
+    "currier": "A",
+    "junction": "line break",
+    "pairs": 857,
+    "y_then_q": 42,
+    "R": 0.87,
+    "R_ci95_their_bootstrap": [
+      0.5766,
+      1.2954
+    ],
+    "obs_exp": 0.91,
+    "obs_exp_ci95": [
+      0.71,
+      1.13
+    ],
+    "share_y_end": 0.355,
+    "share_q_start": 0.152,
+    "P_q_given_y": 0.138
+  },
+  {
+    "currier": "A",
+    "junction": "paragraph break",
+    "pairs": 69,
+    "y_then_q": 1,
+    "R": 0.94,
+    "R_ci95_their_bootstrap": [
+      0.0,
+      4.5556
+    ],
+    "obs_exp": 0.96,
+    "obs_exp_ci95": [
+      0.0,
+      3.0
+    ],
+    "share_y_end": 0.348,
+    "share_q_start": 0.043,
+    "P_q_given_y": 0.042
+  }
+]
