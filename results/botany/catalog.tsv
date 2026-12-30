@@ -1,0 +1,114 @@
+folio	plants	bud_or_flower	leaf	stem	root	notes	confidence
+1r	0	-	-	-	-	текстовая страница, без растения	high
+1v	1	bud_top_dark	yes	yes	yes_mass	жёлто-зелёные листья, корневая масса	medium
+2r	1	flower_heads_x3_plus_buds	yes	yes	yes_red	три пушистых соцветия, точечные бутоны на стеблях	high
+2v	1	small_flower_top	yes_large_round	yes	yes_scattered	одно большое округлое листо, цветок сверху	medium
+3r	1	none_clear	yes_serrated_striped	yes	yes_brown	листья в красно-зелёных полосах	high
+5r	1	bud_top_small	yes_large	yes	faint	один крупный лист, бутон сверху	medium
+5v	1	red_blue_small_flowers	yes_divided	yes	yes_brown_mass	красные и синие мелкие цветки	medium
+6r	1	tubular_buds_red_tip	yes_pinnate	yes	yes_fibrous	трубчатые бутоны с красными краями	medium
+6v	1	blue_spiky_flower_heads	yes_star	yes	yes	синие колючие соцветия, звездчатые листья	medium
+7r	1	white_center_flower	yes_star_8	yes	yes_red	звездчатые листья вокруг белого центра	high
+7v	1	red_buds_blue_dots	yes_rosette	yes	yes	красные бутоны/цветки, розетка	medium
+8r	1	none	yes_heart_single	no_visible	yes_brown	один большой лист, без цветка	high
+8v	1	blue_red_tubular_flowers	yes_oval	yes	yes	сине-красные цветки на концах веток	medium
+3v	1	blue_flower_head_white_fuzz_plus_blue_buds	yes_spiky	yes	yes_segmented_rhizome	синяя головка соцветия, сегментированный корень	medium
+4r	1	tip_buds_white_small_flowers	yes_narrow_red_green	yes	yes_fine	ветви с мелкими бутонами на концах	medium
+4v	1	blue_flower_top	yes_star_and_curved	yes	yes_bulbous	синий цветок сверху, бульбовидный корень	medium
+9r	1	brown_spike_inflorescence	yes_lobed	yes_red	yes_thick_spiny	коричневый колосовидный соцветие, колючий корень	medium
+9v	1	blue_5petal_flowers_plus_yellow	yes_narrow	yes	yes_brown	голубые пятилепестковые цветки	high
+10r	1	blue_flower_top_right	yes_green_yellow_edge	yes	yes_plus_red_fruit_or_bulb	красные округлые объекты внизу	medium
+10v	1	two_blue_flowers	yes_wavy	yes	yes	два синих цветка	medium
+11r	1	blue_small_flowers_cluster	yes_cushion	yes_three_stems	yes_spiky_tan_lower	округлая крона с синими цветками	medium
+11v	1	cone_like_fruit_top_blue_crown	yes_scales	yes	yes_red	шишковидный плод	medium
+13r	1	bud_cluster_top_blue	yes_round_large	yes	yes_bulb_red	клубневидный корень, цветочный бутон сверху	medium
+13v	2	blue_flower_heads	yes_layered	yes	yes	два растения, синие соцветия	medium
+14r	1	red_flower_top_green_pod_bud	yes_narrow	yes_red_central	yes_segmented_ring	красный цветок, зелёный стручок, кольчатый корень	high
+14v	1	white_fuzzy_buds	yes_feathery	yes	yes_red_brown	пушистые белые бутоны на стеблях	medium
+15r	1	starburst_top_blue_buds	yes_fan_feathered	yes	yes_red	звёздчатое соцветие сверху, синие чашечки	medium
+15v	1	curly_top_structure	yes_rounded_3_4	yes	yes_brown	завитое соцветие сверху	low
+16r	1	red_dotted_spike_clusters	yes_lobed	yes	yes_tan_branched	мелкие красно-точечные соцветия	medium
+16v	1	blue_star_plus_red_stars	no_clear	yes	yes_tan	звёздчатые цветки синие и красные	high
+17r	1	dark_blue_heads_x3	yes_feathery	yes	yes_red_base	три тёмно-синих соцветия	high
+17v	1	red_catkin_spikes	yes_rounded	yes	yes_long_tan	колосья/сережки красно-коричневые	medium
+18r	1	blue_star_flower_top_plus_buds	yes_oval	yes	yes_brown_branched	синий цветок сверху, мелкие бутоны	high
+18v	1	seed_head_top_red_dots	yes_lobed	yes	yes_segmented_tan	цветочная головка сверху с красными точками	medium
+19r	1	blue_tubular_flower_plus_blue_buds	yes_fern	yes	yes_tan_tangled	синий трубчатый цветок и бутоны	high
+19v	1	blue_tips_buds	yes_tufted	yes	yes_red	тёмно-зелёные пучки листьев, синие бутоны сверху	medium
+20r	1	blue_tip_spikes_red_pods	yes_pinnate	yes	yes_tan	синие кончики соцветий, красные стручки	medium
+20v	1	blue_dark_flower_heads_branched	yes_narrow	yes	yes_tan	ветвистые синие соцветия	high
+21r	1	none_clear	yes_small_bushy	yes_red_dotted	faint	кустистое растение без цветка	medium
+21v	1	blue_tulip_flowers_red_tip	yes_pinnate	yes	yes_brown	синие трубчатые цветки	high
+22r	1	blue_buds_top_plus_red_berry_clusters	yes_rounded	yes	yes_red	красные ягодные гроздья, синие бутоны	medium
+22v	1	cream_flower_top	yes_striped	yes	yes_spiny_bulb	колючий клубень	medium
+23r	1	blue_flower_clusters	yes_fan	yes	yes_segmented_tube	сегментированный корень-трубка	high
+23v	1	blue_star_flower_top	yes_teal_brown	yes	yes_red	синий цветок сверху, мелкие синие цветки	medium
+24r	1	white_daisy_flowers_x2	yes_lobed	yes	yes_tan_multiple	два белых цветка	high
+24v	1	blue_flower_clusters_top	yes_round	yes	yes_brown_carrot	синие соцветия, округлые листья	high
+25r	1	none	yes_oval	yes_red_nodes	yes_red	красные узлы на стебле	medium
+25v	1	none	yes_star_rosette	no	yes_red	звёздчатая розетка без цветка	medium
+26r	1	dark_blue_berry_clusters_top	yes_scalloped	yes	yes_red	тёмно-синие гроздья сверху	medium
+26v	1	blue_bell_flowers_top	yes_scalloped_pinnate	yes	yes_red	синие колокольчики	high
+27r	1	blue_buds_top_two	yes_broad_3	yes	yes_tan	два синих бутона сверху	medium
+27v	1	white_star_flowers_red_center	yes_small_toothed	yes	yes_brown	звёздчатые цветки с красным центром	high
+28r	1	red_fruit_bud_top	yes_one_big_wavy	yes_long	faint	красный объект под листом, верх колоска	medium
+28v	1	none_clear	yes_radial_lanceolate	yes	yes_whitish	радиальные листья без цветка	medium
+29r	1	red_berries_spike_top	yes_lobed	yes	yes_thin	красные ягоды на колоске	medium
+29v	1	blue_pointed_buds_top	yes_olive_fringed	yes	yes_tan	синие заострённые бутоны	medium
+30r	1	blue_tubular_flower_clusters	yes_narrow	yes	yes_thin	синие трубчатые цветки	high
+30v	1	yellow_round_berries_top	yes_brown_olive	yes	yes_brown_mass	жёлтые ягоды на ветках	high
+31r	1	white_flower_clusters_top	yes_big_green	yes_thick	yes_red_thick	белые соцветия, толстый красный корень	high
+31v	1	blue_flowers_plus_top_cluster	yes_zigzag_brown_green	yes	yes_brown_fibrous	синие цветки, зубчатые листья	medium
+32r	1	small_blue_flower_clusters	yes_ovate	yes	faint_green	мелкие синие соцветия	high
+32v	1	dark_blue_bell_flowers_x3	yes_star	yes	yes_brown_long	три тёмно-синих колокольчика	high
+33r	1	round_green_seed_heads	yes_broad	yes	yes_red_brown	округлые зелёные головки	medium
+33v	1	large_blue_cream_flower_head	yes_spiky	yes	yes_round_bodies	крупное соцветие с синими прицветниками	high
+34r	1	spiky_blue_flower_tops	yes_dark_wide	yes	yes_red	колючие цветки сверху	medium
+34v	1	round_green_brown_fruits	no_clear	yes	yes_red	круглые плоды на ветвях	high
+35r	1	blue_curled_flower_top	yes_brown_cup	yes_pink	yes_red_brown	синий цветок сверху, коричневая чаша	medium
+35v	1	blue_small_flowers_red_berries	yes_round_dark	yes	yes_green_brown	мелкие синие цветки, красные ягоды	high
+36r	1	blue_flowers_top	yes_lobed_yellow	yes	yes_brown	синие цветки и лобастые листья	high
+36v	1	brown_white_seed_clusters	yes_lobed_star	yes	yes_brown	коричневые соцветия-семена	medium
+37r	1	red_brown_berry_clusters	yes_pointed	yes	yes_brown	гроздья ягод, заострённые листья	high
+37v	1	blue_buds_red_tip	yes_round_lobed	yes	yes_brown	синие бутоны с красными кончиками	high
+38r	1	white_small_flower_buds_base	yes_feathery_cutouts	yes	yes_red	белые бутоны у основания	medium
+38v	1	blue_star_flower_top	yes_scaly_pinecone	yes	yes_brown	синяя звезда сверху, чешуйчатый колосок	medium
+39r	1	blue_flower_top_one	yes_long_clustered	yes	yes_rhizome_tubers	несколько побегов из общего корневища	medium
+39v	1	blue_flower_clusters	yes_lobed_long	yes	yes_red	синие соцветия	high
+40r	1	flower_head_blue_white_plus_green_pod	yes_feathery	yes	yes_thin_red	цветочная головка и зелёный стручок	high
+40v	1	large_flower_head_red_body	yes_round	yes	yes_red_tubers	круглые красные корнеплоды	high
+41r	1	spiked_green_flower_clusters	yes_feathery	yes	yes_brown_tubers	колосья зелёных бутонов	medium
+41v	1	blue_dotted_cluster_top	yes_feathery_green	yes	yes_red_tubers	синие точки-бутоны сверху, красные корнеплоды	high
+42r	1	none_clear_red_leaves	yes_big_single	yes	yes_brown	один крупный лист и красные листья	medium
+42v	1	none	yes_broad_cluster	yes	yes_brown	пучок широких листьев без цветка	medium
+43r	1	yellow_flower_heads_row	yes_rounded	yes	yes_mass	ряд растений с жёлтыми соцветиями	high
+43v	2	wheat_like_spikes	yes_wavy_pointed	yes	yes_bulb	колосья и корневище	medium
+44r	1	fan_flower_blue_green_top	yes_none_clear	yes	yes_long_red	веерообразный цветок сверху	high
+44v	1	pink_buds_top	yes_lobed	yes	yes_tan	розовые бутоны сверху	medium
+45r	1	blue_small_flowers_spikes	yes_pointed_yellow	yes	yes_red_segmented	синие колосья	medium
+45v	1	blue_flower_clusters	yes_narrow	yes	yes_nodular_rhizome	узловатый корень с красными узлами	high
+46r	1	yellow_white_flower_heads_x4	yes_wavy	yes	yes_fibrous_mass	жёлто-белые соцветия	high
+46v	1	blue_yellow_flower_heads	yes_spiky	yes	yes_radial	синие и жёлтые соцветия, радиальный корень	high
+47r	1	none	yes_large_single	yes	yes_red	один большой лист и красный корень	high
+47v	1	blue_5petal_flowers_x3	yes_broad	yes	yes_brown	три синих цветка	high
+48r	1	white_fuzzy_flowers_top	yes_fan_shells	yes	yes_fine	белые пушистые соцветия	medium
+48v	1	blue_yellow_small_flowers	yes_lobed_serrated	yes	yes_tan	мелкие синие и жёлтые цветки	medium
+49r	1	blue_tubular_flowers_red_buds	yes_round_dark	yes	yes_brown_tuber	синие трубчатые цветки и красные бутоны	high
+49v	1	blue_flower_top_small	yes_green_round_cluster	yes	yes_root	зелёная округлая крона, синий цветок	medium
+50r	1	starburst_flower_head_blue	yes_lobed_blue	yes	yes_tan_multiple	цветок-звезда с синими прицветниками	high
+50v	1	blue_fan_flower_top	yes_large_round	yes	yes_tan_spiny	синее веерное соцветие	high
+51r	1	red_white_flowers_x5	yes_jagged	yes	yes_red_thick	пять цветков красно-белых	high
+51v	1	blue_berry_clusters	yes_wavy	yes	yes_tan	синие ягоды на ветвях	high
+52r	1	blue_flower_top_small	yes_narrow	yes	yes_red_bulb	красная луковица	high
+52v	1	green_spiky_bracts_top	yes_spiky_bracts	yes	yes_tan	колючие прицветники, корень	medium
+53r	1	pink_white_flower_clusters	yes_brown_spiky	yes	faint_brown	розово-белые соцветия, коричневые колючие листья	medium
+53v	1	red_white_flower_blue_core_top	yes_narrow	yes	yes_brown	цветок с синим центром сверху	high
+54r	1	green_pods_top	yes_feathery	yes	yes_whitish	зелёные стручки сверху	high
+54v	1	blue_buds_arching	yes_narrow	yes	yes_red_bulbous	синие бутоны на дуге, красный корень	high
+55r	1	red_buds_with_blue_tips_x3	yes_lobed	yes	yes_tan_bulb	три красных бутона с синими кончиками	high
+55v	1	blue_berry_cluster_top	yes_huge_single	yes	yes_brown	синие ягоды сверху, большой лист	high
+56v	1	blue_star_top_small	yes_big_fern_like	no_visible	yes_red	один крупный папоротниковый лист, синий цветок в углу	high
+57r	1	blue_flowers_small_x4	yes_lobed	yes	yes_tan_bulb	мелкие синие цветки, лобастые листья	high
+65r	1	small_white_star_flowers_top	yes_lobed_feathery	yes	yes_brown_tubers	коричневые корнеплоды	high
+65v	1	blue_flower_top_plus_green_clusters	yes_narrow	yes	yes_tan	круглые зелёные бутоны-кластеры	medium
+66v	1	bract_cone_top	yes_side_curled	yes	yes_red	конусовидное соцветие из прицветников	medium
