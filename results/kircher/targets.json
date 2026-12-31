@@ -1,0 +1,217 @@
+{
+  "full": {
+    "metrics": {
+      "junction_obe": 1.6181999999999999,
+      "mattr_500": 0.54184,
+      "hapax_share_of_types": 0.6964600000000001,
+      "mean_word_glyphs": 4.5968,
+      "word_cond_entropy_bits_H(w|prev)": 3.04708,
+      "zipf_slope_top1000": -0.9914,
+      "glyph_cond_entropy_bits_H(g|prev)": 1.92452,
+      "glyph_entropy_bits": 3.8349800000000003,
+      "immediate_repeat_share": 0.009479999999999999,
+      "word_len_entropy_bits": 2.71074
+    },
+    "spread": {
+      "junction_obe": 0.09527434072193836,
+      "mattr_500": 0.0550489600265073,
+      "hapax_share_of_types": 0.02070611020930781,
+      "mean_word_glyphs": 0.11409294456713802,
+      "word_cond_entropy_bits_H(w|prev)": 0.3434384908538937,
+      "zipf_slope_top1000": 0.026254523419784247,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.1321722625969609,
+      "glyph_entropy_bits": 0.030536813848206182,
+      "immediate_repeat_share": 0.0016452963258939103,
+      "word_len_entropy_bits": 0.0295724195831183
+    },
+    "defined": [
+      "junction_obe",
+      "mattr_500",
+      "hapax_share_of_types",
+      "mean_word_glyphs",
+      "word_cond_entropy_bits_H(w|prev)",
+      "zipf_slope_top1000",
+      "glyph_cond_entropy_bits_H(g|prev)",
+      "glyph_entropy_bits",
+      "immediate_repeat_share",
+      "word_len_entropy_bits"
+    ],
+    "n_tokens": 5000,
+    "n_windows": 5
+  },
+  "currier_A": {
+    "metrics": {
+      "junction_obe": 1.3808,
+      "mattr_500": 0.61364,
+      "hapax_share_of_types": 0.72346,
+      "mean_word_glyphs": 4.0812,
+      "word_cond_entropy_bits_H(w|prev)": 2.68336,
+      "zipf_slope_top1000": -0.9437999999999999,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.26946,
+      "glyph_entropy_bits": 3.93738,
+      "immediate_repeat_share": 0.009920000000000002,
+      "word_len_entropy_bits": 2.7062200000000005
+    },
+    "spread": {
+      "junction_obe": 0.04311844153027797,
+      "mattr_500": 0.026333875521844456,
+      "hapax_share_of_types": 0.009175946817631396,
+      "mean_word_glyphs": 0.1663406144030978,
+      "word_cond_entropy_bits_H(w|prev)": 0.2046911893560637,
+      "zipf_slope_top1000": 0.022829805080201597,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.03190200620650689,
+      "glyph_entropy_bits": 0.010338616928777224,
+      "immediate_repeat_share": 0.0011256109452204169,
+      "word_len_entropy_bits": 0.03868923622921502
+    },
+    "defined": [
+      "junction_obe",
+      "mattr_500",
+      "hapax_share_of_types",
+      "mean_word_glyphs",
+      "word_cond_entropy_bits_H(w|prev)",
+      "zipf_slope_top1000",
+      "glyph_cond_entropy_bits_H(g|prev)",
+      "glyph_entropy_bits",
+      "immediate_repeat_share",
+      "word_len_entropy_bits"
+    ],
+    "n_tokens": 5000,
+    "n_windows": 5
+  },
+  "currier_B": {
+    "metrics": {
+      "junction_obe": 1.6506,
+      "mattr_500": 0.57524,
+      "hapax_share_of_types": 0.69844,
+      "mean_word_glyphs": 4.6018,
+      "word_cond_entropy_bits_H(w|prev)": 2.83608,
+      "zipf_slope_top1000": -0.9742,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.0141,
+      "glyph_entropy_bits": 3.8552800000000005,
+      "immediate_repeat_share": 0.008220000000000002,
+      "word_len_entropy_bits": 2.7409399999999997
+    },
+    "spread": {
+      "junction_obe": 0.08445294547853255,
+      "mattr_500": 0.04876128587311864,
+      "hapax_share_of_types": 0.014185133062470703,
+      "mean_word_glyphs": 0.12362321788402056,
+      "word_cond_entropy_bits_H(w|prev)": 0.2864177665578725,
+      "zipf_slope_top1000": 0.026789923478800742,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.13041836527115344,
+      "glyph_entropy_bits": 0.03627681077492901,
+      "immediate_repeat_share": 0.001749857137025763,
+      "word_len_entropy_bits": 0.039420464228621194
+    },
+    "defined": [
+      "junction_obe",
+      "mattr_500",
+      "hapax_share_of_types",
+      "mean_word_glyphs",
+      "word_cond_entropy_bits_H(w|prev)",
+      "zipf_slope_top1000",
+      "glyph_cond_entropy_bits_H(g|prev)",
+      "glyph_entropy_bits",
+      "immediate_repeat_share",
+      "word_len_entropy_bits"
+    ],
+    "n_tokens": 5000,
+    "n_windows": 5
+  },
+  "fit": {
+    "metrics": {
+      "junction_obe": 1.3980000000000001,
+      "mattr_500": 0.6152799999999999,
+      "hapax_share_of_types": 0.71074,
+      "mean_word_glyphs": 4.065600000000001,
+      "word_cond_entropy_bits_H(w|prev)": 2.6604799999999997,
+      "zipf_slope_top1000": -0.9443999999999999,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.30728,
+      "glyph_entropy_bits": 3.94332,
+      "immediate_repeat_share": 0.00928,
+      "word_len_entropy_bits": 2.6876399999999996
+    },
+    "spread": {
+      "junction_obe": 0.07151573253487653,
+      "mattr_500": 0.015075377275544406,
+      "hapax_share_of_types": 0.004286373758784919,
+      "mean_word_glyphs": 0.07506863526133933,
+      "word_cond_entropy_bits_H(w|prev)": 0.09320038626529388,
+      "zipf_slope_top1000": 0.006730527468185511,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.012570879046431092,
+      "glyph_entropy_bits": 0.005332166539034569,
+      "immediate_repeat_share": 0.0009859006035092988,
+      "word_len_entropy_bits": 0.01711382482088669
+    },
+    "defined": [
+      "junction_obe",
+      "mattr_500",
+      "hapax_share_of_types",
+      "mean_word_glyphs",
+      "word_cond_entropy_bits_H(w|prev)",
+      "zipf_slope_top1000",
+      "glyph_cond_entropy_bits_H(g|prev)",
+      "glyph_entropy_bits",
+      "immediate_repeat_share",
+      "word_len_entropy_bits"
+    ],
+    "n_tokens": 5000,
+    "n_windows": 5
+  },
+  "hold": {
+    "metrics": {
+      "junction_obe": 1.65,
+      "mattr_500": 0.59618,
+      "hapax_share_of_types": 0.7085199999999999,
+      "mean_word_glyphs": 4.566000000000001,
+      "word_cond_entropy_bits_H(w|prev)": 2.56618,
+      "zipf_slope_top1000": -0.9470000000000001,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.1439,
+      "glyph_entropy_bits": 3.8677,
+      "immediate_repeat_share": 0.00854,
+      "word_len_entropy_bits": 2.75174
+    },
+    "spread": {
+      "junction_obe": 0.0316938479834809,
+      "mattr_500": 0.06647922231795433,
+      "hapax_share_of_types": 0.013127147443370919,
+      "mean_word_glyphs": 0.028337254630609505,
+      "word_cond_entropy_bits_H(w|prev)": 0.38607092224097883,
+      "zipf_slope_top1000": 0.04359472445147461,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.19296611101434363,
+      "glyph_entropy_bits": 0.035246418257746395,
+      "immediate_repeat_share": 0.0021184900282984575,
+      "word_len_entropy_bits": 0.03479745680362282
+    },
+    "defined": [
+      "junction_obe",
+      "mattr_500",
+      "hapax_share_of_types",
+      "mean_word_glyphs",
+      "word_cond_entropy_bits_H(w|prev)",
+      "zipf_slope_top1000",
+      "glyph_cond_entropy_bits_H(g|prev)",
+      "glyph_entropy_bits",
+      "immediate_repeat_share",
+      "word_len_entropy_bits"
+    ],
+    "n_tokens": 5000,
+    "n_windows": 5
+  },
+  "_meta": {
+    "selfcheck": {
+      "junction_obe": true,
+      "junction_obe2": false,
+      "mattr_500": true,
+      "hapax_share_of_types": true,
+      "mean_word_glyphs": true,
+      "word_cond_entropy_bits_H(w|prev)": true,
+      "zipf_slope_top1000": true,
+      "glyph_cond_entropy_bits_H(g|prev)": true,
+      "glyph_entropy_bits": true,
+      "immediate_repeat_share": true,
+      "word_len_entropy_bits": true
+    }
+  }
+}
