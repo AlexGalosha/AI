@@ -1,0 +1,198 @@
+{
+  "A_H": {
+    "n_tokens": 8062,
+    "n_folios": 127,
+    "metrics": {
+      "junction_obe": 1.3727500000000001,
+      "mattr_500": 0.5868,
+      "hapax_share_of_types": 0.7306250000000001,
+      "mean_word_glyphs": 3.94475,
+      "word_cond_entropy_bits_H(w|prev)": 1.9216,
+      "zipf_slope_top1000": -0.674,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.1966,
+      "glyph_entropy_bits": 3.92135,
+      "immediate_repeat_share": 0.009225,
+      "word_len_entropy_bits": 2.65285
+    },
+    "spread": {
+      "junction_obe": 0.07666105051893472,
+      "mattr_500": 0.003766519171153434,
+      "hapax_share_of_types": 0.008391017022189032,
+      "mean_word_glyphs": 0.05668847619519621,
+      "word_cond_entropy_bits_H(w|prev)": 0.03198395431045586,
+      "zipf_slope_top1000": 0.005887840577551903,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.057782754059205965,
+      "glyph_entropy_bits": 0.009075424691623644,
+      "immediate_repeat_share": 0.002056493779875511,
+      "word_len_entropy_bits": 0.05609500869061355
+    }
+  },
+  "A_P": {
+    "n_tokens": 2589,
+    "n_folios": 16,
+    "metrics": {
+      "junction_obe": 1.64025,
+      "mattr_500": 0.6459999999999999,
+      "hapax_share_of_types": 0.759975,
+      "mean_word_glyphs": 4.57525,
+      "word_cond_entropy_bits_H(w|prev)": 1.530375,
+      "zipf_slope_top1000": -0.60225,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.20505,
+      "glyph_entropy_bits": 3.8443499999999995,
+      "immediate_repeat_share": 0.007125,
+      "word_len_entropy_bits": 2.7806499999999996
+    },
+    "spread": {
+      "junction_obe": 0.04404826897847403,
+      "mattr_500": 0.0025298221281346706,
+      "hapax_share_of_types": 0.010468166028488492,
+      "mean_word_glyphs": 0.03026962173533057,
+      "word_cond_entropy_bits_H(w|prev)": 0.014970276105224794,
+      "zipf_slope_top1000": 0.006994045086119102,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.008985358460666261,
+      "glyph_entropy_bits": 0.01816966336140166,
+      "immediate_repeat_share": 0.0014338177476002076,
+      "word_len_entropy_bits": 0.02629860579321022
+    }
+  },
+  "B_B": {
+    "n_tokens": 6386,
+    "n_folios": 19,
+    "metrics": {
+      "junction_obe": 1.56325,
+      "mattr_500": 0.5073,
+      "hapax_share_of_types": 0.6734,
+      "mean_word_glyphs": 4.5847500000000005,
+      "word_cond_entropy_bits_H(w|prev)": 2.2881,
+      "zipf_slope_top1000": -0.785,
+      "glyph_cond_entropy_bits_H(g|prev)": 1.76885,
+      "glyph_entropy_bits": 3.798025,
+      "immediate_repeat_share": 0.0103,
+      "word_len_entropy_bits": 2.6862749999999997
+    },
+    "spread": {
+      "junction_obe": 0.10514870422406547,
+      "mattr_500": 0.010640175437150168,
+      "hapax_share_of_types": 0.02787041442103079,
+      "mean_word_glyphs": 0.10124681064935646,
+      "word_cond_entropy_bits_H(w|prev)": 0.02848391358878429,
+      "zipf_slope_top1000": 0.010801234497346443,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.056988800069253394,
+      "glyph_entropy_bits": 0.02185549130081499,
+      "immediate_repeat_share": 0.0016990193249832879,
+      "word_len_entropy_bits": 0.019745948951620348
+    }
+  },
+  "B_C": {
+    "n_tokens": 1167,
+    "n_folios": 4,
+    "metrics": {
+      "junction_obe": 2.082,
+      "mattr_500": 0.6853,
+      "hapax_share_of_types": 0.7687,
+      "mean_word_glyphs": 4.676,
+      "word_cond_entropy_bits_H(w|prev)": 1.429,
+      "zipf_slope_top1000": -0.548,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.3185,
+      "glyph_entropy_bits": 3.889,
+      "immediate_repeat_share": 0.0128,
+      "word_len_entropy_bits": 2.8238
+    },
+    "spread": {
+      "junction_obe": 0.041640000999999996,
+      "mattr_500": 0.013706001,
+      "hapax_share_of_types": 0.015374001,
+      "mean_word_glyphs": 0.093520001,
+      "word_cond_entropy_bits_H(w|prev)": 0.028580001,
+      "zipf_slope_top1000": 0.010960001,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.046370000999999994,
+      "glyph_entropy_bits": 0.077780001,
+      "immediate_repeat_share": 0.00025600100000000006,
+      "word_len_entropy_bits": 0.056476001
+    }
+  },
+  "B_H": {
+    "n_tokens": 3477,
+    "n_folios": 127,
+    "metrics": {
+      "junction_obe": 1.414,
+      "mattr_500": 0.6099,
+      "hapax_share_of_types": 0.72055,
+      "mean_word_glyphs": 4.3235,
+      "word_cond_entropy_bits_H(w|prev)": 1.7868249999999999,
+      "zipf_slope_top1000": -0.65875,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.111225,
+      "glyph_entropy_bits": 3.8853,
+      "immediate_repeat_share": 0.0067,
+      "word_len_entropy_bits": 2.685775
+    },
+    "spread": {
+      "junction_obe": 0.07296574538781876,
+      "mattr_500": 0.009640885159914837,
+      "hapax_share_of_types": 0.004739549908307041,
+      "mean_word_glyphs": 0.044162578427140504,
+      "word_cond_entropy_bits_H(w|prev)": 0.05079142808256791,
+      "zipf_slope_top1000": 0.005909032633745284,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.009569874607329077,
+      "glyph_entropy_bits": 0.012237374446070216,
+      "immediate_repeat_share": 0.0024494897427831783,
+      "word_len_entropy_bits": 0.012895315686971871
+    }
+  },
+  "B_S": {
+    "n_tokens": 10890,
+    "n_folios": 25,
+    "metrics": {
+      "junction_obe": 1.75775,
+      "mattr_500": 0.614,
+      "hapax_share_of_types": 0.7140500000000001,
+      "mean_word_glyphs": 4.78125,
+      "word_cond_entropy_bits_H(w|prev)": 1.79665,
+      "zipf_slope_top1000": -0.669,
+      "glyph_cond_entropy_bits_H(g|prev)": 1.931,
+      "glyph_entropy_bits": 3.796175,
+      "immediate_repeat_share": 0.0074,
+      "word_len_entropy_bits": 2.795575
+    },
+    "spread": {
+      "junction_obe": 0.09074276830690144,
+      "mattr_500": 0.05722749921730517,
+      "hapax_share_of_types": 0.02383561760615126,
+      "mean_word_glyphs": 0.07063698275926936,
+      "word_cond_entropy_bits_H(w|prev)": 0.2932691198654687,
+      "zipf_slope_top1000": 0.05626721958654078,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.11878027333414148,
+      "glyph_entropy_bits": 0.026338738896664552,
+      "immediate_repeat_share": 0.003514730904825195,
+      "word_len_entropy_bits": 0.04162670416931892
+    }
+  },
+  "B_T": {
+    "n_tokens": 2145,
+    "n_folios": 6,
+    "metrics": {
+      "junction_obe": 1.68325,
+      "mattr_500": 0.5719,
+      "hapax_share_of_types": 0.7024250000000001,
+      "mean_word_glyphs": 4.46125,
+      "word_cond_entropy_bits_H(w|prev)": 1.8436750000000002,
+      "zipf_slope_top1000": -0.7092499999999999,
+      "glyph_cond_entropy_bits_H(g|prev)": 2.03155,
+      "glyph_entropy_bits": 3.9048,
+      "immediate_repeat_share": 0.005925000000000001,
+      "word_len_entropy_bits": 2.734625
+    },
+    "spread": {
+      "junction_obe": 0.07948322674208279,
+      "mattr_500": 0.007030410135025337,
+      "hapax_share_of_types": 0.0075438164523447355,
+      "mean_word_glyphs": 0.015063753405664364,
+      "word_cond_entropy_bits_H(w|prev)": 0.039142677050332975,
+      "zipf_slope_top1000": 0.008995369179009099,
+      "glyph_cond_entropy_bits_H(g|prev)": 0.021741895041601036,
+      "glyph_entropy_bits": 0.008776863524820959,
+      "immediate_repeat_share": 0.0009604686356149274,
+      "word_len_entropy_bits": 0.00291590466236483
+    }
+  }
+}

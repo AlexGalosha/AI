@@ -1,0 +1,96 @@
+{
+  "greedy_order_first20": [
+    "f100r",
+    "f101r",
+    "f17v",
+    "f89r2",
+    "f102v1",
+    "f88v",
+    "f102r1",
+    "f99v",
+    "f99r",
+    "f102r2",
+    "f102v2",
+    "f90v1",
+    "f87r",
+    "f96r",
+    "f93r",
+    "f93v",
+    "f20r",
+    "f7r",
+    "f42v",
+    "f21r"
+  ],
+  "rows": [
+    {
+      "metric": "junction_obe",
+      "original": 1.793,
+      "greedy_reorder": 1.793,
+      "random_mean": 1.793,
+      "random_sd": 0.0,
+      "reorder_vs_random_z": 0.0,
+      "abs_shift": 0.0,
+      "abs_shift_in_sd": 0.0
+    },
+    {
+      "metric": "mattr_500",
+      "original": 0.6178,
+      "greedy_reorder": 0.6111,
+      "random_mean": 0.6408,
+      "random_sd": 0.0008,
+      "reorder_vs_random_z": -37.29,
+      "abs_shift": 0.0067,
+      "abs_shift_in_sd": 8.4
+    },
+    {
+      "metric": "hapax_share_of_types",
+      "original": 0.7012,
+      "greedy_reorder": 0.7012,
+      "random_mean": 0.7012,
+      "random_sd": 0.0,
+      "reorder_vs_random_z": 0.0,
+      "abs_shift": 0.0,
+      "abs_shift_in_sd": 0.0
+    },
+    {
+      "metric": "mean_word_glyphs",
+      "original": 4.483,
+      "greedy_reorder": 4.483,
+      "random_mean": 4.483,
+      "random_sd": 0.0,
+      "reorder_vs_random_z": 1.0,
+      "abs_shift": 0.0,
+      "abs_shift_in_sd": 0.0
+    },
+    {
+      "metric": "word_cond_entropy_bits_H(w|prev)",
+      "original": 4.3963,
+      "greedy_reorder": 4.3963,
+      "random_mean": 4.3963,
+      "random_sd": 0.0,
+      "reorder_vs_random_z": 1.0,
+      "abs_shift": 0.0,
+      "abs_shift_in_sd": 0.0
+    },
+    {
+      "metric": "zipf_slope_top1000",
+      "original": -1.019,
+      "greedy_reorder": -1.019,
+      "random_mean": -1.019,
+      "random_sd": 0.0,
+      "reorder_vs_random_z": 0.0,
+      "abs_shift": 0.0,
+      "abs_shift_in_sd": 0.0
+    },
+    {
+      "metric": "immediate_repeat_share",
+      "original": 0.0089,
+      "greedy_reorder": 0.0089,
+      "random_mean": 0.0089,
+      "random_sd": 0.0,
+      "reorder_vs_random_z": -1.0,
+      "abs_shift": 0.0,
+      "abs_shift_in_sd": 0.0
+    }
+  ]
+}
