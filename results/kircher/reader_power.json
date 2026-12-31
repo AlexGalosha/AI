@@ -1,0 +1,59 @@
+{
+  "power": {
+    "hidden": "poggio_Facetiae.txt",
+    "train_files": 24,
+    "char_acc_full": 0.995,
+    "char_acc_freq_only": 0.1987,
+    "power_ok": true,
+    "criterion": "acc_full >= 0.40 и acc_full >= 2 x acc_freq_only"
+  },
+  "bands": {
+    "native_latin_loo_scores": {
+      "Anonimo - Chronicon marchiae Tarvisinae et Lombardiae.txt": -2.42,
+      "Beccadelli_alphonsiregis.txt": -2.435,
+      "Boncompagnus de Signa - Cedrus.txt": -2.411,
+      "Bonus Lucensis - Cedrus Libani.txt": -2.409,
+      "Clara Assisiensis - Benedictio.txt": -2.407,
+      "CorrespondenceHenryVII_1504.txt": -2.465,
+      "Crassullus Angelus (Philippus) - Annalium Philippi Crassuli de rebus Tarentinis.txt": -2.523,
+      "Dante_ De Vulgari Eloquentia I.txt": -2.43,
+      "De_monarchia.txt": -2.417,
+      "GestaRomanorum_13-14s.txt": -2.446,
+      "Gothofredus de Bussero - Chronica.txt": -2.511,
+      "Gregory IX_ Decretals I.txt": -2.412,
+      "Iacobus de Dinanto - Ars Arengandi.txt": -2.417,
+      "Iacobus de Dinanto - Comentum Tullii.txt": -2.412,
+      "Iacobus de Varagine - Chronica civitatis Ianuensis.txt": -2.46,
+      "Liber Kalilae et Dimnae.txt": -2.453,
+      "Magna Carta_1215.txt": -2.457,
+      "Marcus Antonius Sabellicus - De latinae linguae reparatione.txt": -2.446,
+      "ThomasKempis_I_14-15siece.txt": -2.438,
+      "[Alexander IV] - Bulla canonizationis Sanctae Clarae Assisiensis.txt": -2.436,
+      "alberti_deporcaria.txt": -2.425,
+      "de Bury_ Philobiblon_13-14s.txt": -2.435,
+      "foedusaeternumfratrum_1291.txt": -2.437,
+      "petrarca_testamentum.txt": -2.479,
+      "poggio_Facetiae.txt": -2.44
+    },
+    "native_min": -2.523,
+    "native_mean": -2.441,
+    "positive_control_matched": -2.482,
+    "generator_decode_scores": [
+      -2.271,
+      -2.237,
+      -2.276
+    ],
+    "generator_mean": -2.261,
+    "generator_sd": 0.021
+  },
+  "manuscript": {
+    "hold_tokens": 21830,
+    "reader_score": -2.258,
+    "perm_mean": -2.828,
+    "in_latin_band": true,
+    "in_generator_band": true,
+    "discriminative": false,
+    "verdict": "inconclusive",
+    "criterion": "v2.1: passed — ≥ согласованного положительного контроля И pos_ctrl > полоса генератора +2sd; rejected — < min(латынь LOO) и в полосе генератора при дискриминативной статистике; иначе inconclusive"
+  }
+}
