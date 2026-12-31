@@ -1,0 +1,919 @@
+"""Генеративные семейства гипотез (kind=generator).
+
+Каждое семейство — контролируемая реализация известного класса моделей.
+Пометка «упрощённая» означает: воспроизводит класс, а не точную публикацию;
+это ограничение попадает в область действия (scope) при исключении.
+
+  word_shuffle        — контроль: перемешивание слов (порядок уничтожен)
+  glyph_markov        — глифовая цепь k-го порядка; cross_space=1 переносит
+                        контекст через пробел (класс, воспроизводящий стык)
+  copy_modify         — копирование недавнего слова с мутацией (Timm–Schinner,
+                        упрощённо; калибровка по умолчанию из FINDINGS §6)
+  rugg_grille         — слова из независимых фрагментов «начало/середина/конец»
+                        (решётка Кардано, упрощённо)
+  keyless_reuse       — генератор без ключа: повтор словаря + локальные копии +
+                        неологизмы по привычкам письма (в духе Schwartz 2026)
+  verbose_homophonic  — гомофонный многоалфавитный шифр в духе Naibbe (Greshko
+                        2025) с опциональным правилом стыка (coupling) — развитие H1b
+  anagram_cipher      — анаграммирование букв источника (класс Kondrak 2018;
+                        по Schwartz 2026 тест неинформативен — контроль)
+"""
+from __future__ import annotations
+
+import random
+import re
+import unicodedata
+from collections import Counter, defaultdict
+
+from voynich.ivtff import glyphs_of
+from voynich.metrics import Lines, rechunk
+
+from .base import DataUnavailable, GenContext, Hypothesis
+from ..registry import register_family
+
+# маркер пробела в глифовом потоке
+SPACE = "|"
+PAD = "^"
+
+
+def _rechunk_like(tokens: list[str], ctx: GenContext) -> Lines:
+    return rechunk(tokens, ctx.line_lengths)
+
+
+@register_family
+class WordShuffle(Hypothesis):
+    """Слова рукописи перемешаны (та же лексика, порядок уничтожен)."""
+
+    family_id = "word_shuffle"
+    summary = "контроль: перемешивание слов, связи между словами уничтожены"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {}
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        tokens = [w for line in ctx.fit_lines for w in line]
+        rng.shuffle(tokens)
+        return _rechunk_like(tokens[: ctx.n_tokens], ctx)
+
+
+@register_family
+class GlyphMarkov(Hypothesis):
+    """Глифовая цепь k-го порядка по потоку глифов, где пробел — глиф «|».
+
+    cross_space=0: после пробела контекст сбрасывается (слово независимо) —
+    класс, который НЕ воспроизводит стык y|q (FINDINGS §2).
+    cross_space=1: контекст проходит через пробел — класс, который
+    воспроизводит стык (FINDINGS §9: 1.78–1.80).
+    """
+
+    family_id = "glyph_markov"
+    summary = "глифовая цепь k-го порядка; cross_space — перенос контекста через пробел"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"k": 2, "cross_space": 1}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"k": [1, 2, 3], "cross_space": [0, 1]}
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        k = int(self.params.get("k", 2))
+        cross = int(self.params.get("cross_space", 1))
+        fn = self.glyph_fn()
+
+        trans: dict[tuple, Counter] = defaultdict(Counter)
+        start_ctx = (PAD,) * k
+        for line in ctx.fit_lines:
+            stream: list[str] = [PAD] * k
+            for w in line:
+                gs = fn(w)
+                if not gs:
+                    continue
+                for g in gs:
+                    trans[tuple(stream[-k:])][g] += 1
+                    stream.append(g)
+                trans[tuple(stream[-k:])][SPACE] += 1
+                stream.append(SPACE)
+        if len(stream) > k:
+            trans[tuple(stream[-k:])]["\n"] += 1
+
+        unigrams = Counter(ctx.glyph_unigrams or {"d": 1})
+        glyphs = list(unigrams.keys())
+
+        out: Lines = []
+        budget = ctx.n_tokens
+        while budget > 0:
+            ctx_state = list(start_ctx)
+            words: list[str] = []
+            cur: list[str] = []
+            guard = 0
+            while guard < 4000:
+                guard += 1
+                key = tuple(ctx_state[-k:])
+                choices = trans.get(key)
+                if not choices:
+                    nxt = rng.choice(glyphs)
+                else:
+                    nxt = rng.choices(list(choices.keys()), weights=list(choices.values()))[0]
+                if nxt == "\n":
+                    break
+                if nxt == SPACE:
+                    if cur:
+                        words.append("".join(cur))
+                        cur = []
+                        budget -= 1
+                        if budget <= 0:
+                            break
+                    if not cross:
+                        ctx_state = [PAD] * k
+                    else:
+                        ctx_state.append(SPACE)  # пробел — часть контекста (перенос через пробел)
+                    continue
+                cur.append(nxt)
+                if len(cur) > 30:
+                    words.append("".join(cur))
+                    cur = []
+                    budget -= 1
+                    if budget <= 0:
+                        break
+                    if not cross:
+                        ctx_state = [PAD] * k
+                    else:
+                        ctx_state.append(SPACE)
+                    continue
+                ctx_state.append(nxt)
+            if cur:
+                words.append("".join(cur))
+                budget -= 1
+            if not words:
+                words = ["daiin"]
+            out.append(words)
+        return out
+
+
+@register_family
+class CopyModify(Hypothesis):
+    """Копирование недавнего слова с заменой 1–2 глифов (упрощённый Timm–Schinner).
+
+    Параметры по умолчанию — результат калибровки по лексике ZL3b
+    (scripts/calibrate_copymod.py, FINDINGS §6).
+    """
+
+    family_id = "copy_modify"
+    summary = "копия недавнего слова с мутацией глифов (Timm–Schinner, упрощённо)"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"window": 1000, "p_new": 0.02, "p_exact": 0.7, "p_two": 0.95}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"window": (50, 3000), "p_new": (0.005, 0.2), "p_exact": (0.0, 1.0), "p_two": (0.0, 1.0)}
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        fn = self.glyph_fn()
+        window = max(10, int(self.params["window"]))
+        p_new = float(self.params["p_new"])
+        p_exact = float(self.params["p_exact"])
+        p_two = float(self.params["p_two"])
+
+        vocab = Counter(w for line in ctx.fit_lines for w in line)
+        vocab_words = list(vocab.keys())
+        vocab_w = list(vocab.values())
+        glyph_w = list(ctx.glyph_unigrams.values()) or [1.0]
+        glyph_keys = list(ctx.glyph_unigrams.keys()) or ["d", "a", "i", "n"]
+
+        recent: list[str] = []
+        out: Lines = []
+        budget = ctx.n_tokens
+        while budget > 0:
+            line_len = ctx.line_lengths[len(out) % len(ctx.line_lengths)]
+            line: list[str] = []
+            for _ in range(min(line_len, budget)):
+                r = rng.random()
+                if recent and r > p_new:
+                    src = recent[-rng.randrange(1, min(window, len(recent)) + 1)]
+                    if rng.random() < p_exact:
+                        w = src
+                    else:
+                        gs = fn(src)
+                        n_mut = 2 if rng.random() < p_two else 1
+                        gs = list(gs)
+                        for _ in range(n_mut):
+                            i = rng.randrange(len(gs))
+                            gs[i] = rng.choices(glyph_keys, weights=glyph_w)[0]
+                        w = "".join(gs)
+                else:
+                    w = rng.choices(vocab_words, weights=vocab_w)[0]
+                line.append(w)
+                recent.append(w)
+                if len(recent) > window:
+                    recent.pop(0)
+                budget -= 1
+                if budget <= 0:
+                    break
+            out.append(line)
+        return out
+
+
+@register_family
+class ChainHybrid(Hypothesis):
+    """Развитие перспективного направления №2 (база знаний): цепь через пробел
+    с лексическим контролем.
+
+    База — глифовая цепь k-го порядка с переносом контекста через пробел
+    (единственный класс, воспроизводящий стык y|q; FINDINGS §9). Добавлены
+    параметры, управляющие тем, что у чистой цепи расходится (FINDINGS §13):
+      - min_len     — минимальная длина слова в глифах (пробел запрещён, пока
+                      слово короче; у чистой цепи средняя длина 2.9 против 4.5);
+      - space_temp  — «температура» пробела: множитель веса P(SPACE|контекст);
+      - p_vocab     — доля слов, взятых частотно-взвешенно из словаря рукописи
+                      (влияает на TTR/hapax);
+      - p_repeat    — вероятность немедленного повтора предыдущего слова.
+    """
+
+    family_id = "chain_hybrid"
+    summary = "цепь через пробел + минимальная длина слова, температура пробела, словарные вставки"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"k": 2, "min_len": 4.0, "space_temp": 1.0, "p_vocab": 0.15, "p_repeat": 0.01}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"k": [2, 3], "min_len": (2.0, 6.0), "space_temp": (0.4, 2.5),
+                "p_vocab": (0.0, 0.6), "p_repeat": (0.0, 0.06)}
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        k = int(self.params.get("k", 2))
+        min_len = max(1, int(round(float(self.params.get("min_len", 4)))))
+        space_temp = float(self.params.get("space_temp", 1.0))
+        p_vocab = float(self.params.get("p_vocab", 0.0))
+        p_repeat = float(self.params.get("p_repeat", 0.0))
+        fn = self.glyph_fn()
+
+        trans: dict[tuple, Counter] = defaultdict(Counter)
+        for line in ctx.fit_lines:
+            stream: list[str] = [PAD] * k
+            for w in line:
+                gs = fn(w)
+                if not gs:
+                    continue
+                for g in gs:
+                    trans[tuple(stream[-k:])][g] += 1
+                    stream.append(g)
+                trans[tuple(stream[-k:])][SPACE] += 1
+                stream.append(SPACE)
+
+        vocab = Counter(w for line in ctx.fit_lines for w in line)
+        vocab_words, vocab_w = list(vocab.keys()), list(vocab.values())
+
+        out: Lines = []
+        budget = ctx.n_tokens
+        prev_word = ""
+        while budget > 0:
+            line: list[str] = []
+            line_len = ctx.line_lengths[len(out) % len(ctx.line_lengths)]
+            for _ in range(min(line_len, budget)):
+                if vocab_words and rng.random() < p_vocab:
+                    word = rng.choices(vocab_words, weights=vocab_w)[0]
+                elif prev_word and rng.random() < p_repeat:
+                    word = prev_word
+                else:
+                    ctx_state: list[str] = [PAD] * k
+                    cur: list[str] = []
+                    guard = 0
+                    while guard < 200:
+                        guard += 1
+                        choices = trans.get(tuple(ctx_state[-k:]))
+                        if not choices:
+                            break
+                        items = list(choices.items())
+                        if len(cur) < min_len:
+                            items = [(g, w) for g, w in items if g != SPACE] or items
+                        elif len(cur) >= min_len + 8:
+                            items = [(g, w) for g, w in items if g == SPACE] or items
+                        else:
+                            items = [(g, w * (space_temp if g == SPACE else 1.0)) for g, w in items]
+                        total = sum(w for _, w in items)
+                        if not total:
+                            break
+                        r = rng.random() * total
+                        acc = 0.0
+                        nxt = items[-1][0]
+                        for g, w in items:
+                            acc += w
+                            if r <= acc:
+                                nxt = g
+                                break
+                        if nxt == SPACE:
+                            break
+                        cur.append(nxt)
+                        ctx_state.append(nxt)
+                    word = "".join(cur) if cur else "daiin"
+                line.append(word)
+                prev_word = word
+                budget -= 1
+                if budget <= 0:
+                    break
+            out.append(line)
+        return out
+
+
+@register_family
+class ChainPositional(Hypothesis):
+    """Пункт 1 из итогов прогона: цепь через пробел + ПОЗИЦИОННАЯ длина слова.
+
+    У лучшей модели прогона (glyph_markov, cross_space=1) одна главная дыра —
+    длина слова 4.00 против 4.48 и её перенос fit→hold. Механизм: температура
+    пробела (множитель веса P(SPACE|контекст)) подбирается ОТДЕЛЬНО для третей
+    строки методом моментного согласования — симулируем слова с множителем,
+    сравниваем среднюю длину с эмпирической по этой трети, корректируем.
+    Естественные окончания цепи (в т.ч. на «y») сохраняются — в отличие от
+    принудительного задания длины, которое ломает стык y|q (проверено:
+    даёт obe 1.08 против 1.6 у чистой цепи).
+
+    gain — сила коррекции: 0 = чистая цепь (как glyph_markov), 1 = полное
+    согласование средней длины по третям строки.
+    """
+
+    family_id = "chain_positional"
+    summary = "цепь через пробел; температура пробела по третям строки, моментное согласование длины"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"k": 2, "gain": 1.0, "n_sim": 300}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"k": [2, 3], "gain": (0.0, 1.0), "n_sim": (100, 800)}
+
+    def _train(self, ctx: GenContext, fn) -> dict:
+        k = int(self.params.get("k", 2))
+        trans: dict[tuple, Counter] = defaultdict(Counter)
+        for line in ctx.fit_lines:
+            stream: list[str] = [PAD] * k
+            for w in line:
+                gs = fn(w)
+                if not gs:
+                    continue
+                for g in gs:
+                    trans[tuple(stream[-k:])][g] += 1
+                    stream.append(g)
+                trans[tuple(stream[-k:])][SPACE] += 1
+                stream.append(SPACE)
+        return trans
+
+    def _sim_mean_len(self, trans, k, mult, rng, n_sim) -> float:
+        """Средняя длина слова при множителе mult на вес пробела."""
+        rng_local = random.Random(rng.randrange(10**9))
+        lens = []
+        for _ in range(max(50, int(n_sim))):
+            ctx_state: list[str] = [PAD] * k
+            cur = 0
+            guard = 0
+            while guard < 30:
+                guard += 1
+                choices = trans.get(tuple(ctx_state[-k:]))
+                if not choices:
+                    break
+                items = [(g, w * (mult if g == SPACE else 1.0)) for g, w in choices.items() if g != "\n"]
+                total = sum(w for _, w in items)
+                if not total:
+                    break
+                r = rng_local.random() * total
+                acc = 0.0
+                nxt = items[-1][0]
+                for g, w in items:
+                    acc += w
+                    if r <= acc:
+                        nxt = g
+                        break
+                if nxt == SPACE:
+                    break
+                cur += 1
+                ctx_state.append(nxt)
+            lens.append(max(cur, 1))
+        return sum(lens) / len(lens)
+
+    def _bucket_multipliers(self, ctx: GenContext, fn, trans, k, rng) -> list[float]:
+        """Моментное согласование: множитель температуры пробела по третям строки."""
+        n_sim = int(self.params.get("n_sim", 300))
+        gain = float(self.params.get("gain", 1.0))
+        buckets: list[Counter] = [Counter(), Counter(), Counter()]
+        for line in ctx.fit_lines:
+            n = max(1, len(line))
+            for i, w in enumerate(line):
+                b = min(2, int(3 * i / n))
+                buckets[b][len(fn(w))] += 1
+        mults = []
+        for b in range(3):
+            data = buckets[b]
+            total = sum(data.values())
+            if not total:
+                mults.append(1.0)
+                continue
+            target = sum(L * c for L, c in data.items()) / total
+            m = 1.0
+            for _ in range(3):  # пропорциональный контроль
+                obs = self._sim_mean_len(trans, k, m, rng, n_sim)
+                if obs <= 0.3:
+                    break
+                m *= target / obs
+                m = max(0.2, min(6.0, m))
+            mults.append(1.0 + gain * (m - 1.0))
+        return mults
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        k = int(self.params.get("k", 2))
+        fn = self.glyph_fn()
+        trans = self._train(ctx, fn)
+        mults = self._bucket_multipliers(ctx, fn, trans, k, random.Random(ctx.seed ^ 0xBEEF))
+
+        out: Lines = []
+        budget = ctx.n_tokens
+        vocab = Counter(w for line in ctx.fit_lines for w in line)
+        vocab_words, vocab_w = list(vocab.keys()), list(vocab.values())
+        glyph_keys = list(ctx.glyph_unigrams.keys()) or ["d", "a", "i", "n"]
+        glyph_w = list(ctx.glyph_unigrams.values()) or [1.0]
+
+        def fallback_word() -> str:
+            return rng.choices(vocab_words, weights=vocab_w)[0] if vocab_words else "daiin"
+
+        while budget > 0:
+            line_len = ctx.line_lengths[len(out) % len(ctx.line_lengths)]
+            line: list[str] = []
+            ctx_state: list[str] = [PAD] * k  # сброс на границе строки (стык через строку не работает)
+            for i in range(min(line_len, budget)):
+                b = min(2, int(3 * i / max(1, line_len - 1)))
+                mult = mults[b]
+                cur: list[str] = []
+                guard = 0
+                ended = False
+                while guard < 30:
+                    guard += 1
+                    choices = trans.get(tuple(ctx_state[-k:]))
+                    if not choices:
+                        # невиданный контекст: добираем глиф из униграмм (прогресс состояния)
+                        nxt = rng.choices(glyph_keys, weights=glyph_w)[0]
+                        cur.append(nxt)
+                        ctx_state.append(nxt)
+                        continue
+                    items = [(g, w * (mult if g == SPACE else 1.0)) for g, w in choices.items() if g != "\n"]
+                    total = sum(w for _, w in items)
+                    if not total:
+                        break
+                    r = rng.random() * total
+                    acc = 0.0
+                    nxt = items[-1][0]
+                    for g, w in items:
+                        acc += w
+                        if r <= acc:
+                            nxt = g
+                            break
+                    if nxt == SPACE:
+                        ctx_state.append(SPACE)  # перенос контекста через пробел — ядро класса
+                        ended = True
+                        break
+                    cur.append(nxt)
+                    ctx_state.append(nxt)
+                if not cur or not ended:
+                    # слово не сложилось или оборвалось по guard — берём слово из словаря fit-половины
+                    line.append(fallback_word())
+                    ctx_state = [PAD, *ctx_state[-(k - 1):]] if k > 1 else [PAD]
+                    ctx_state.append(SPACE)
+                else:
+                    line.append("".join(cur))
+                budget -= 1
+                if budget <= 0:
+                    break
+            out.append(line)
+        return out
+
+
+@register_family
+class VerboseGrown(Hypothesis):
+    """Пункт 2 из итогов прогона: гомофонный шифр с инвентарём, РАСТУЩИМ из источника.
+
+    Дыра официального Naibbe-класса (лучшие verbose-конфигурации): hapax 0.03
+    против 0.756 у рукописи — фиксированный инвентарь форм слишком беден.
+    Здесь инвентарь начинается маленьким и ПОПОЛНЯЕТСЯ по ходу шифрования
+    (с вероятностью p_new_form изобретается новая форма и привязывается к
+    текущему куску источника), вес формы падает с числом повторов
+    (reuse_exp). Ожидание: доля гапаксов растёт к рукописной, стык —
+    через coupling как в verbose_homophonic.
+    """
+
+    family_id = "verbose_grown"
+    summary = "гомофонный шифр с растущим из источника инвентарём форм (hapax как у рукописи)"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"source": "it", "p2": 0.55, "coupling": 0.0, "p_new_form": 0.25,
+                "reuse_exp": 0.5, "n_initial": 40}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"source": ["la", "it"], "p2": (0.2, 0.9), "coupling": (0.0, 1.0),
+                "p_new_form": (0.02, 0.7), "reuse_exp": (0.0, 3.0), "n_initial": (10, 120)}
+
+    def _coin_form(self, rng: random.Random, ctx: GenContext) -> str:
+        gw = ctx.glyph_unigrams or {"d": 1.0, "a": 1.0, "i": 1.0, "o": 1.0, "n": 1.0, "y": 1.0}
+        keys = list(gw.keys())
+        weights = list(gw.values())
+        lengths = ctx.word_lengths or [4] * 10
+        target = max(2, min(10, rng.choice(lengths[:4000]) + rng.choice([-1, 0, 0, 1])))
+        gs: list[str] = []
+        for j in range(target):
+            if j == 0:
+                # q допустим в начале (рукопись: ~14% слов начинаются с q); y в начале не бывает
+                pool = [(g, w) for g, w in zip(keys, weights) if g != "y"]
+            elif j == target - 1:
+                pool = [(g, w) for g, w in zip(keys, weights) if g in ("y", "n", "d", "s", "m", "r", "in", "aiin", "o", "a")] or list(zip(keys, weights))
+            else:
+                pool = list(zip(keys, weights))
+            gs.append(rng.choices([g for g, _ in pool], weights=[w for _, w in pool])[0])
+        return "".join(gs)
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        source_words = _source_words(ctx.external_dir, str(self.params["source"]))
+        p2 = float(self.params["p2"])
+        coupling = float(self.params["coupling"])
+        p_new = float(self.params["p_new_form"])
+        reuse_exp = float(self.params["reuse_exp"])
+
+        # инвентарь: form -> [базовый вес, число использований]
+        inventory: dict[str, list[float]] = {}
+        for _ in range(int(self.params["n_initial"])):
+            f = self._coin_form(rng, ctx)
+            inventory.setdefault(f, [1.0, 0.0])
+        # стартовые q-формы для coupling
+        q_pool = [f for f in inventory if f.startswith("q")]
+
+        chunk_alphabet = sorted({c for w in source_words[:20000] for c in w})
+        chunk_tables: dict[str, list[str]] = defaultdict(list)  # кусок -> формы, привязанные к нему
+
+        stream = "".join(source_words)
+        pos = 0
+        words: list[str] = []
+        prev_ends_y = False
+        while pos < len(stream):
+            size = 2 if rng.random() < p2 else 1
+            chunk = stream[pos : pos + size]
+            pos += size
+            if len(chunk) < size or not all(c.isalpha() for c in chunk):
+                prev_ends_y = False
+                continue
+            if prev_ends_y and coupling > 0 and q_pool and rng.random() < coupling:
+                word = rng.choice(q_pool)
+            else:
+                if rng.random() < p_new or chunk not in chunk_tables:
+                    word = self._coin_form(rng, ctx)
+                    inventory.setdefault(word, [1.0, 0.0])
+                    chunk_tables[chunk].append(word)
+                    if word.startswith("q") and word not in q_pool:
+                        q_pool.append(word)
+                else:
+                    bound = chunk_tables[chunk][-20:] or list(inventory.keys())
+                    w_list = []
+                    for f in bound:
+                        base, uses = inventory[f]
+                        w_list.append(max(base / (1.0 + uses * reuse_exp), 1e-4))
+                    word = rng.choices(bound, weights=w_list)[0]
+            inventory[word][1] += 1
+            words.append(word)
+            prev_ends_y = word.endswith("y")
+            if len(words) >= ctx.n_tokens + ctx.n_tokens // 10:
+                break
+        if len(words) < ctx.n_tokens:
+            raise DataUnavailable("verbose_grown: источник короче объёма пробы")
+        return _rechunk_like(words[: ctx.n_tokens], ctx)
+
+
+@register_family
+class RuggGrille(Hypothesis):
+    """Слово = независимые фрагменты «начало + середина + конец» из рукописи.
+
+    Упрощённая решётка Кардано (Rugg 2004): никакой зависимости между словами.
+    """
+
+    family_id = "rugg_grille"
+    summary = "фрагменты начало/середина/конец, слова независимы (решётка Кардано, упрощённо)"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"n_start": 40, "n_mid": 40, "n_end": 40}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"n_start": (5, 100), "n_mid": (5, 100), "n_end": (5, 100)}
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        fn = self.glyph_fn()
+        starts, mids, ends = Counter(), Counter(), Counter()
+        for line in ctx.fit_lines:
+            for w in line:
+                gs = fn(w)
+                if len(gs) >= 3:
+                    starts["".join(gs[:1])] += 1
+                    mids["".join(gs[1:-1])] += 1
+                    ends["".join(gs[-1:])] += 1
+        if not (starts and mids and ends):
+            raise DataUnavailable("rugg_grille: пустые пулы фрагментов")
+        pools = []
+        for pool, n in ((starts, self.params["n_start"]), (mids, self.params["n_mid"]), (ends, self.params["n_end"])):
+            common = pool.most_common(max(1, int(n)))
+            pools.append([w for w, _ in common])
+
+        out: Lines = []
+        budget = ctx.n_tokens
+        while budget > 0:
+            line_len = ctx.line_lengths[len(out) % len(ctx.line_lengths)]
+            line = ["".join((rng.choice(pools[0]), rng.choice(pools[1]), rng.choice(pools[2]))) for _ in range(min(line_len, budget))]
+            budget -= len(line)
+            out.append(line)
+        return out
+
+
+@register_family
+class KeylessReuse(Hypothesis):
+    """Генератор без ключа (в духе Schwartz 2026, «How the VMS was written»):
+
+    каждое слово — выбор одной из трёх ветвей: повтор из собственного словаря
+    (частотно-взвешенный), копия недавнего слова, неологизм по позиционным
+    привычкам глифов; привычка длины слова подтягивает длину к предыдущей.
+    """
+
+    family_id = "keyless_reuse"
+    summary = "повтор словаря + локальные копии + неологизмы (генератор без ключа, Schwartz-стиль)"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"p_reuse": 0.75, "p_copy": 0.03, "length_adjust": 0.3}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"p_reuse": (0.3, 0.95), "p_copy": (0.0, 0.3), "length_adjust": (0.0, 0.9)}
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        fn = self.glyph_fn()
+        p_reuse = float(self.params["p_reuse"])
+        p_copy = float(self.params["p_copy"])
+
+        vocab = Counter(w for line in ctx.fit_lines for w in line)
+        vocab_words, vocab_w = list(vocab.keys()), list(vocab.values())
+        if not vocab_words:
+            raise DataUnavailable("keyless_reuse: пустая fit-половина")
+
+        initial, medial, final = Counter(), Counter(), Counter()
+        for line in ctx.fit_lines:
+            for w in line:
+                gs = fn(w)
+                if not gs:
+                    continue
+                initial[gs[0]] += 1
+                final[gs[-1]] += 1
+                for g in gs[1:-1]:
+                    medial[g] += 1
+        if not initial:
+            initial, medial, final = Counter({"d": 1}), Counter({"a": 1}), Counter({"y": 1})
+
+        def coin(length: int) -> str:
+            length = max(2, min(12, length))
+            gs = [rng.choices(list(initial.keys()), weights=list(initial.values()))[0]]
+            gs += [rng.choices(list(medial.keys()), weights=list(medial.values()) or [1])[0] for _ in range(max(0, length - 2))]
+            gs.append(rng.choices(list(final.keys()), weights=list(final.values()))[0])
+            return "".join(gs)
+
+        out: Lines = []
+        budget = ctx.n_tokens
+        prev_len = 4
+        while budget > 0:
+            line_len = ctx.line_lengths[len(out) % len(ctx.line_lengths)]
+            line: list[str] = []
+            for _ in range(min(line_len, budget)):
+                r = rng.random()
+                if r < p_copy and len(line) + len(out) > 0:
+                    src = rng.choice((line + (out[-1] if out else []))[-20:] or vocab_words)
+                    w = src
+                elif r < p_copy + p_reuse:
+                    w = rng.choices(vocab_words, weights=vocab_w)[0]
+                else:
+                    target_len = prev_len if rng.random() < float(self.params["length_adjust"]) else rng.choice(ctx.word_lengths or [4])
+                    w = coin(int(target_len) + rng.choice([-1, 0, 0, 1]))
+                line.append(w)
+                prev_len = len(fn(w))
+                budget -= 1
+                if budget <= 0:
+                    break
+            out.append(line)
+        return out
+
+
+# ---- гомофонный шифр в духе Naibbe ----
+
+_INITIAL = ["q", "o", "c", "d", "s", "p", "t", "k", "f", "r", "ch", "sh"]
+_MEDIAL = ["a", "i", "e", "o", "d", "ch", "sh", "c", "t", "k", "s", "l", "r"]
+_FINAL = ["y", "n", "in", "aiin", "d", "s", "o", "a", "r", "l", "m", "g"]
+
+
+_SOURCE_CACHE: dict[tuple, list[str]] = {}
+
+
+def _source_words(external_dir, lang: str, min_words: int = 40000) -> list[str]:
+    """Естественный текст источника (UD CoNLL-U, # text = ...) — как в make_controls."""
+    import glob
+
+    key = (str(external_dir), lang, min_words)
+    if key in _SOURCE_CACHE:
+        return _SOURCE_CACHE[key]
+    sub = {"la": "UD_Latin-PROIEL", "it": "UD_Italian-ISDT"}.get(lang)
+    if sub is None:
+        raise DataUnavailable(f"verbose_homophonic: неизвестный язык источника {lang!r}")
+    paths = sorted(glob.glob(str(external_dir / sub / "*.conllu")))
+    if not paths:
+        raise DataUnavailable(f"verbose/anagram: корпус {sub} не найден в {external_dir}; запустите клонирование из docs/DATA.md")
+    words: list[str] = []
+    for p in paths:
+        for line in open(p, encoding="utf-8"):
+            if line.startswith("# text ="):
+                sent = line.split("=", 1)[1].strip()
+                for w in re.findall(r"\w+", sent):
+                    w2 = unicodedata.normalize("NFD", w.lower())
+                    w2 = "".join(c for c in w2 if unicodedata.category(c) != "Mn" and c.isalpha())
+                    if w2:
+                        words.append(w2)
+        if len(words) >= min_words:
+            break
+    if not words:
+        raise DataUnavailable(f"verbose_homophonic: в {sub} не найдено предложений")
+    _SOURCE_CACHE[key] = words
+    return words
+
+
+@register_family
+class VerboseHomophonic(Hypothesis):
+    """Гомофонный шифр в духе Naibbe: пробелы источника уничтожаются, поток букв
+    режется на куски 1–2 букв (кубик), каждый кусок — гомофонная таблица
+    (карты задают веса), кусок → «слово» из глифов EVA-подобного инвентаря.
+
+    coupling — опциональное правило стыка (развитие H1b из docs/HYPOTHESES.md):
+    после слова, кончающегося на «y», с вероятностью coupling следующее слово
+    начинается на «q». Это единственный в семействе механизм, который переносит
+    контекст через пробел; coupling=0 — базовый класс, не воспроизводящий стык.
+    """
+
+    family_id = "verbose_homophonic"
+    summary = "гомофонный шифр (Naibbe-стиль) с опциональным правилом стыка y→q"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"source": "it", "p2": 0.55, "coupling": 0.0, "n_homophones": 90}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"source": ["la", "it"], "p2": (0.2, 0.9), "coupling": (0.0, 1.0), "n_homophones": (30, 160)}
+
+    def _inventory(self, rng: random.Random, ctx: GenContext, n: int) -> list[tuple[str, float]]:
+        gw = ctx.glyph_unigrams or {"d": 1.0, "a": 1.0, "i": 1.0, "o": 1.0, "n": 1.0, "y": 1.0}
+        uni_w = [gw.get(g, 0.05) for g in _MEDIAL]
+        uni_keys = _MEDIAL
+        forms: Counter = Counter()
+        attempts = 0
+        while len(forms) < n and attempts < n * 30:
+            attempts += 1
+            length = rng.choices([2, 3, 4, 5, 6, 7, 8], weights=[2, 4, 6, 5, 3, 2, 1])[0]
+            gs = [rng.choice(_INITIAL)]
+            gs += rng.choices(uni_keys, weights=uni_w, k=max(0, length - 2))
+            gs.append(rng.choice(_FINAL))
+            forms["".join(gs)] += 1
+        out = list(forms.keys())
+        # веса форм: среднее геометрическое частот глифов (частые глифы → частые формы),
+        # с полом 0.15 — иначе распределение схлопывается на несколько форм
+        raw = []
+        for f in out:
+            glyphs_f = list(fn_iter(f))
+            w = 1.0
+            for g in glyphs_f:
+                w *= max(gw.get(g, 0.05), 0.01)
+            raw.append(max(w, 1e-6) ** (1.0 / max(1, len(glyphs_f))))
+        top = max(raw) or 1.0
+        weights = [0.15 + 0.85 * (w / top) for w in raw]
+        return list(zip(out, weights))
+
+    def _tables(self, rng: random.Random, ctx: GenContext):
+        source_words = _source_words(ctx.external_dir, str(self.params["source"]))
+        inventory = self._inventory(rng, ctx, int(self.params["n_homophones"]))
+        chunk_alphabet = sorted({c for w in source_words[:20000] for c in w})
+        chunks: list[str] = list(chunk_alphabet) + [
+            a + b for a in chunk_alphabet for b in chunk_alphabet
+        ]
+        rng.shuffle(chunks)
+        card_weights = [1, 1, 1, 2, 2, 3]
+        tables: dict[str, list[tuple[str, float]]] = {}
+        for ch in chunks:
+            entries: list[tuple[str, float]] = []
+            for card_w in card_weights:
+                f, w = rng.choices(inventory, weights=[w for _, w in inventory])[0]
+                entries.append((f, w * card_w))
+            tables[ch] = entries
+        return source_words, tables, inventory
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        source_words, tables, inventory = self._tables(rng, ctx)
+        p2 = float(self.params["p2"])
+        coupling = float(self.params["coupling"])
+
+        stream = "".join(source_words)
+        pos = 0
+        words: list[str] = []
+        prev_ends_y = False
+        q_initials = [f for f, _ in inventory if f.startswith("q")]
+        while pos < len(stream):
+            size = 2 if rng.random() < p2 else 1
+            chunk = stream[pos : pos + size]
+            pos += size
+            if chunk not in tables:
+                continue
+            if prev_ends_y and coupling > 0 and q_initials and rng.random() < coupling:
+                word = rng.choice(q_initials)
+            else:
+                forms, weights = zip(*tables[chunk])
+                word = rng.choices(forms, weights=weights)[0]
+            words.append(word)
+            prev_ends_y = word.endswith("y")
+            if len(words) >= ctx.n_tokens + ctx.n_tokens // 10:
+                break
+        if len(words) < ctx.n_tokens:
+            raise DataUnavailable("verbose_homophonic: источник короче объёма пробы")
+        return _rechunk_like(words[: ctx.n_tokens], ctx)
+
+
+def fn_iter(form: str):
+    """Разбиение формы на глифы EVA-подобного инвентаря (для веса формы)."""
+    i = 0
+    while i < len(form):
+        for g in ("ch", "sh", "aiin", "in", "th"):
+            if form.startswith(g, i):
+                yield g
+                i += len(g)
+                break
+        else:
+            yield form[i]
+            i += 1
+
+
+@register_family
+class AnagramCipher(Hypothesis):
+    """Анаграммирование букв источника (класс Kondrak–Hauer 2018).
+
+    Буквы текста перестаются в обратном порядке, поток перегруппировывается
+    в «слова» длиной из распределения рукописи. Единица сравнения — буква,
+    поэтому глифовые и стыковые метрики y|q не определены (честный исход —
+    uninformative, как у Schwartz 2026 для иврита/арабского).
+    """
+
+    family_id = "anagram_cipher"
+    alphabet = "letters"
+    summary = "обратный порядок букв источника + перегруппировка в слова (анаграммы)"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"source": "la", "reverse": 1}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"source": ["la", "it"], "reverse": [0, 1]}
+
+    def glyph_fn(self):
+        return lambda w: list(w)
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        words = _source_words(ctx.external_dir, str(self.params["source"]))
+        stream = "".join(words)
+        if int(self.params.get("reverse", 1)):
+            stream = stream[::-1]
+        lengths = [max(1, L) for L in (ctx.word_lengths or [4])]
+        out_words: list[str] = []
+        pos = 0
+        while len(out_words) < ctx.n_tokens and pos < len(stream):
+            L = rng.choice(lengths[:2000]) if lengths else 4
+            out_words.append(stream[pos : pos + L])
+            pos += L
+        return _rechunk_like(out_words[: ctx.n_tokens], ctx)
