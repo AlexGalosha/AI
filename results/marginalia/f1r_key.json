@@ -1,0 +1,313 @@
+{
+  "seed": 20261231,
+  "boot": 5000,
+  "table_rows": 23,
+  "mapped_rows": 17,
+  "confidence": {
+    "high": 5,
+    "med": 6,
+    "low": 6
+  },
+  "inventory": {
+    "present": [
+      {
+        "row": 2,
+        "eva": "d",
+        "conf": "high",
+        "ms_count": 13215,
+        "ms_freq": 0.0756,
+        "ms_rank": 5
+      },
+      {
+        "row": 3,
+        "eva": "a",
+        "conf": "high",
+        "ms_count": 14829,
+        "ms_freq": 0.0848,
+        "ms_rank": 4
+      },
+      {
+        "row": 4,
+        "eva": "r",
+        "conf": "high",
+        "ms_count": 7599,
+        "ms_freq": 0.0434,
+        "ms_rank": 10
+      },
+      {
+        "row": 6,
+        "eva": "o",
+        "conf": "high",
+        "ms_count": 25661,
+        "ms_freq": 0.1467,
+        "ms_rank": 1
+      },
+      {
+        "row": 7,
+        "eva": "g",
+        "conf": "low",
+        "ms_count": 154,
+        "ms_freq": 0.0009,
+        "ms_rank": 25
+      },
+      {
+        "row": 8,
+        "eva": "y",
+        "conf": "low",
+        "ms_count": 17919,
+        "ms_freq": 0.1025,
+        "ms_rank": 3
+      },
+      {
+        "row": 9,
+        "eva": "e",
+        "conf": "med",
+        "ms_count": 20430,
+        "ms_freq": 0.1168,
+        "ms_rank": 2
+      },
+      {
+        "row": 10,
+        "eva": "m",
+        "conf": "med",
+        "ms_count": 1071,
+        "ms_freq": 0.0061,
+        "ms_rank": 17
+      },
+      {
+        "row": 11,
+        "eva": "y",
+        "conf": "high",
+        "ms_count": 17919,
+        "ms_freq": 0.1025,
+        "ms_rank": 3
+      },
+      {
+        "row": 12,
+        "eva": "l",
+        "conf": "med",
+        "ms_count": 10659,
+        "ms_freq": 0.0609,
+        "ms_rank": 8
+      },
+      {
+        "row": 15,
+        "eva": "k",
+        "conf": "med",
+        "ms_count": 10197,
+        "ms_freq": 0.0583,
+        "ms_rank": 9
+      },
+      {
+        "row": 16,
+        "eva": "r",
+        "conf": "low",
+        "ms_count": 7599,
+        "ms_freq": 0.0434,
+        "ms_rank": 10
+      },
+      {
+        "row": 18,
+        "eva": "q",
+        "conf": "med",
+        "ms_count": 5436,
+        "ms_freq": 0.0311,
+        "ms_rank": 13
+      },
+      {
+        "row": 19,
+        "eva": "p",
+        "conf": "med",
+        "ms_count": 1465,
+        "ms_freq": 0.0084,
+        "ms_rank": 16
+      },
+      {
+        "row": 20,
+        "eva": "g",
+        "conf": "low",
+        "ms_count": 154,
+        "ms_freq": 0.0009,
+        "ms_rank": 25
+      },
+      {
+        "row": 21,
+        "eva": "s",
+        "conf": "low",
+        "ms_count": 2825,
+        "ms_freq": 0.0162,
+        "ms_rank": 15
+      },
+      {
+        "row": 22,
+        "eva": "g",
+        "conf": "low",
+        "ms_count": 154,
+        "ms_freq": 0.0009,
+        "ms_rank": 25
+      }
+    ],
+    "absent": [],
+    "prediction1_all_present": true
+  },
+  "frequency_matching": {
+    "pairs": [
+      {
+        "row": 2,
+        "letter": "a",
+        "eva": "d",
+        "conf": "high",
+        "f_lat": 0.108,
+        "f_ms": 0.0756
+      },
+      {
+        "row": 3,
+        "letter": "b",
+        "eva": "a",
+        "conf": "high",
+        "f_lat": 0.015,
+        "f_ms": 0.0848
+      },
+      {
+        "row": 4,
+        "letter": "c",
+        "eva": "r",
+        "conf": "high",
+        "f_lat": 0.045,
+        "f_ms": 0.0434
+      },
+      {
+        "row": 6,
+        "letter": "e",
+        "eva": "o",
+        "conf": "high",
+        "f_lat": 0.117,
+        "f_ms": 0.1467
+      },
+      {
+        "row": 7,
+        "letter": "f",
+        "eva": "g",
+        "conf": "low",
+        "f_lat": 0.011,
+        "f_ms": 0.0009
+      },
+      {
+        "row": 8,
+        "letter": "g",
+        "eva": "y",
+        "conf": "low",
+        "f_lat": 0.014,
+        "f_ms": 0.1025
+      },
+      {
+        "row": 9,
+        "letter": "h",
+        "eva": "e",
+        "conf": "med",
+        "f_lat": 0.007,
+        "f_ms": 0.1168
+      },
+      {
+        "row": 10,
+        "letter": "i",
+        "eva": "m",
+        "conf": "med",
+        "f_lat": 0.101,
+        "f_ms": 0.0061
+      },
+      {
+        "row": 11,
+        "letter": "j",
+        "eva": "y",
+        "conf": "high",
+        "f_lat": 0.001,
+        "f_ms": 0.1025
+      },
+      {
+        "row": 12,
+        "letter": "l",
+        "eva": "l",
+        "conf": "med",
+        "f_lat": 0.065,
+        "f_ms": 0.0609
+      },
+      {
+        "row": 15,
+        "letter": "o",
+        "eva": "k",
+        "conf": "med",
+        "f_lat": 0.085,
+        "f_ms": 0.0583
+      },
+      {
+        "row": 16,
+        "letter": "p",
+        "eva": "r",
+        "conf": "low",
+        "f_lat": 0.026,
+        "f_ms": 0.0434
+      },
+      {
+        "row": 18,
+        "letter": "r",
+        "eva": "q",
+        "conf": "med",
+        "f_lat": 0.064,
+        "f_ms": 0.0311
+      },
+      {
+        "row": 19,
+        "letter": "s",
+        "eva": "p",
+        "conf": "med",
+        "f_lat": 0.075,
+        "f_ms": 0.0084
+      },
+      {
+        "row": 20,
+        "letter": "t",
+        "eva": "g",
+        "conf": "low",
+        "f_lat": 0.07,
+        "f_ms": 0.0009
+      },
+      {
+        "row": 21,
+        "letter": "u",
+        "eva": "s",
+        "conf": "low",
+        "f_lat": 0.06,
+        "f_ms": 0.0162
+      },
+      {
+        "row": 22,
+        "letter": "x",
+        "eva": "g",
+        "conf": "low",
+        "f_lat": 0.002,
+        "f_ms": 0.0009
+      }
+    ],
+    "n": 17,
+    "spearman_rho": -0.02,
+    "boot95": [
+      -0.615,
+      0.578
+    ],
+    "ci_excludes_zero": false,
+    "prediction2_cryptanalytic": false,
+    "spearman_rho_high_med": -0.2,
+    "n_high_med": 11,
+    "boot95_high_med": [
+      -0.845,
+      0.555
+    ],
+    "ci_excludes_zero_high_med": false,
+    "prediction2_cryptanalytic_high_med": false
+  },
+  "shift_structure": {
+    "col3_is_col1_shifted_by_one": true,
+    "prediction3": "установлено"
+  }
+}

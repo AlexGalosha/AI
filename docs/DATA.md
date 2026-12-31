@@ -27,6 +27,7 @@
 | greshko/naibbe-cipher | Реализация шифра Naibbe (Greshko 2025) | MIT (с условием цитирования) | контроль: «подделка», которая воспроизводит часть статистик |
 | UniversalDependencies/UD_Latin-PROIEL | Латинский корпус (CoNLL-U, текст) | CC BY-NC-SA | контроль: естественный латинский текст |
 | UniversalDependencies/UD_Italian-ISDT | Итальянский корпус | CC BY-NC-SA | контроль: естественный итальянский текст |
+| ProMeText/multilingual-segmentation-dataset | Средневековые тексты XIII–XVI вв. (raw + segmented); пути: data/external/ProMeText-segmentation/data/training_data/raw/{it,la,...} (23 файла it, 26 la) | CC BY-NC-SA 4.0 (заявлено авторами, перепроверить) | контроль «той же темы» для H3 и калибровка мощности reader-теста (клонирован 31.12.2026, git clone --depth 1) |
 
 Корпусы UD — только для локального некоммерческого исследования, в git не коммитятся.
 
