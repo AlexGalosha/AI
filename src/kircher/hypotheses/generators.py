@@ -939,7 +939,9 @@ class LexicalAdapter(Hypothesis):
     @classmethod
     def default_params(cls) -> dict:
         return {"tail_len": 2, "p_new": 0.15, "p_repeat": 0.05, "w_temp": 1.0,
-                "p_rare": 0.1, "len_gain": 0.0}
+                "p_rare": 0.1, "len_gain": 0.0,
+                "p_topic": 0.0, "n_topics": 8, "p_phrase": 0.0,
+                "bonus_k": 5.0, "drift_len": 0.0}
 
     @classmethod
     def param_space(cls) -> dict:
@@ -958,7 +960,8 @@ class LexicalAdapter(Hypothesis):
                 "p_repeat": (0.0, 0.3), "line_reset": [True, False],
                 "w_temp": (0.5, 3.0), "p_rare": (0.0, 0.5),
                 "len_gain": (0.0, 1.0),
-                "p_topic": (0.0, 0.8), "n_topics": [4, 8, 16, 32], "p_phrase": (0.0, 0.5)}
+                "p_topic": (0.0, 0.8), "n_topics": [4, 8, 16, 32], "p_phrase": (0.0, 0.5),
+                "bonus_k": (0.0, 30.0), "drift_len": (0.0, 1.0)}
 
     def _train(self, ctx: GenContext) -> dict:
         tail_len = int(self.params.get("tail_len", 2))
@@ -1066,13 +1069,36 @@ class LexicalAdapter(Hypothesis):
             len_by[L].append(w)
             len_w[L].append(max(vocab[w], 0.02))
 
+        # H11 (v6): дрейф длины слова — наклон регрессии бин-средних wlen
+        # по 8 бинам fit (измерен ВНУТРИ fit), виртуальная позиция = gtok,
+        # отображённая на полный объём рукописи (39000 токенов — внешний
+        # размер артефакта, не содержимое hold).
+        VIRTUAL_SPAN = 39000
+        fit_tok_total = sum(len(l) for l in ctx.fit_lines) or 1
+        fit_center_tok = fit_tok_total / 2
+        nb = 8
+        bin_wl: list[float] = []
+        for b in range(nb):
+            chunk = ctx.fit_lines[b * len(ctx.fit_lines) // nb:(b + 1) * len(ctx.fit_lines) // nb]
+            tw = [len(glyphs_of(w)) for line in chunk for w in line]
+            bin_wl.append(sum(tw) / max(1, len(tw)))
+        bx = list(range(nb))
+        bmean = sum(bin_wl) / nb
+        slope_per_bin = (sum((x - (nb - 1) / 2) * (y - bmean) for x, y in zip(bx, bin_wl))
+                         / max(1e-9, sum((x - (nb - 1) / 2) ** 2 for x in bx)))
+        len_slope = slope_per_bin / max(1.0, fit_tok_total / nb)
+        max_len_avail = max(len_by.keys()) if len_by else 12
+
         out: list[str] = []
         tail: tuple[str, ...] = ()
         prev: str | None = None
+        gtok = 0
         line_pos = 0
         line_len = max(1, rng.choice(ctx.line_lengths) if ctx.line_lengths else 12)
         cur_topic = rng.randrange(max(1, n_topics))
         p_phrase = float(self.params.get("p_phrase", 0.0))
+        bonus_k = float(self.params.get("bonus_k", 5.0))
+        drift_len = float(self.params.get("drift_len", 0.0))
         budget = ctx.n_tokens
         guard = 0
         while len(out) < budget and guard < budget * 4:
@@ -1080,18 +1106,25 @@ class LexicalAdapter(Hypothesis):
             if line_reset and prev is None:
                 tail = ()
             w: str | None = None
-            # len_gain: позиционная длина — сэмпл длины из эмпирической трети;
-            # внутри бакета длины вес = freq^w_temp * (1 + 5·P(w|tail)) —
-            # чтобы длина не разрушала tail→head профиль (H9-расширение)
+            # len_gain/drift_len (v6, H11): позиционная длина — сэмпл из
+            # эмпирической трети, СДВИГ дрейфом длины (виртуальная позиция
+            # рукописи, наклон измерен внутри fit); внутри бакета вес =
+            # freq^w_temp * (1 + bonus_k·P(w|tail)), P НОРМАЛИЗОВАНА
+            # (до v6 было 5·raw-count — коллапс при len_gain=1).
             if len_gain > 0 and rng.random() < len_gain:
                 t3 = min(2, int(3 * line_pos / max(1, line_len)))
                 Ls = third_lens[t3]
                 if Ls:
                     L = rng.choice(Ls)
-                    if len_by.get(L):
+                    shift = drift_len * len_slope * (gtok * VIRTUAL_SPAN / max(1, ctx.n_tokens) - fit_center_tok)
+                    L2 = min(max(1, int(round(L + shift))), max_len_avail)
+                    while L2 > 1 and not len_by.get(L2):
+                        L2 -= 1
+                    if len_by.get(L2):
                         bucket = trans.get(tail) if tail else None
-                        ws_ = len_by[L]
-                        ws_w_ = [len_w[L][i] * (1 + 5 * (bucket.get(w_, 0) if bucket else 0))
+                        bsum2 = (sum(bucket.values()) or 1) if bucket else 1
+                        ws_ = len_by[L2]
+                        ws_w_ = [len_w[L2][i] * (1 + bonus_k * ((bucket.get(w_, 0) / bsum2) if bucket else 0.0))
                                  for i, w_ in enumerate(ws_)]
                         w = rng.choices(ws_, weights=ws_w_)[0]
             if w is None:
@@ -1105,6 +1138,7 @@ class LexicalAdapter(Hypothesis):
                             break
                         out.append(pw)
                         prev = pw
+                        gtok += 1
                         gs2 = glyphs_of(pw)
                         line_pos += 1
                         tl2 = int(self.params.get("tail_len", 2))
@@ -1114,9 +1148,15 @@ class LexicalAdapter(Hypothesis):
                 # ИЗ ТЕКУЩЕЙ ТЕМЫ (uniform); тема = сегмент fit-строк,
                 # смена темы — на границе строки (случайный соседний сегмент);
                 # грамматика перехода не нарушается (tail сохраняется).
-                if p_topic > 0 and cur_topic is not None and topic_lists.get(cur_topic)                         and rng.random() < p_topic:
+                # ИСПРАВЛЕНИЕ v6 (01.01.2027): тема была МЕРТВА — отдельный if
+                # не защищал выбранное слово от перезаписи цепочкой
+                # if w is None.../elif rare/elif p_new/else (все «эффекты» pt
+                # до этого фикса были артефактами сдвига rng-потока). Теперь
+                # тема — голова elif-цепочки выбора источника.
+                if p_topic > 0 and cur_topic is not None and topic_lists.get(cur_topic) \
+                        and rng.random() < p_topic:
                     w = rng.choice(topic_lists[cur_topic])
-                if w is None and prev is not None and rng.random() < p_repeat:
+                elif prev is not None and rng.random() < p_repeat:
                     w = prev
                 elif rare_words and rng.random() < p_rare:
                     sp = start_probs(tail)
@@ -1140,12 +1180,18 @@ class LexicalAdapter(Hypothesis):
                     bucket = trans.get(tail)
                     if bucket:
                         ws = list(bucket)
-                        ws_w = [bucket[x] for x in ws]
+                        # v6 (H11): концентрационный бонус переходов —
+                        # weight = count · (1 + bonus_k·P(w|tail)), P
+                        # нормализована по бакету; поднимает obe (стыковая
+                        # дисциплина) без изменения других веток.
+                        bsum3 = sum(bucket.values()) or 1
+                        ws_w = [bucket[x] * (1 + bonus_k * bucket[x] / bsum3) for x in ws]
                         w = rng.choices(ws, weights=ws_w)[0]
                     else:
                         w = rng.choices(words, weights=weights)[0]
             out.append(w)
             prev = w
+            gtok += 1
             gs = glyphs_of(w)
             line_pos += 1
             tl = int(self.params.get("tail_len", 2))

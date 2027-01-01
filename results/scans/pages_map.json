@@ -90,14 +90,8 @@
     }
   ],
   "diff_vs_ncc_map": {
-    "n": 93,
-    "first": [
-      "page121.jpg",
-      "f67r1",
-      [
-        "f67r"
-      ]
-    ]
+    "n": 0,
+    "first": null
   },
   "copy_map": {
     "f1r": "page003.jpg (single)",
@@ -267,8 +261,7 @@
     "f89r": "page162.jpg (spread f88v+f89r)",
     "f89v.part1": "page163.jpg",
     "f89v.part2": "page164.jpg",
-    "f90r.part?": "page164.jpg",
-    "f90r": "page165.jpg (single)",
+    "f90r": "page164.jpg (полная сторона)",
     "f90v.part1": "page166.jpg",
     "f93r": "page167.jpg (single)",
     "f93v": "page168.jpg (single)",
@@ -285,7 +278,7 @@
     "f101r": "page178.jpg (spread f100v+f101r)",
     "f101v.part1": "page179.jpg",
     "f101v.part2": "page180.jpg",
-    "f102r.part?": "page180.jpg",
+    "f102r": "page180.jpg (полная сторона)",
     "f102v.part1": "page181.jpg",
     "f102v.part2": "page182.jpg",
     "f103r": "page183.jpg (single)",
