@@ -2,30 +2,32 @@
 
 Запускается ЛОКАЛЬНО у оператора (в песочнице сети к этим хостам нет):
     pip install requests
-    python scripts/fetch_scans.py --width 1200 --out docs/pages_hi
+    python scripts/fetch_scans.py --width 1200 --out docs/pages_full
     python scripts/fetch_scans.py --width 4000 --out data/raw/pages_hi   # без коммита
 
 Источники (--source):
-  commons  Wikimedia Commons (API, стабилен; полный комплект страниц Beinecke 2016 г.)
+  commons  Wikimedia Commons (API, стабилен). Полный комплект Beinecke 2016 —
+           файлы 'Voynich Manuscript (N).jpg', где N — номер страницы ПЕРЕПЛЁТА,
+           без стороны r/v: фолио по имени не определяется! Поэтому страницы
+           комплекта сохраняются как pageNNN.jpg, а фолио расставляет
+           scripts/map_scans.py (сопоставление по содержимому с эталонами).
   yale     официальный IIIF-манифест Yale Beinecke (если URI изменится — передайте
            актуальный через --manifest; ссылку можно найти на странице каталога
-           https://collections.library.yale.edu/catalog/2046146 в блоке IIIF)
+           https://collections.library.yale.edu/catalog/2002046 в блоке IIIF).
+           Там метки канвасов содержат фолио — имена fNNr/v.jpg сразу.
   ia       произвольный item на archive.org (--item ID; имена файлов должны
            содержать номер страницы и сторону, например "..._74r.jpg")
 
-Разрешение: --width N (ширина, px; страница подгоняется сервером) или --full
-(оригинал). Для коммита в git recommended --width 1200 (~60-80 МБ на 232 стр.);
-для локального анализа --width 3000-4000.
+Разрешение: --width N (ширина, px) или --full (оригинал).
 
-Страницы: --folios all | 74 | 74r | 74v | 1-16 | 1-16v (по умолчанию all = 1r..116v).
-Файлы называются f1r.jpg ... f116v.jpg — как в docs/ репозитория.
+Страницы: --folios all | 74 | 74r | 1-16 (только для имён, где фолио известно;
+страницы комплекта Commons не фильтруются). Докачка: существующие файлы
+пропускаются (--overwrite чтобы перекачать). Список без скачивания: --list.
+Самопроверка парсеров без сети: --self-test.
 
-Докачка: существующие файлы пропускаются (--overwrite чтобы перекачать).
-Список без скачивания: --list. Самопроверка парсеров без сети: --self-test.
-
-Результаты (PD-сканы XV в.) кладите в репозиторий только по разрешению 1200;
-крупные комплекты лучше в GitHub Release zip (замечание: скачивание
-release-asset'ов в песочнице ранее обрывалось на больших файлах).
+После скачивания комплекта Commons:
+    python scripts/map_scans.py --scans-dir <папка> --pattern "page*.jpg"
+→ results/scans/pages_map.md с картой 'скан -> фолио' и копиями f{id}.jpg.
 """
 from __future__ import annotations
 
@@ -51,7 +53,6 @@ YALE_MANIFESTS = [
     "https://manifests.collections.yale.edu/beinecke/2046146",
     "https://manifests.collections.yale.edu/yalebeinecke/2046146",
 ]
-COMMONS_PREFIXES = ["Voynich Manuscript", "Voynich manuscript", "Voynich_Manuscript"]
 
 
 # ---------------------------------------------------------------- страницы --
@@ -86,8 +87,28 @@ def folios_from_spec(spec: str) -> list[tuple[int, str]]:
 
 
 def folio_from_name(name: str) -> tuple[int, str] | None:
-    """'Voynich_Manuscript_(74r).jpg' / 'f74v.png' -> (74, 'v') или None."""
-    m = IMG_RE.search(name)
+    """Фолио из имени файла: '68r.jpg', 'f74v.png', 'Voynich_Manuscript_(74r).jpg'.
+    Защита от деталей ('(3) f1r detail ((retouching))'): фолио должно быть
+    либо всем именем, либо последней скобочной группой."""
+    base = name.rsplit(".", 1)[0].strip()
+    m = re.search(r"\(([^()]*)\)$", base)
+    if m:
+        base = m.group(1).strip()
+    mm = re.fullmatch(r"[fF]?\s*(\d{1,3})\s*([rv])", base)
+    return (int(mm.group(1)), mm.group(2).lower()) if mm else None
+
+
+def page_num_from_name(name: str) -> int | None:
+    """'Voynich Manuscript (10).jpg' -> 10: номер страницы переплёта в комплекте
+    Commons Beinecke 2016 (стороны r/v в имени нет)."""
+    base = name.replace("_", " ").rsplit(".", 1)[0].strip()
+    m = re.fullmatch(r"[Vv]oynich [Mm]anuscript \(?(\d{1,3})\)?", base)
+    return int(m.group(1)) if m else None
+
+
+def label_folio(label: str) -> tuple[int, str] | None:
+    """Свободный поиск фолио в IIIF-метке ('f. 13r — text' -> (13,'r'))."""
+    m = IMG_RE.search(label or "")
     return (int(m.group(1)), m.group(2).lower()) if m else None
 
 
@@ -126,64 +147,60 @@ def fetch(session: requests.Session, url: str, dest: Path, timeout: int, retries
     return f"fail: {last}"
 
 
-def report(plan: dict[tuple[int, str], str], results: dict[str, list[str]], dry: bool) -> int:
-    if dry:
-        for (n, s) in sorted(plan):
-            print(f"  f{n}{s}  <-  {plan[(n, s)]}")
-        print(f"\n{len(plan)} страниц в плане (--list показан; скачивания не было)")
-        return 0
-    ok = skipped = 0
-    failed = []
-    for status in results.get("downloaded", []):
-        ok += 1
-    for status in results.get("skipped", []):
-        skipped += 1
+def report(entries: list[dict], results: dict[str, list[str]], dry: bool) -> int:
+    ok = len(results.get("downloaded", []))
+    skipped = len(results.get("skipped", []))
     failed = results.get("failed", [])
     print(f"\nитог: скачано {ok}, пропущено (уже были) {skipped}, ошибок {len(failed)}")
     for line in failed:
         print("  " + line)
+    if args_note := "страницы комплекта сохранены как pageNNN.jpg — фолио расставит scripts/map_scans.py":
+        if any(r.startswith("page") for r in results.get("downloaded", []) + results.get("skipped", [])):
+            print("  " + args_note)
     return 1 if failed else 0
 
 
 # ----------------------------------------------------------------- commons --
 
-def commons_plan(session: requests.Session, width: str, prefix: str | None) -> dict[tuple[int, str], str]:
-    """Файлы Commons по префиксу имён; thumburl по --width или оригинал при --full."""
-    plan: dict[tuple[int, str], str] = {}
-    prefixes = [prefix] if prefix else COMMONS_PREFIXES
-    for pref in prefixes:
-        aifrom = None
-        while True:
-            params: dict = {
-                "action": "query", "format": "json", "generator": "allimages",
-                "gai_prefix": pref, "gailimit": "500", "gaisort": "name",
-                "prop": "imageinfo", "iiprop": "url|size|mime",
-            }
-            if width != "full":
-                params["iiurlwidth"] = width
-            if aifrom:
-                params["gaifrom"] = aifrom
-            r = session.get("https://commons.wikimedia.org/w/api.php", params=params, timeout=60)
-            r.raise_for_status()
-            data = r.json()
-            for page in (data.get("query", {}).get("pages") or {}).values():
-                info = (page.get("imageinfo") or [{}])[0]
-                name = page.get("title", "")
-                folio = folio_from_name(name)
-                if not folio:
-                    continue
-                if not info.get("mime", "").startswith("image/"):
-                    continue
-                url = info.get("thumburl") if width != "full" else info.get("url")
-                if url:
-                    plan.setdefault(folio, url)
-            cont = data.get("continue", {}).get("gaifrom")
-            if not cont:
-                break
-            aifrom = cont
-        if len(plan) >= 200:
-            return plan
-    return plan
+def commons_plan(session: requests.Session, width: str) -> list[tuple]:
+    """Файлы категории Commons 'Voynich manuscript' (224 файла).
+
+    Комплект сканов Beinecke 2016 называется 'Voynich Manuscript (N).jpg' —
+    N это номер страницы переплёта БЕЗ стороны (r/v), поэтому фолио по имени
+    не определяется. Возврат: список (title, url). Раскладку 'страница -> фолио'
+    делает scripts/map_scans.py (сопоставление по содержимому).
+    """
+    params: dict = {
+        "action": "query", "format": "json",
+        "generator": "categorymembers",
+        "gcmtitle": "Category:Voynich_manuscript",
+        "gcmtype": "file", "gcmlimit": "500",
+        "prop": "imageinfo", "iiprop": "url|size|mime",
+    }
+    if width != "full":
+        params["iiurlwidth"] = width
+    items: list[tuple[str, str]] = []
+    cont = None
+    while True:
+        if cont:
+            params["gcmcontinue"] = cont
+        r = session.get("https://commons.wikimedia.org/w/api.php", params=params, timeout=60)
+        r.raise_for_status()
+        data = r.json()
+        for page in (data.get("query", {}).get("pages") or {}).values():
+            info = (page.get("imageinfo") or [{}])[0]
+            title = page.get("title", "")
+            if not info.get("mime", "").startswith("image/"):
+                continue
+            if "voynich" not in title.lower():
+                continue
+            url = info.get("thumburl") if width != "full" else info.get("url")
+            if url:
+                items.append((title, url))
+        cont = data.get("continue", {}).get("gcmcontinue")
+        if not cont:
+            break
+    return items
 
 
 # -------------------------------------------------------------------- yale --
@@ -237,7 +254,7 @@ def yale_plan(session: requests.Session, width: str, manifest_url: str | None) -
             canvases.append(rng)
     for canvas in canvases:
         label = _label_text(canvas.get("label"))
-        folio = folio_from_name(label)
+        folio = label_folio(label)
         if not folio:
             continue
         url = None
@@ -298,7 +315,6 @@ def main() -> int:
     ap.add_argument("--format", choices=("jpg", "png"), default="jpg")
     ap.add_argument("--manifest", help="URL IIIF-манифеста (для --source yale)")
     ap.add_argument("--item", help="ID item'а archive.org (для --source ia)")
-    ap.add_argument("--commons-prefix", help="префикс имён файлов Commons (по умолчанию авто)")
     ap.add_argument("--list", action="store_true", help="только показать план (без скачивания)")
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--delay", type=float, default=0.5, help="пауза между скачиваниями, сек")
@@ -313,11 +329,17 @@ def main() -> int:
         assert folios_from_spec("all")[0] == (1, "r") and folios_from_spec("all")[-1] == (116, "v")
         assert folio_from_name("Voynich_Manuscript_(74r).jpg") == (74, "r")
         assert folio_from_name("f116v.png") == (116, "v")
-        assert folio_from_name("page 010 R.jpg") == (10, "r")
+        assert folio_from_name("68r.jpg") == (68, "r")
+        assert folio_from_name("Voynich Manuscript (10).jpg") is None
+        assert folio_from_name("Voynich Manuscript (3) f1r detail ((retouching)).jpg") is None
+        assert page_num_from_name("Voynich Manuscript (10).jpg") == 10
+        assert page_num_from_name("Voynich_Manuscript_(100).jpg") == 100
+        assert page_num_from_name("Voynich manuscript (head).jpg") is None
+        assert page_num_from_name("68r.jpg") is None
         assert _iiif_url("https://iiif.example/abc", "1200") == "https://iiif.example/abc/full/1200,/0/default.jpg"
         assert _iiif_url("https://iiif.example/abc", "full") == "https://iiif.example/abc/full/full/0/default.jpg"
         lab = {"en": ["f. 13r — text"]}
-        assert folio_from_name(_label_text(lab)) == (13, "r")
+        assert label_folio(_label_text(lab)) == (13, "r")
         print("self-test: OK")
         return 0
 
@@ -328,49 +350,86 @@ def main() -> int:
     session = requests.Session()
     session.headers.update({"User-Agent": UA})
 
+    fmt = args.format
+    entries: list[dict] = []   # {key: (sort_key, outname), url, folio, page}
     if args.source == "commons":
-        plan_all = commons_plan(session, width, args.commons_prefix)
+        items = commons_plan(session, width)
+        n_folio = n_page = 0
+        for title, url in items:
+            fname = title.split(":", 1)[-1]
+            folio = folio_from_name(fname)
+            page = page_num_from_name(fname)
+            if folio:
+                entries.append({"key": (0, folio[0], 0 if folio[1] == "r" else 1),
+                                "out": f"f{folio[0]}{folio[1]}.{fmt}",
+                                "url": url, "folio": folio, "page": None})
+                n_folio += 1
+            elif page is not None:
+                entries.append({"key": (1, page, 0),
+                                "out": f"page{page:03d}.{fmt}",
+                                "url": url, "folio": None, "page": page})
+                n_page += 1
+        print(f"Commons: {len(items)} файлов категории; с фолио в имени: {n_folio}, "
+              f"страниц комплекта: {n_page}, прочее пропущено: {len(items) - n_folio - n_page}")
     elif args.source == "yale":
         plan_all = yale_plan(session, width, args.manifest)
+        for folio, url in plan_all.items():
+            entries.append({"key": (0, folio[0], 0 if folio[1] == "r" else 1),
+                            "out": f"f{folio[0]}{folio[1]}.{fmt}",
+                            "url": url, "folio": folio, "page": None})
     else:
         if not args.item:
             ap.error("--source ia требует --item ID")
         plan_all = ia_plan(session, args.item, width)
+        for folio, url in plan_all.items():
+            entries.append({"key": (0, folio[0], 0 if folio[1] == "r" else 1),
+                            "out": f"f{folio[0]}{folio[1]}.{fmt}",
+                            "url": url, "folio": folio, "page": None})
+    entries.sort(key=lambda e: e["key"])
 
     wanted = set(folios_from_spec(args.folios))
-    missing = sorted(w for w in wanted if w not in plan_all)
-    plan = {f: plan_all[f] for f in sorted(wanted & set(plan_all))}
+    if args.folios.strip().lower() != "all" and args.source == "commons":
+        folio_entries = [e for e in entries if e["folio"]]
+        page_entries = [e for e in entries if e["page"]]
+        print(f"предупреждение: --folios фильтрует только имена с фолио ({len(folio_entries)}); "
+              f"{len(page_entries)} страниц комплекта ('Voynich Manuscript (N).jpg') не фильтруется — "
+              f"скачивайте все и расставляйте фолио через scripts/map_scans.py")
+        entries = [e for e in folio_entries if e["folio"] in wanted]
+    missing = sorted(w for w in wanted
+                     if not any(e["folio"] == w for e in entries))
 
-    print(f"источник: {args.source} | ширина: {width} | найдено страниц: {len(plan_all)}, "
-          f"запрошено: {len(wanted)}, совпало: {len(plan)}")
-    if missing:
-        print(f"нет в источнике ({len(missing)}): " +
+    print(f"источник: {args.source} | ширина: {width} | в плане: {len(entries)} файлов")
+    if missing and args.folios.strip().lower() != "all":
+        print(f"фолио, не найденные по имени ({len(missing)}): " +
               ", ".join(f"f{n}{s}" for n, s in missing[:20]) + (" ..." if len(missing) > 20 else ""))
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     results = {"downloaded": [], "skipped": [], "failed": []}
     if args.list:
-        return report(plan, results, dry=True)
+        for e in entries:
+            print(f"  {e['out']}  <-  {e['url']}")
+        print(f"\n{len(entries)} файлов в плане (--list показан; скачивания не было)")
+        return 0
     if args.overwrite:
-        for (n, s) in plan:
-            p = out / f"f{n}{s}.{args.format}"
+        for e in entries:
+            p = out / e["out"]
             if p.exists():
                 p.unlink()
-    for i, (folio, url) in enumerate(plan.items(), 1):
-        dest = out / f"f{folio[0]}{folio[1]}.{args.format}"
-        status = fetch(session, url, dest, args.timeout, args.retries)
-        tag = f"f{folio[0]}{folio[1]}"
+    for i, e in enumerate(entries, 1):
+        dest = out / e["out"]
+        status = fetch(session, e["url"], dest, args.timeout, args.retries)
+        tag = e["out"]
         if status == "ok":
             results["downloaded"].append(f"{tag}: {dest.stat().st_size // 1024} КБ")
-            print(f"[{i}/{len(plan)}] {tag}: ок ({dest.stat().st_size // 1024} КБ)")
+            print(f"[{i}/{len(entries)}] {tag}: ок ({dest.stat().st_size // 1024} КБ)")
         elif status == "skip":
             results["skipped"].append(tag)
         else:
             results["failed"].append(f"{tag}: {status}")
-            print(f"[{i}/{len(plan)}] {tag}: ОШИБКА — {status}")
+            print(f"[{i}/{len(entries)}] {tag}: ОШИБКА — {status}")
         time.sleep(args.delay)
-    return report(plan, results, dry=False)
+    return report(entries, results, dry=False)
 
 
 if __name__ == "__main__":

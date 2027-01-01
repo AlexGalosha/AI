@@ -105,12 +105,22 @@ def lis_indices(pairs) -> list[int]:
 
 
 def main() -> int:
+    global SCANS, PAGES_HI
+    import argparse
+    ap = argparse.ArgumentParser(description="Карта «скан по порядку -> фолио»")
+    ap.add_argument("--scans-dir", default=str(SCANS), help="папка со сканами (по умолчанию data/)")
+    ap.add_argument("--pattern", default="page*.jpg", help="glob-паттерн имён сканов")
+    ap.add_argument("--no-copy", action="store_true", help="не копировать в data/raw/pages_hi")
+    ap.add_argument("--copy-to", default=str(PAGES_HI))
+    a = ap.parse_args()
+    SCANS = Path(a.scans_dir)
+    PAGES_HI = Path(a.copy_to)
     OUT.mkdir(parents=True, exist_ok=True)
     text = ZL.read_text(encoding="utf-8", errors="replace")
     seq = canonical_pages(text)
     print(f"канонических страниц: {len(seq)} (например, {seq[0]}..{seq[-1]})")
 
-    scan_files = sorted(SCANS.glob("page*.jpg"))
+    scan_files = sorted(SCANS.glob(a.pattern))
     scan_files = [p for p in scan_files if SCAN_RE.match(p.name)]
     print(f"сканов: {len(scan_files)}")
 
@@ -212,16 +222,17 @@ def main() -> int:
     }
     (OUT / "pages_map.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    PAGES_HI.mkdir(parents=True, exist_ok=True)
     n_copied = 0
-    for i in range(len(scan_files)):
-        pid = rows[i]["page"]
-        if pid:
-            dest = PAGES_HI / f"{pid}.jpg"
-            if not dest.exists():
-                dest.write_bytes(scan_files[i].read_bytes())
-                n_copied += 1
-    print(f"копий в data/raw/pages_hi: +{n_copied}")
+    if not a.no_copy:
+        PAGES_HI.mkdir(parents=True, exist_ok=True)
+        for i in range(len(scan_files)):
+            pid = rows[i]["page"]
+            if pid:
+                dest = PAGES_HI / f"{pid}.jpg"
+                if not dest.exists():
+                    dest.write_bytes(scan_files[i].read_bytes())
+                    n_copied += 1
+    print(f"копий в {PAGES_HI}: +{n_copied}" + (" (--no-copy)" if a.no_copy else ""))
 
     md = ["# Карта сканов -> фолио (data/pageNNN.jpg)", "",
           f"Сканов: {len(scan_files)}; страниц в каноне ZL3b: {len(seq)}; "
