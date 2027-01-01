@@ -79,22 +79,35 @@ def bootstrap_windows(lines: Lines, n_tokens: int, windows: int, seed: int) -> l
     return [window_lines(lines, n_tokens, rng) for _ in range(windows)]
 
 
-def folio_split(loci: list[Locus], holdout_share: float = 0.5) -> tuple[list[str], list[str]]:
-    """Делит страницы (фолио) на fit/hold чередованием — как в scripts/section_model.py.
+def folio_split(loci: list[Locus], holdout_share: float = 0.5,
+                stratify: bool = False) -> tuple[list[str], list[str]]:
+    """Делит фолио на fit/hold: подряд (по умолчанию) или по жанрам ($I).
 
-    Чередование делает половины похожими по разделам; это ограничение
-    зафиксировано в FINDINGS §13, но для проверки переноса подходит.
+    Подряд: первая половина фолио → fit, вторая → hold. Так как рукопись
+    группирует жанры, подряд даёт жанрово смещённый сплит (H21): fit =
+    гербарий, hold = рецепты. stratify=True делит ВНУТРИ каждого жанра
+    пропорционально по порядку фолио — половины жанрово сбалансированы.
     Возвращает (fit_pages, hold_pages).
     """
     pages: list[str] = []
     seen: set[str] = set()
+    genre_of_page: dict[str, str] = {}
     for l in loci:
         if l.page not in seen:
             seen.add(l.page)
             pages.append(l.page)
-    fit, hold = [], []
-    for i, p in enumerate(pages):
-        (hold if (i % 2) else fit).append(p)
+        if l.page and getattr(l, "illustration", None):
+            genre_of_page.setdefault(l.page, l.illustration)
+    if stratify:
+        by_genre: dict[str, list[str]] = {}
+        for p in pages:
+            by_genre.setdefault(genre_of_page.get(p, "?"), []).append(p)
+        fit, hold = [], []
+        for g, ps in by_genre.items():
+            kf = int(len(ps) * (1 - holdout_share))
+            fit.extend(ps[:kf])
+            hold.extend(ps[kf:])
+        return sorted(fit), sorted(hold)
     k = int(len(pages) * (1 - holdout_share))
     return sorted(pages[:k]), sorted(pages[k:])
 
@@ -139,7 +152,8 @@ class Corpus:
             )
         self.loci, self.lines = load_lines(self.path, variant=cfg.variant)
         self.slices = corpus_slices(self.loci, self.lines)
-        self.fit_pages, self.hold_pages = folio_split(self.loci, cfg.holdout_share)
+        self.fit_pages, self.hold_pages = folio_split(self.loci, cfg.holdout_share,
+                                                      stratify=getattr(cfg, "stratify_split", False))
 
     def slice(self, name: str) -> Slice:
         for s in self.slices:

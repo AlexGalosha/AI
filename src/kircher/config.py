@@ -24,6 +24,7 @@ class EngineConfig:
     z_reject: float = 3.0               # порог |z| для отказа по метрике
     bh_q: float = 0.05                  # поправка Бенджамини–Хохберга
     results_dir_override: Path | None = None  # для тестов и альтернативных прогонов
+    stratify_split: bool = False         # H22: жанрово-стратифицированный сплит
 
     @property
     def raw_dir(self) -> Path:

@@ -89,10 +89,13 @@ class Scheduler:
         return {k: v / total for k, v in c.items()}
 
     def _load_or_compute_targets(self) -> dict:
-        if self.cfg.targets_path.exists():
+        path = self.cfg.targets_path
+        if getattr(self.cfg, "stratify_split", False):
+            path = self.cfg.results_dir / "targets_stratified.json"
+        if path.exists():
             import json
 
-            return json.loads(self.cfg.targets_path.read_text(encoding="utf-8"))
+            return json.loads(path.read_text(encoding="utf-8"))
         return compute_targets(self.corpus, self.cfg)
 
     def _apply_selfcheck(self) -> None:
