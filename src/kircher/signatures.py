@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import math
+from collections import Counter
 from dataclasses import dataclass, field
 
 from voynich.ivtff import glyphs_of
@@ -23,6 +24,7 @@ from .corpus import bootstrap_windows
 PRIOR_WEIGHTS: dict[str, float] = {
     "junction_obe": 2.0,          # главный дискриминатор: стык y|q через пробел
     "junction_obe2": 1.5,         # то же, два глифа в конце
+    "junction_profile_dist": 1.5,  # H8: расстояние lift-профиля пар, не скаляр (01.01.2027)
     "mattr_500": 1.0,
     "hapax_share_of_types": 1.0,
     "mean_word_glyphs": 1.0,
@@ -34,6 +36,21 @@ PRIOR_WEIGHTS: dict[str, float] = {
     "word_len_entropy_bits": 0.25,
 }
 
+# H8 (results/kircher/edge_coupling.json): топ-30 пар межсловного сцепления MS
+# (последний глиф слова i | первый глиф слова i+1) и целевой lift
+# log2((obs+1)/(exp+1)); exp — 200 перестановок порядка слов внутри строк.
+# Пары фиксированы ДО новой кампании испытаний (см. HYPOTHESES H8, 01.01.2027).
+TARGET_EDGES: dict[tuple[str, str], float] = {
+    ("o", "r"): 2.13, ("o", "l"): 1.86, ("s", "a"): 1.73, ("r", "a"): 1.37,
+    ("o", "k"): 1.25, ("k", "ch"): 0.93, ("l", "k"): 0.93, ("t", "ch"): 0.82,
+    ("n", "cph"): 0.76, ("n", "cth"): 0.72, ("d", "a"): 0.66, ("y", "q"): 0.65,
+    ("r", "e"): 0.64, ("o", "t"): 0.62, ("n", "sh"): 0.61, ("n", "ckh"): 0.59,
+    ("r", "sh"): 0.57, ("d", "y"): 0.54, ("l", "e"): 0.53, ("n", "ch"): 0.52,
+    ("d", "l"): 0.50, ("l", "sh"): 0.48, ("y", "l"): 0.47, ("n", "o"): 0.44,
+    ("o", "cth"): 0.44, ("y", "r"): 0.43, ("l", "ch"): 0.43, ("r", "ch"): 0.42,
+    ("l", "d"): 0.35, ("o", "s"): 0.33,
+}
+
 SIG_KEYS = list(PRIOR_WEIGHTS.keys())
 
 # Метрики, не определённые для кандидатов в буквенном алфавите (буква ≠ глиф;
@@ -41,6 +58,7 @@ SIG_KEYS = list(PRIOR_WEIGHTS.keys())
 LETTERS_DROPPED = [
     "junction_obe", "junction_obe2", "mean_word_glyphs",
     "glyph_entropy_bits", "glyph_cond_entropy_bits_H(g|prev)", "word_len_entropy_bits",
+    "junction_profile_dist",
 ]
 
 
@@ -71,6 +89,35 @@ def signature_of_lines(lines: Lines, glyph_fn=glyphs_of) -> dict[str, float | No
                     yq2 += 1
     start_q = sum(1 for line in lines for b in line[1:] if glyph_fn(b)[:1] == "q")
     out["junction_obe2"] = (yq2 / (end2 * start_q / pairs)) if (end2 and start_q and pairs) else None
+    # H8: расстояние lift-профиля межсловных пар от целевого (TARGET_EDGES).
+    # lift пары в окне = log2((obs+1)/(exp_indep+1)), exp_indep =
+    # end_g * start_h / pairs (независимость краёв ≈ перестановочный ноль,
+    # проверено edge_coupling). dist = среднее |lift_win − lift_target|.
+    ends: Counter[str] = Counter()
+    starts: Counter[str] = Counter()
+    epairs = 0
+    edge_obs: Counter = Counter()
+    for line in lines:
+        prev_g = None
+        for w in line:
+            gw = glyph_fn(w)
+            if not gw:
+                continue
+            starts[gw[0]] += 1
+            if prev_g is not None:
+                ends[prev_g] += 1
+                edge_obs[(prev_g, gw[0])] += 1
+                epairs += 1
+            prev_g = gw[-1]
+    if epairs and edge_obs:
+        dists = []
+        for (g, h), tgt in TARGET_EDGES.items():
+            exp = ends.get(g, 0) * starts.get(h, 0) / epairs
+            lift = math.log2((edge_obs[(g, h)] + 1) / (exp + 1))
+            dists.append(abs(lift - tgt))
+        out["junction_profile_dist"] = sum(dists) / len(dists)
+    else:
+        out["junction_profile_dist"] = None
     out["mattr_500"] = m.get("mattr_500")
     out["hapax_share_of_types"] = m.get("hapax_share_of_types")
     out["mean_word_glyphs"] = m.get("mean_word_glyphs")
