@@ -1,0 +1,112 @@
+{
+  "pairs": [
+    {
+      "folio": "f70v",
+      "method": "butt join",
+      "ncc": -0.093,
+      "overlap_px": 72,
+      "stitched": "1000x2198",
+      "zl_loci": 2,
+      "zl_loci_ids": "f70v2,f70v1",
+      "preview": "results/scans/f70v_full.png"
+    },
+    {
+      "folio": "f72v",
+      "method": "butt join",
+      "ncc": 0.157,
+      "overlap_px": 107,
+      "stitched": "1000x1881",
+      "zl_loci": 3,
+      "zl_loci_ids": "f72v3,f72v2,f72v1",
+      "preview": "results/scans/f72v_full.png"
+    },
+    {
+      "folio": "f90v",
+      "method": "без сшивки (единственная часть)",
+      "ncc": null,
+      "overlap_px": null,
+      "stitched": "1000x1302",
+      "zl_loci": 2,
+      "zl_loci_ids": "f90v2,f90v1",
+      "note": "part1 (вторая часть отсутствует в коллекции)"
+    }
+  ],
+  "whole_foldouts": [
+    {
+      "folio": "f67r",
+      "zl_loci": 2,
+      "zl_loci_ids": "f67r1,f67r2",
+      "yale": "1 изображение (лист целиком)"
+    },
+    {
+      "folio": "f67v",
+      "zl_loci": 2,
+      "zl_loci_ids": "f67v2,f67v1",
+      "yale": "1 изображение (лист целиком)"
+    },
+    {
+      "folio": "f68r",
+      "zl_loci": 3,
+      "zl_loci_ids": "f68r1,f68r2,f68r3",
+      "yale": "1 изображение (лист целиком)"
+    },
+    {
+      "folio": "f68v",
+      "zl_loci": 3,
+      "zl_loci_ids": "f68v3,f68v2,f68v1",
+      "yale": "1 изображение (лист целиком)"
+    }
+  ],
+  "unverified_parts": [
+    {
+      "folio": "f85r",
+      "zl_loci": 2,
+      "zl_loci_ids": "f85r1,f85r2",
+      "parts": [
+        "f85r.part1.jpg",
+        "f85r.part2.jpg"
+      ],
+      "reason": "part2 = снимок сложенного листа (розетки/панели рядом); сегментность не подтверждена"
+    },
+    {
+      "folio": "f86v",
+      "zl_loci": 4,
+      "zl_loci_ids": "f86v4,f86v6,f86v5,f86v3",
+      "parts": [
+        "f86v.part1.jpg",
+        "f86v.part2.jpg"
+      ],
+      "reason": "part1 = тот же снимок сложенного листа; сегментность не подтверждена"
+    },
+    {
+      "folio": "f89v",
+      "zl_loci": 2,
+      "zl_loci_ids": "f89v2,f89v1",
+      "parts": [
+        "f89v.part1.jpg",
+        "f89v.part2.jpg"
+      ],
+      "reason": "part2 = целый раскрытый разворот (несколько листов рядом)"
+    },
+    {
+      "folio": "f101v",
+      "zl_loci": 0,
+      "zl_loci_ids": "—",
+      "parts": [
+        "f101v.part1.jpg",
+        "f101v.part2.jpg"
+      ],
+      "reason": "part2 = целый раскрытый разворот (несколько листов рядом)"
+    },
+    {
+      "folio": "f102v",
+      "zl_loci": 2,
+      "zl_loci_ids": "f102v2,f102v1",
+      "parts": [
+        "f102v.part1.jpg",
+        "f102v.part2.jpg"
+      ],
+      "reason": "обе части выглядят самостоятельными полными кадрами"
+    }
+  ]
+}

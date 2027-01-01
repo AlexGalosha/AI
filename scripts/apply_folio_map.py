@@ -122,16 +122,21 @@ def main() -> int:
                 shutil.copy(src, PAGES_HI / f"{fid}.jpg")
                 copied.setdefault(fid, f"page{e['page']:03d}.jpg (spread {tag})")
         elif e["kind"] == "part":
-            m = re.search(r"part\s*(\d)", e["note"].lower())
-            k = m.group(1) if m else "1"
+            m = re.search(r"part\s*(\d)?", e["note"].lower())
+            k = m.group(1) if (m and m.group(1)) else "1"
             shutil.copy(src, PAGES_HI / f"{e['ids'][0]}.part{k}.jpg")
             copied.setdefault(f"{e['ids'][0]}.part{k}", f"page{e['page']:03d}.jpg")
         elif e["kind"] == "mixedpart":
+            # «f89v (part 2) + f90r»: id с явной частью -> .partN,
+            # id без части -> ПОЛНАЯ сторона (обычная копия).
             for fid in e["ids"]:
                 m = re.search(re.escape(fid) + r"\s*\(part\s*(\d)\)", e["note"].lower())
-                k = m.group(1) if m else "?"
-                shutil.copy(src, PAGES_HI / f"{fid}.part{k}.jpg")
-                copied.setdefault(f"{fid}.part{k}", f"page{e['page']:03d}.jpg")
+                if m:
+                    shutil.copy(src, PAGES_HI / f"{fid}.part{m.group(1)}.jpg")
+                    copied.setdefault(f"{fid}.part{m.group(1)}", f"page{e['page']:03d}.jpg")
+                else:
+                    shutil.copy(src, PAGES_HI / f"{fid}.jpg")
+                    copied.setdefault(fid, f"page{e['page']:03d}.jpg (полная сторона)")
 
     folios_present = sorted({re.match(r"f\d+[rv]", k).group(0) for k in copied
                              if re.match(r"f\d+[rv]", k)}, key=lambda x: (int(x[1:-1]), x[-1]))
