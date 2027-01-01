@@ -938,7 +938,8 @@ class LexicalAdapter(Hypothesis):
 
     @classmethod
     def default_params(cls) -> dict:
-        return {"tail_len": 2, "p_new": 0.15, "p_repeat": 0.05, "w_temp": 1.0, "p_rare": 0.1}
+        return {"tail_len": 2, "p_new": 0.15, "p_repeat": 0.05, "w_temp": 1.0,
+                "p_rare": 0.1, "len_gain": 0.0}
 
     @classmethod
     def param_space(cls) -> dict:
@@ -947,9 +948,13 @@ class LexicalAdapter(Hypothesis):
         # (0.48 vs 0.70) и длину слова (4.01 vs 4.55), p_repeat ломает
         # immediate_repeat_share; w_temp выравнивает распределение частот,
         # p_rare вставляет однократные формы fit-данных (нонс-слова автора).
+        # len_gain добавлен ДО прогона 5 (H9-расширение): моментное
+        # согласование длины слова по третям строки (после прогона 4:
+        # профиль решён - 0.406 < 0.463, осталась длина z -2.1).
         return {"tail_len": [0, 1, 2, 3], "p_new": (0.0, 0.6),
                 "p_repeat": (0.0, 0.3), "line_reset": [True, False],
-                "w_temp": (0.5, 3.0), "p_rare": (0.0, 0.5)}
+                "w_temp": (0.5, 3.0), "p_rare": (0.0, 0.5),
+                "len_gain": (0.0, 1.0)}
 
     def _train(self, ctx: GenContext) -> dict:
         tail_len = int(self.params.get("tail_len", 2))
@@ -972,15 +977,34 @@ class LexicalAdapter(Hypothesis):
         p_repeat = float(self.params.get("p_repeat", 0.05))
         p_rare = float(self.params.get("p_rare", 0.1))
         w_temp = float(self.params.get("w_temp", 1.0))
+        len_gain = float(self.params.get("len_gain", 0.0))
         line_reset = bool(self.params.get("line_reset", True))
         model = self._train(ctx)
         trans, vocab = model["trans"], model["vocab"]
         words = list(vocab)
         weights = [max(vocab[w], 0.02) ** w_temp for w in words]
         rare_words = [w for w in words if vocab[w] == 1]
+        lens = [len(glyphs_of(w)) for w in words]
+        # эмпирические длины слов по третям строки (fit-данные): для len_gain
+        # длина сэмплируется из распределения трети (моментное согласование,
+        # как в chain_positional), слово выбирается внутри бакета длины
+        third_lens: list[list[int]] = [[], [], []]
+        for line in ctx.fit_lines:
+            n = len(line)
+            for i, w in enumerate(line):
+                t3 = min(2, int(3 * i / max(1, n)))
+                third_lens[t3].append(len(glyphs_of(w)))
+        len_by: dict[int, list[str]] = defaultdict(list)
+        len_w: dict[int, list[float]] = defaultdict(list)
+        for w, L in zip(words, lens):
+            len_by[L].append(w)
+            len_w[L].append(max(vocab[w], 0.02))
+
         out: list[str] = []
         tail: tuple[str, ...] = ()
         prev: str | None = None
+        line_pos = 0
+        line_len = max(1, rng.choice(ctx.line_lengths) if ctx.line_lengths else 12)
         budget = ctx.n_tokens
         guard = 0
         while len(out) < budget and guard < budget * 4:
@@ -988,23 +1012,42 @@ class LexicalAdapter(Hypothesis):
             if line_reset and prev is None:
                 tail = ()
             w: str | None = None
-            if prev is not None and rng.random() < p_repeat:
-                w = prev
-            elif rare_words and rng.random() < p_rare:
-                w = rng.choice(rare_words)
-            elif rng.random() < p_new:
-                w = rng.choices(words, weights=weights)[0]
-            else:
-                bucket = trans.get(tail)
-                if bucket:
-                    ws = list(bucket)
-                    ws_w = [bucket[x] for x in ws]
-                    w = rng.choices(ws, weights=ws_w)[0]
-                else:
+            # len_gain: позиционная длина — сэмпл длины из эмпирической трети;
+            # внутри бакета длины вес = freq^w_temp * (1 + 5·P(w|tail)) —
+            # чтобы длина не разрушала tail→head профиль (H9-расширение)
+            if len_gain > 0 and rng.random() < len_gain:
+                t3 = min(2, int(3 * line_pos / max(1, line_len)))
+                Ls = third_lens[t3]
+                if Ls:
+                    L = rng.choice(Ls)
+                    if len_by.get(L):
+                        bucket = trans.get(tail) if tail else None
+                        ws_ = len_by[L]
+                        ws_w_ = [len_w[L][i] * (1 + 5 * (bucket.get(w_, 0) if bucket else 0))
+                                 for i, w_ in enumerate(ws_)]
+                        w = rng.choices(ws_, weights=ws_w_)[0]
+            if w is None:
+                if prev is not None and rng.random() < p_repeat:
+                    w = prev
+                elif rare_words and rng.random() < p_rare:
+                    w = rng.choice(rare_words)
+                elif rng.random() < p_new:
                     w = rng.choices(words, weights=weights)[0]
+                else:
+                    bucket = trans.get(tail)
+                    if bucket:
+                        ws = list(bucket)
+                        ws_w = [bucket[x] for x in ws]
+                        w = rng.choices(ws, weights=ws_w)[0]
+                    else:
+                        w = rng.choices(words, weights=weights)[0]
             out.append(w)
             prev = w
             gs = glyphs_of(w)
+            line_pos += 1
             tl = int(self.params.get("tail_len", 2))
             tail = tuple(gs[-tl:]) if tl > 0 else ()
+            if line_pos >= line_len:
+                line_len = max(1, rng.choice(ctx.line_lengths) if ctx.line_lengths else 12)
+                line_pos = 0
         return _rechunk_like(out[:budget], ctx)
