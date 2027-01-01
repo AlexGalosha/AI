@@ -951,10 +951,14 @@ class LexicalAdapter(Hypothesis):
         # len_gain добавлен ДО прогона 5 (H9-расширение): моментное
         # согласование длины слова по третям строки (после прогона 4:
         # профиль решён - 0.406 < 0.463, осталась длина z -2.1).
+        # p_topic, topic_k добавлены 01.01.2027 ДО прогона 7 (H10):
+        # тематическая память употреблений (остаточный фронт v4:
+        # zipf +7.8, mattr +4.5, H(w|prev) -4.2)
         return {"tail_len": [0, 1, 2, 3], "p_new": (0.0, 0.6),
                 "p_repeat": (0.0, 0.3), "line_reset": [True, False],
                 "w_temp": (0.5, 3.0), "p_rare": (0.0, 0.5),
-                "len_gain": (0.0, 1.0)}
+                "len_gain": (0.0, 1.0),
+                "p_topic": (0.0, 0.8), "n_topics": [4, 8, 16, 32], "p_phrase": (0.0, 0.5)}
 
     def _train(self, ctx: GenContext) -> dict:
         tail_len = int(self.params.get("tail_len", 2))
@@ -978,6 +982,8 @@ class LexicalAdapter(Hypothesis):
         p_rare = float(self.params.get("p_rare", 0.1))
         w_temp = float(self.params.get("w_temp", 1.0))
         len_gain = float(self.params.get("len_gain", 0.0))
+        p_topic = float(self.params.get("p_topic", 0.0))
+        n_topics = int(self.params.get("n_topics", 8))
         line_reset = bool(self.params.get("line_reset", True))
         model = self._train(ctx)
         trans, vocab = model["trans"], model["vocab"]
@@ -995,6 +1001,36 @@ class LexicalAdapter(Hypothesis):
             rgs = glyphs_of(rw)
             if rgs:
                 rare_by_start[rgs[0]].append(rw)
+        # H10 (до прогона 7): темы = последовательные сегменты fit-строк
+        # (суррогат тематических блоков рукописи); word_topics[w] — сегменты,
+        # где встречено; выбор слова темы = uniform по словам сегмента.
+        seg = max(1, len(ctx.fit_lines) // max(1, n_topics))
+        word_topics: dict[str, set[int]] = defaultdict(set)
+        topic_words: dict[int, list[str]] = defaultdict(list)
+        for si, line in enumerate(ctx.fit_lines):
+            ti = min(n_topics - 1, si // seg)
+            for w in line:
+                if glyphs_of(w):
+                    word_topics[w].add(ti)
+                    topic_words[ti].append(w)
+        topic_lists = {ti: sorted(set(ws), key=words.index) for ti, ws in topic_words.items()}
+        # H10-v5 (до прогона 7): фразы = 2-4-граммы слов fit-строк с count>=2
+        # (формульность рукописи: повторяющиеся последовательности рецептов);
+        # вставка фразы с вероятностью p_phrase, вес по count.
+        phrases: list[list[str]] = []
+        ph_w: list[float] = []
+        ph_seen: dict[tuple, int] = {}
+        for line in ctx.fit_lines:
+            for i in range(len(line) - 1):
+                for L in (2, 3, 4):
+                    if i + L > len(line):
+                        continue
+                    tpl = tuple(line[i:i + L])
+                    ph_seen[tpl] = ph_seen.get(tpl, 0) + 1
+        for tpl, c in ph_seen.items():
+            if c >= 2 and all(glyphs_of(x) for x in tpl):
+                phrases.append(list(tpl))
+                ph_w.append(float(c))
 
         def start_probs(tail_: tuple) -> dict[str, float]:
             """P(первый глиф следующего слова | tail) из trans (или глоб.)."""
@@ -1035,6 +1071,8 @@ class LexicalAdapter(Hypothesis):
         prev: str | None = None
         line_pos = 0
         line_len = max(1, rng.choice(ctx.line_lengths) if ctx.line_lengths else 12)
+        cur_topic = rng.randrange(max(1, n_topics))
+        p_phrase = float(self.params.get("p_phrase", 0.0))
         budget = ctx.n_tokens
         guard = 0
         while len(out) < budget and guard < budget * 4:
@@ -1057,7 +1095,28 @@ class LexicalAdapter(Hypothesis):
                                  for i, w_ in enumerate(ws_)]
                         w = rng.choices(ws_, weights=ws_w_)[0]
             if w is None:
-                if prev is not None and rng.random() < p_repeat:
+                # H10-v5: фразовая вставка (формульность): с вероятностью
+                # p_phrase вставить 2-4-грамму fit-данных; tail обновляется
+                # по последнему слову фразы — грамматика сохраняется.
+                if phrases and rng.random() < p_phrase:
+                    ph = rng.choices(phrases, weights=ph_w)[0]
+                    for pw in ph:
+                        if len(out) >= budget:
+                            break
+                        out.append(pw)
+                        prev = pw
+                        gs2 = glyphs_of(pw)
+                        line_pos += 1
+                        tl2 = int(self.params.get("tail_len", 2))
+                        tail = tuple(gs2[-tl2:]) if tl2 > 0 else ()
+                    continue
+                # H10: тематический пучок — с вероятностью p_topic слово
+                # ИЗ ТЕКУЩЕЙ ТЕМЫ (uniform); тема = сегмент fit-строк,
+                # смена темы — на границе строки (случайный соседний сегмент);
+                # грамматика перехода не нарушается (tail сохраняется).
+                if p_topic > 0 and cur_topic is not None and topic_lists.get(cur_topic)                         and rng.random() < p_topic:
+                    w = rng.choice(topic_lists[cur_topic])
+                if w is None and prev is not None and rng.random() < p_repeat:
                     w = prev
                 elif rare_words and rng.random() < p_rare:
                     sp = start_probs(tail)
@@ -1094,4 +1153,8 @@ class LexicalAdapter(Hypothesis):
             if line_pos >= line_len:
                 line_len = max(1, rng.choice(ctx.line_lengths) if ctx.line_lengths else 12)
                 line_pos = 0
+                # смена темы на границе строки: соседний сегмент (блуждание)
+                if p_topic > 0 and n_topics > 1:
+                    step = rng.choice((-1, 0, 0, 1))
+                    cur_topic = max(0, min(n_topics - 1, cur_topic + step))
         return _rechunk_like(out[:budget], ctx)
