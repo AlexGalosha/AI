@@ -1227,7 +1227,7 @@ class SectionAdapter(LexicalAdapter):
                 "p_rare": 0.1, "len_gain": 0.0, "p_topic": 0.0, "n_topics": 8,
                 "p_phrase": 0.1, "bonus_k": 5.0, "drift_len": 0.0,
                 "n_sections": 6, "comp_drift": 1.0, "line_reset": False,
-                "len_pull": 0.0, "rep_avoid": 0.0, "p_glob": 0.0}
+                "len_pull": 0.0, "rep_avoid": 0.0, "p_glob": 0.0, "q_boost": 1.0}
 
     @classmethod
     def param_space(cls) -> dict:
@@ -1237,7 +1237,7 @@ class SectionAdapter(LexicalAdapter):
                 "len_gain": (0.0, 0.0), "p_topic": (0.0, 0.0),
                 "n_sections": [4, 6, 8, 12], "comp_drift": (0.0, 2.0),
                 "len_pull": (0.0, 1.5), "rep_avoid": (0.0, 1.0),
-                "p_glob": (0.0, 0.6)}
+                "p_glob": (0.0, 0.6), "q_boost": (0.0, 4.0)}
 
     def _train(self, ctx: GenContext) -> dict:
         S = max(1, int(self.params.get("n_sections", 6)))
@@ -1300,6 +1300,7 @@ class SectionAdapter(LexicalAdapter):
         len_pull = float(self.params.get("len_pull", 0.0))
         rep_avoid = float(self.params.get("rep_avoid", 0.0))
         p_glob = float(self.params.get("p_glob", 0.0))
+        q_boost = float(self.params.get("q_boost", 0.0))
         line_reset = bool(self.params.get("line_reset", False))
 
         model = self._train(ctx)
@@ -1354,6 +1355,14 @@ class SectionAdapter(LexicalAdapter):
             tot = sum(ws) or 1.0
             return [w / tot for w in ws]
 
+        # v8b: детерминистическая ЧИСТАЯ секция по позиции (без смешения —
+        # интерполяция гибридизует хвосты и теряет концентрацию obe)
+        def mixed_bucket(t_virt: float, tl_key: tuple):
+            x = t_virt / fit_tok_total * S
+            s0 = max(0, min(S - 1, int(x)))
+            a = sec_trans[s0].get(tl_key)
+            return dict(a) if a else None
+
         out: list[str] = []
         tail: tuple[str, ...] = ()
         prev: str | None = None
@@ -1390,7 +1399,7 @@ class SectionAdapter(LexicalAdapter):
             elif rare_words and rng.random() < p_rare:
                 # грамматичный нонс (v4): старт-глиф подчиняется P(начало|tail)
                 # ТЕКУЩЕЙ СЕКЦИИ
-                bucket = sec_trans[cur_sec].get(tail) if tail else None
+                bucket = mixed_bucket(gtok * span_scale, tail) if tail else None
                 sp: dict[str, float] = {}
                 if bucket:
                     bsum = sum(bucket.values()) or 1
@@ -1423,7 +1432,8 @@ class SectionAdapter(LexicalAdapter):
                         for x, wt in zip(words, weights)]
                 w = rng.choices(ws_pn, weights=w_pn)[0]
             else:
-                bucket = sec_trans[cur_sec].get(tail) if tail else None
+                # v8: детерминистическая интерполяция секций по позиции
+                bucket = mixed_bucket(gtok * span_scale, tail) if tail else None
                 # p_glob (H12): подмес глобального переходника — секционное
                 # смешение сплющивает голову Ципфа, глобальный восстанавливает
                 if p_glob > 0 and rng.random() < p_glob:
@@ -1431,10 +1441,12 @@ class SectionAdapter(LexicalAdapter):
                 if bucket:
                     ws = list(bucket)
                     bsum3 = sum(bucket.values()) or 1
-                    # len_pull (H12): длина-смещённый вес — прямой честный
-                    # рычаг средней длины слова внутри секций
+                    # v9 (H12): адресный усилитель стыка — q-старт после
+                    # y-концовки (явление из fit, сила = параметр)
+                    y_end = bool(tail) and tail[-1] == "y"
                     ws_w = [bucket[x] * (1 + bonus_k * bucket[x] / bsum3)
                             * max(0.05, 1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
+                            * (q_boost if (y_end and glyphs_of(x)[:1] == ["q"]) else 1.0)
                             for x in ws]
                     w = rng.choices(ws, weights=ws_w)[0]
                 else:
@@ -1442,7 +1454,7 @@ class SectionAdapter(LexicalAdapter):
             # rep_avoid (H12): язык избегает немедленных повторов
             # (в MS доля 0.008): с вероятностью rep_avoid выбирается другое слово из того же бакета
             if w == prev and w is not None and rng.random() < rep_avoid:
-                bucket2 = sec_trans[cur_sec].get(tail) if tail else None
+                bucket2 = mixed_bucket(gtok * span_scale, tail) if tail else None
                 if bucket2:
                     ws2 = [x for x in bucket2 if x != w]
                     if ws2:
