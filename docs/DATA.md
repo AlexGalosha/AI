@@ -39,3 +39,15 @@
 - Из песочницы скачать asset нельзя: `release-assets.githubusercontent.com` недоступен. Поэтому скан в анализе пока не используется.
 - Источник: https://collections.library.yale.edu/catalog/2002046
 - **voynich.nu напрямую** и **raw.githubusercontent.com** недоступны. Файлы берутся через `git clone` зеркал на github.com.
+
+## Постраничные сканы (scripts/fetch_scans.py, запускается у оператора)
+
+Источники на выбор: Wikimedia Commons (по умолчанию, полный комплект Beinecke 2016),
+официальный IIIF Yale (каталог https://collections.library.yale.edu/catalog/2002046,
+если URI манифеста изменился — передать через --manifest), произвольный item archive.org.
+Разрешение: --width N | --full. Имена результата: f1r.jpg … f116v.jpg (как в docs/).
+Докачка при повторном запуске; --list — сухой прогон; --self-test — офлайн-проверка парсеров.
+
+- Для коммита в репозиторий: `python scripts/fetch_scans.py --width 1200 --out docs/pages_hi`
+  (~60–80 МБ на 232 страницы; docs/ не в игноре).
+- Для локального анализа без коммита: `--width 4000 --out data/raw/pages_hi` (data/raw/ в .gitignore).
