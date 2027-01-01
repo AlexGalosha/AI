@@ -1,21 +1,21 @@
 # KIRCHER — отчёт движка гипотез
 
-Дата: 2027-01-01 09:44:39 · транскрипция ZL3b-n · объём пробы N=5000 · поколение 1132
+Дата: 2027-01-01 09:54:52 · транскрипция ZL3b-n · объём пробы N=5000 · поколение 1142
 
 ## Лидерборд семейств
 
 | семейство | испытаний | passed | rejected | uninf. | inconcl. | лучшая дистанция |
 |---|---:|---:|---:|---:|---:|---:|
-| section_adapter | 108 | 1 | 102 | 0 | 5 | 0.822 |
-| chain_positional | 182 | 0 | 182 | 0 | 0 | 0.955 |
-| lexical_adapter | 567 | 0 | 561 | 0 | 6 | 1.172 |
+| section_adapter | 235 | 24 | 179 | 0 | 32 | 0.691 |
+| chain_positional | 183 | 0 | 183 | 0 | 0 | 0.955 |
+| lexical_adapter | 570 | 0 | 564 | 0 | 6 | 1.172 |
 | glyph_markov | 20 | 0 | 15 | 0 | 5 | 1.875 |
-| chain_hybrid | 484 | 0 | 484 | 0 | 0 | 2.732 |
+| chain_hybrid | 485 | 0 | 485 | 0 | 0 | 2.732 |
 | word_shuffle | 3 | 0 | 3 | 0 | 0 | 3.339 |
 | keyless_reuse | 99 | 0 | 99 | 0 | 0 | 3.609 |
-| verbose_grown | 802 | 0 | 802 | 0 | 0 | 5.075 |
+| verbose_grown | 805 | 0 | 805 | 0 | 0 | 5.075 |
 | anagram_cipher | 6 | 0 | 6 | 0 | 0 | 7.187 |
-| verbose_homophonic | 308 | 0 | 308 | 0 | 0 | 7.518 |
+| verbose_homophonic | 309 | 0 | 309 | 0 | 0 | 7.518 |
 | copy_modify | 3 | 0 | 3 | 0 | 0 | 8.010 |
 | rugg_grille | 3 | 0 | 3 | 0 | 0 | 9.130 |
 | naive_monoalphabetic | 9 | 0 | 0 | 9 | 0 | — |
@@ -10363,6 +10363,499 @@
   - область действия: стык y|q не воспроизводится (junction_obe) | лексика не воспроизводится при N=5000 | совместный критерий не выполнен
   - вклад метрик в дистанцию: hapax_share_of_types (вклад 48.534), junction_obe (вклад 45.971), mattr_500 (вклад 12.753), junction_profile_dist (вклад 8.341)
   - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=+23.0); lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: mattr_500, hapax_share_of_types, mean_word_glyphs, word_cond_entropy_bits_H(w|prev), zipf_slope_top1000, immediate_repeat_share; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe, mattr_500, hapax_share_of_types, mean_word_glyphs; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **section_adapter** №2595 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.2877
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.128), hapax_share_of_types (вклад 1.22), junction_obe (вклад 1.133), zipf_slope_top1000 (вклад 1.109)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2596 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.2001
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.811), hapax_share_of_types (вклад 1.496), junction_obe (вклад 1.318), zipf_slope_top1000 (вклад 0.942)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2597 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.2957
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.448), zipf_slope_top1000 (вклад 1.133), hapax_share_of_types (вклад 1.124), junction_obe (вклад 1.09)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2598 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.5006
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.467), junction_obe (вклад 2.982), hapax_share_of_types (вклад 1.537), mean_word_glyphs (вклад 1.043)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2599 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.5433
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.421), junction_obe (вклад 3.153), hapax_share_of_types (вклад 1.916), zipf_slope_top1000 (вклад 1.348)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2600 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.4881
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.447), junction_obe (вклад 2.299), hapax_share_of_types (вклад 1.751), zipf_slope_top1000 (вклад 1.539)
+  - примечания: junction_test: стык в серой зоне при данном объёме; lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2601 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.4708
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 4.121), junction_profile_dist (вклад 3.487), hapax_share_of_types (вклад 2.02), zipf_slope_top1000 (вклад 1.324)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2602 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.475
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 3.85), junction_profile_dist (вклад 3.577), zipf_slope_top1000 (вклад 1.276), hapax_share_of_types (вклад 1.227)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2603 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.4255
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.984), junction_obe (вклад 3.922), hapax_share_of_types (вклад 1.585), zipf_slope_top1000 (вклад 1.348)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2604 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.3182
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.543), junction_obe (вклад 2.869), hapax_share_of_types (вклад 1.675), mean_word_glyphs (вклад 0.947)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2605 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.0095
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.699), zipf_slope_top1000 (вклад 1.109), mean_word_glyphs (вклад 0.972), glyph_entropy_bits (вклад 0.81)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2606 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.4585
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.36), junction_obe (вклад 2.641), hapax_share_of_types (вклад 1.503), mean_word_glyphs (вклад 0.929)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2607 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.1137
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.466), zipf_slope_top1000 (вклад 1.252), hapax_share_of_types (вклад 1.213), mean_word_glyphs (вклад 0.919)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2608 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.1692
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.943), hapax_share_of_types (вклад 1.523), junction_obe (вклад 1.275), mean_word_glyphs (вклад 1.053)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2609 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.3483
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.906), hapax_share_of_types (вклад 2.302), zipf_slope_top1000 (вклад 1.348), junction_obe (вклад 1.161)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2610 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.3165
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.359), junction_obe (вклад 2.043), hapax_share_of_types (вклад 1.675), zipf_slope_top1000 (вклад 1.3)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2611 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.5042
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.215), junction_obe (вклад 2.755), zipf_slope_top1000 (вклад 1.109), mean_word_glyphs (вклад 0.845)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2612 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.1336
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.232), junction_obe (вклад 2.015), zipf_slope_top1000 (вклад 1.133), mean_word_glyphs (вклад 1.046)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ➖ **section_adapter** №2613 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **inconclusive**, дистанция 1.7096
+  - вклад метрик в дистанцию: junction_obe (вклад 5.544), junction_profile_dist (вклад 4.887), hapax_share_of_types (вклад 1.689), zipf_slope_top1000 (вклад 1.252)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **section_adapter** №2614 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.3824
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.774), hapax_share_of_types (вклад 2.399), junction_obe (вклад 1.602), zipf_slope_top1000 (вклад 1.133)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2615 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.217
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.093), junction_obe (вклад 1.915), hapax_share_of_types (вклад 1.323), zipf_slope_top1000 (вклад 1.109)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2616 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.0597
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.901), hapax_share_of_types (вклад 1.902), zipf_slope_top1000 (вклад 1.037), mean_word_glyphs (вклад 0.953)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2617 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.2514
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.241), hapax_share_of_types (вклад 1.213), zipf_slope_top1000 (вклад 1.109), mean_word_glyphs (вклад 0.916)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2618 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.3902
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.089), mean_word_glyphs (вклад 1.084), junction_obe (вклад 0.99), zipf_slope_top1000 (вклад 0.87)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2619 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.8783
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 7.219), junction_obe (вклад 3.85), hapax_share_of_types (вклад 2.668), zipf_slope_top1000 (вклад 1.443)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ➖ **section_adapter** №2620 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **inconclusive**, дистанция 1.0142
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.074), hapax_share_of_types (вклад 1.902), zipf_slope_top1000 (вклад 1.587), glyph_entropy_bits (вклад 0.789)
+  - примечания: lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2621 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.4903
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.123), junction_obe (вклад 2.371), zipf_slope_top1000 (вклад 1.324), hapax_share_of_types (вклад 1.296)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2622 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.3858
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.27), junction_obe (вклад 1.773), zipf_slope_top1000 (вклад 1.228), hapax_share_of_types (вклад 1.034)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2623 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.5816
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен
+  - вклад метрик в дистанцию: junction_obe (вклад 6.654), junction_profile_dist (вклад 2.505), hapax_share_of_types (вклад 1.696), zipf_slope_top1000 (вклад 1.539)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-3.3); lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **section_adapter** №2624 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352` → **rejected**, дистанция 1.0636
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 2.072), junction_profile_dist (вклад 1.836), hapax_share_of_types (вклад 1.193), zipf_slope_top1000 (вклад 0.989)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **section_adapter** №2625 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 1.8703
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 9.243), junction_profile_dist (вклад 2.654), mean_word_glyphs (вклад 1.177), zipf_slope_top1000 (вклад 1.061)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.6); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2626 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 2.1462
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 9.272), junction_profile_dist (вклад 4.785), hapax_share_of_types (вклад 1.503), mean_word_glyphs (вклад 0.991)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.6); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2627 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 2.1159
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен
+  - вклад метрик в дистанцию: junction_obe (вклад 9.827), junction_profile_dist (вклад 5.065), zipf_slope_top1000 (вклад 1.18), mean_word_glyphs (вклад 0.907)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.9); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **section_adapter** №2628 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 2.2949
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 8.532), junction_profile_dist (вклад 7.118), hapax_share_of_types (вклад 1.51), zipf_slope_top1000 (вклад 1.157)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.3); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2629 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 2.486
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен
+  - вклад метрик в дистанцию: junction_obe (вклад 9.57), junction_profile_dist (вклад 6.782), hapax_share_of_types (вклад 2.771), zipf_slope_top1000 (вклад 1.419)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.8); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **section_adapter** №2630 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 1.947
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен
+  - вклад метрик в дистанцию: junction_obe (вклад 9.442), junction_profile_dist (вклад 3.759), zipf_slope_top1000 (вклад 1.539), mean_word_glyphs (вклад 0.876)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.7); lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **section_adapter** №2631 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 2.5488
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 10.168), junction_profile_dist (вклад 8.209), zipf_slope_top1000 (вклад 1.252), hapax_share_of_types (вклад 0.931)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-5.1); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2632 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 2.0731
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 9.087), junction_profile_dist (вклад 5.223), mean_word_glyphs (вклад 1.173), zipf_slope_top1000 (вклад 1.061)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.5); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2633 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 2.2846
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен
+  - вклад метрик в дистанцию: junction_obe (вклад 11.25), junction_profile_dist (вклад 5.151), zipf_slope_top1000 (вклад 1.467), hapax_share_of_types (вклад 0.944)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-5.6); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **section_adapter** №2634 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=0.0` → **rejected**, дистанция 2.0048
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 8.959), junction_profile_dist (вклад 3.046), hapax_share_of_types (вклад 1.944), mean_word_glyphs (вклад 1.028)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.5); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2635 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.2154
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.2), hapax_share_of_types (вклад 1.248), zipf_slope_top1000 (вклад 1.133), mean_word_glyphs (вклад 1.034)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2636 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.0348
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.666), hapax_share_of_types (вклад 1.792), mean_word_glyphs (вклад 0.957), zipf_slope_top1000 (вклад 0.87)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ✅ **section_adapter** №2637 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **passed**, дистанция 1.3451
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.957), junction_obe (вклад 1.542), zipf_slope_top1000 (вклад 1.133), mean_word_glyphs (вклад 0.854)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2638 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.0071
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.462), hapax_share_of_types (вклад 1.365), mean_word_glyphs (вклад 1.031), zipf_slope_top1000 (вклад 0.894)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2639 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.26
+  - область действия: совместный критерий не выполнен
+  - вклад метрик в дистанцию: hapax_share_of_types (вклад 3.15), junction_profile_dist (вклад 2.549), junction_obe (вклад 1.784), zipf_slope_top1000 (вклад 1.491)
+  - примечания: lexical_test: одна метрика за порогом (hapax_share_of_types): требуется больший объём; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: hapax_share_of_types
+- ➖ **section_adapter** №2640 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **inconclusive**, дистанция 1.1817
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.733), hapax_share_of_types (вклад 2.578), zipf_slope_top1000 (вклад 1.682), glyph_entropy_bits (вклад 0.817)
+  - примечания: lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2641 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.0632
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.976), junction_obe (вклад 1.702), hapax_share_of_types (вклад 1.248), zipf_slope_top1000 (вклад 1.157)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2642 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.1902
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.239), junction_obe (вклад 1.258), zipf_slope_top1000 (вклад 1.157), mean_word_glyphs (вклад 1.059)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2643 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.1288
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.427), junction_obe (вклад 2.143), zipf_slope_top1000 (вклад 1.18), hapax_share_of_types (вклад 1.144)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2644 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.1945
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.991), hapax_share_of_types (вклад 1.489), zipf_slope_top1000 (вклад 0.942), mean_word_glyphs (вклад 0.938)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2645 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **rejected**, дистанция 1.216
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.666), junction_obe (вклад 2.055), mean_word_glyphs (вклад 0.978), zipf_slope_top1000 (вклад 0.965)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2646 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **rejected**, дистанция 1.3549
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 3.663), junction_profile_dist (вклад 3.238), hapax_share_of_types (вклад 1.379), mean_word_glyphs (вклад 0.919)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ➖ **section_adapter** №2647 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **inconclusive**, дистанция 1.3202
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.313), junction_obe (вклад 2.325), zipf_slope_top1000 (вклад 1.085), mean_word_glyphs (вклад 0.82)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2648 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **rejected**, дистанция 1.6168
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.362), junction_obe (вклад 2.923), hapax_share_of_types (вклад 2.089), mean_word_glyphs (вклад 1.037)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ➖ **section_adapter** №2649 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **inconclusive**, дистанция 1.4911
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.17), junction_obe (вклад 3.919), hapax_share_of_types (вклад 1.992), zipf_slope_top1000 (вклад 1.157)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2650 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **inconclusive**, дистанция 1.1808
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.779), junction_obe (вклад 2.439), hapax_share_of_types (вклад 1.654), zipf_slope_top1000 (вклад 1.372)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2651 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **rejected**, дистанция 1.1638
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.348), junction_obe (вклад 1.77), mean_word_glyphs (вклад 0.926), zipf_slope_top1000 (вклад 0.846)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2652 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **rejected**, дистанция 1.1341
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_obe (вклад 2.78), junction_profile_dist (вклад 2.442), mean_word_glyphs (вклад 0.969), zipf_slope_top1000 (вклад 0.918)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ✅ **section_adapter** №2653 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **passed**, дистанция 0.8536
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.535), zipf_slope_top1000 (вклад 1.228), hapax_share_of_types (вклад 0.91), junction_obe (вклад 0.859)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2654 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.5` → **inconclusive**, дистанция 1.3174
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.653), junction_obe (вклад 2.837), hapax_share_of_types (вклад 1.289), mean_word_glyphs (вклад 0.888)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2655 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **rejected**, дистанция 1.6272
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен
+  - вклад метрик в дистанцию: junction_obe (вклад 6.096), junction_profile_dist (вклад 3.342), immediate_repeat_share (вклад 1.399), mean_word_glyphs (вклад 0.901)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=+3.0); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: перенос в серой зоне при данном объёме
+- ➖ **section_adapter** №2656 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **inconclusive**, дистанция 1.5937
+  - вклад метрик в дистанцию: junction_obe (вклад 5.342), junction_profile_dist (вклад 3.383), hapax_share_of_types (вклад 2.068), mean_word_glyphs (вклад 0.857)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: перенос в серой зоне при данном объёме
+- ➖ **section_adapter** №2657 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **inconclusive**, дистанция 1.6788
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.133), junction_obe (вклад 4.232), mean_word_glyphs (вклад 0.783), immediate_repeat_share (вклад 0.772)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2658 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **inconclusive**, дистанция 1.6924
+  - вклад метрик в дистанцию: junction_obe (вклад 5.356), junction_profile_dist (вклад 4.409), hapax_share_of_types (вклад 1.668), mean_word_glyphs (вклад 0.895)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: перенос в серой зоне при данном объёме
+- ➖ **section_adapter** №2659 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **inconclusive**, дистанция 1.7681
+  - вклад метрик в дистанцию: junction_obe (вклад 5.626), junction_profile_dist (вклад 4.904), hapax_share_of_types (вклад 2.33), zipf_slope_top1000 (вклад 1.204)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **section_adapter** №2660 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **rejected**, дистанция 1.6588
+  - область действия: стык y|q не воспроизводится (junction_obe) | совместный критерий не выполнен
+  - вклад метрик в дистанцию: junction_obe (вклад 6.053), junction_profile_dist (вклад 3.806), hapax_share_of_types (вклад 1.944), zipf_slope_top1000 (вклад 1.157)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=+3.0); multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe; transfer_test: перенос в серой зоне при данном объёме
+- ➖ **section_adapter** №2661 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **inconclusive**, дистанция 1.2026
+  - вклад метрик в дистанцию: junction_obe (вклад 4.004), junction_profile_dist (вклад 3.436), zipf_slope_top1000 (вклад 0.989), glyph_entropy_bits (вклад 0.826)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2662 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **rejected**, дистанция 1.7868
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.099), junction_obe (вклад 5.071), hapax_share_of_types (вклад 1.234), mean_word_glyphs (вклад 0.932)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ➖ **section_adapter** №2663 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **inconclusive**, дистанция 1.105
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.402), junction_obe (вклад 2.382), hapax_share_of_types (вклад 1.441), zipf_slope_top1000 (вклад 1.061)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2664 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=4.0` → **inconclusive**, дистанция 1.667
+  - вклад метрик в дистанцию: junction_obe (вклад 5.455), junction_profile_dist (вклад 4.333), hapax_share_of_types (вклад 1.317), zipf_slope_top1000 (вклад 0.822)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **section_adapter** №2665 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.2154
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.2), hapax_share_of_types (вклад 1.248), zipf_slope_top1000 (вклад 1.133), mean_word_glyphs (вклад 1.034)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2666 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.0348
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.666), hapax_share_of_types (вклад 1.792), mean_word_glyphs (вклад 0.957), zipf_slope_top1000 (вклад 0.87)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ✅ **section_adapter** №2667 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **passed**, дистанция 1.3451
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.957), junction_obe (вклад 1.542), zipf_slope_top1000 (вклад 1.133), mean_word_glyphs (вклад 0.854)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2668 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.0071
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.462), hapax_share_of_types (вклад 1.365), mean_word_glyphs (вклад 1.031), zipf_slope_top1000 (вклад 0.894)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2669 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.26
+  - область действия: совместный критерий не выполнен
+  - вклад метрик в дистанцию: hapax_share_of_types (вклад 3.15), junction_profile_dist (вклад 2.549), junction_obe (вклад 1.784), zipf_slope_top1000 (вклад 1.491)
+  - примечания: lexical_test: одна метрика за порогом (hapax_share_of_types): требуется больший объём; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: hapax_share_of_types
+- ➖ **section_adapter** №2670 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **inconclusive**, дистанция 1.1817
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.733), hapax_share_of_types (вклад 2.578), zipf_slope_top1000 (вклад 1.682), glyph_entropy_bits (вклад 0.817)
+  - примечания: lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2671 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.0632
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.976), junction_obe (вклад 1.702), hapax_share_of_types (вклад 1.248), zipf_slope_top1000 (вклад 1.157)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2672 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.1902
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.239), junction_obe (вклад 1.258), zipf_slope_top1000 (вклад 1.157), mean_word_glyphs (вклад 1.059)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2673 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.1288
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.427), junction_obe (вклад 2.143), zipf_slope_top1000 (вклад 1.18), hapax_share_of_types (вклад 1.144)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2674 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.5` → **rejected**, дистанция 1.1945
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.991), hapax_share_of_types (вклад 1.489), zipf_slope_top1000 (вклад 0.942), mean_word_glyphs (вклад 0.938)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2675 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **rejected**, дистанция 1.0333
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.095), junction_obe (вклад 1.4), mean_word_glyphs (вклад 0.988), zipf_slope_top1000 (вклад 0.942)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2676 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **rejected**, дистанция 1.2173
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.397), junction_obe (вклад 2.225), hapax_share_of_types (вклад 1.84), zipf_slope_top1000 (вклад 0.965)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ✅ **section_adapter** №2677 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **passed**, дистанция 1.1721
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.103), junction_obe (вклад 1.429), zipf_slope_top1000 (вклад 1.085), immediate_repeat_share (вклад 0.852)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2678 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **rejected**, дистанция 1.4217
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.265), junction_obe (вклад 2.268), hapax_share_of_types (вклад 1.882), mean_word_glyphs (вклад 1.012)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ➖ **section_adapter** №2679 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **inconclusive**, дистанция 1.2585
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.615), junction_obe (вклад 2.496), hapax_share_of_types (вклад 2.185), zipf_slope_top1000 (вклад 1.348)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2680 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **passed**, дистанция 1.027
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.345), hapax_share_of_types (вклад 1.647), zipf_slope_top1000 (вклад 1.419), mean_word_glyphs (вклад 0.761)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2681 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **passed**, дистанция 1.1948
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.218), hapax_share_of_types (вклад 1.186), zipf_slope_top1000 (вклад 1.037), mean_word_glyphs (вклад 0.817)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2682 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **rejected**, дистанция 1.1859
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.956), zipf_slope_top1000 (вклад 1.133), junction_obe (вклад 1.002), mean_word_glyphs (вклад 0.978)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2683 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **rejected**, дистанция 1.0587
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.669), hapax_share_of_types (вклад 1.868), junction_obe (вклад 1.46), zipf_slope_top1000 (вклад 1.228)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **section_adapter** №2684 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=1.8` → **rejected**, дистанция 1.1333
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.8), hapax_share_of_types (вклад 1.234), mean_word_glyphs (вклад 0.988), zipf_slope_top1000 (вклад 0.942)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2685 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **rejected**, дистанция 0.9079
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 1.219), junction_obe (вклад 1.13), zipf_slope_top1000 (вклад 1.013), mean_word_glyphs (вклад 1.009)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2686 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **rejected**, дистанция 1.2299
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.94), hapax_share_of_types (вклад 1.544), junction_obe (вклад 1.5), zipf_slope_top1000 (вклад 0.965)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ✅ **section_adapter** №2687 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.4889
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.554), junction_obe (вклад 1.585), zipf_slope_top1000 (вклад 1.013), hapax_share_of_types (вклад 0.979)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2688 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **rejected**, дистанция 1.51
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.615), junction_obe (вклад 3.691), hapax_share_of_types (вклад 1.248), zipf_slope_top1000 (вклад 0.918)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ✅ **section_adapter** №2689 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.1537
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.035), hapax_share_of_types (вклад 2.13), junction_obe (вклад 1.585), zipf_slope_top1000 (вклад 1.348)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2690 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 1.0351
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.528), zipf_slope_top1000 (вклад 1.515), hapax_share_of_types (вклад 1.075), junction_obe (вклад 0.959)
+  - примечания: lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2691 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.1642
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.14), junction_obe (вклад 1.329), zipf_slope_top1000 (вклад 1.085), hapax_share_of_types (вклад 1.082)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2692 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **rejected**, дистанция 0.9213
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.185), junction_obe (вклад 1.443), mean_word_glyphs (вклад 0.994), zipf_slope_top1000 (вклад 0.822)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ✅ **section_adapter** №2693 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 0.9707
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.355), zipf_slope_top1000 (вклад 1.109), junction_obe (вклад 0.748), mean_word_glyphs (вклад 0.724)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2694 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 0.956
+  - вклад метрик в дистанцию: junction_obe (вклад 2.112), hapax_share_of_types (вклад 1.386), junction_profile_dist (вклад 1.062), zipf_slope_top1000 (вклад 0.965)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2695 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **rejected**, дистанция 0.9079
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 1.219), junction_obe (вклад 1.13), zipf_slope_top1000 (вклад 1.013), mean_word_glyphs (вклад 1.009)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2696 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **rejected**, дистанция 1.2299
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.94), hapax_share_of_types (вклад 1.544), junction_obe (вклад 1.5), zipf_slope_top1000 (вклад 0.965)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2697 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **rejected**, дистанция 1.51
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.615), junction_obe (вклад 3.691), hapax_share_of_types (вклад 1.248), zipf_slope_top1000 (вклад 0.918)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ✅ **section_adapter** №2698 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=0.99, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.1642
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.14), junction_obe (вклад 1.329), zipf_slope_top1000 (вклад 1.085), hapax_share_of_types (вклад 1.082)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2699 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 0.8942
+  - вклад метрик в дистанцию: junction_obe (вклад 2.197), junction_profile_dist (вклад 1.402), zipf_slope_top1000 (вклад 1.252), mean_word_glyphs (вклад 0.746)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2700 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 0.6908
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 1.237), zipf_slope_top1000 (вклад 1.085), junction_obe (вклад 0.791), mean_word_glyphs (вклад 0.622)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2701 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 1.6325
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.961), junction_obe (вклад 2.866), immediate_repeat_share (вклад 1.134), zipf_slope_top1000 (вклад 1.037)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2702 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 1.5193
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.125), junction_obe (вклад 2.396), hapax_share_of_types (вклад 1.351), zipf_slope_top1000 (вклад 1.061)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2703 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 1.0531
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.763), junction_obe (вклад 2.069), zipf_slope_top1000 (вклад 1.563), hapax_share_of_types (вклад 1.42)
+  - примечания: junction_test: стык в серой зоне при данном объёме; lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2704 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 0.9229
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.479), hapax_share_of_types (вклад 1.317), zipf_slope_top1000 (вклад 1.252), glyph_entropy_bits (вклад 0.725)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2705 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 0.913
+  - вклад метрик в дистанцию: hapax_share_of_types (вклад 1.971), junction_profile_dist (вклад 1.67), junction_obe (вклад 1.201), zipf_slope_top1000 (вклад 1.133)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2706 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.0782
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.027), junction_obe (вклад 1.912), zipf_slope_top1000 (вклад 0.798), glyph_entropy_bits (вклад 0.717)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2707 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.0046
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.366), zipf_slope_top1000 (вклад 1.491), hapax_share_of_types (вклад 0.965), glyph_entropy_bits (вклад 0.722)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2708 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.1, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.2103
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.061), junction_obe (вклад 1.827), hapax_share_of_types (вклад 1.675), zipf_slope_top1000 (вклад 1.013)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2709 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 0.8976
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.691), junction_obe (вклад 1.457), zipf_slope_top1000 (вклад 0.989), hapax_share_of_types (вклад 0.8)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2710 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 1.3526
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.466), junction_obe (вклад 3.079), zipf_slope_top1000 (вклад 1.3), hapax_share_of_types (вклад 0.841)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2711 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.4034
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 7.767), hapax_share_of_types (вклад 1.523), zipf_slope_top1000 (вклад 1.3), immediate_repeat_share (вклад 0.691)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2712 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 1.3889
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.647), junction_obe (вклад 2.652), hapax_share_of_types (вклад 1.806), zipf_slope_top1000 (вклад 1.276)
+  - примечания: junction_test: стык в серой зоне при данном объёме; multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2713 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 1.5347
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.669), hapax_share_of_types (вклад 2.04), zipf_slope_top1000 (вклад 1.563), junction_obe (вклад 1.457)
+  - примечания: lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2714 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.2529
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 5.754), junction_obe (вклад 1.599), zipf_slope_top1000 (вклад 1.419), hapax_share_of_types (вклад 1.193)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2715 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 0.8659
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.127), hapax_share_of_types (вклад 1.744), zipf_slope_top1000 (вклад 1.396), glyph_entropy_bits (вклад 0.616)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2716 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.0297
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.594), junction_obe (вклад 1.784), zipf_slope_top1000 (вклад 0.942), hapax_share_of_types (вклад 0.751)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ✅ **section_adapter** №2717 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **passed**, дистанция 1.1054
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 4.908), zipf_slope_top1000 (вклад 1.324), hapax_share_of_types (вклад 1.027), immediate_repeat_share (вклад 0.836)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели
+- ➖ **section_adapter** №2718 — `tail_len=1, p_new=0.221, p_repeat=0.0, w_temp=1.423, p_rare=0.293, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.253, bonus_k=28.298, drift_len=0.0, n_sections=12, comp_drift=0.999, line_reset=False, len_pull=1.18, rep_avoid=0.574, p_glob=0.352, q_boost=2.2` → **inconclusive**, дистанция 1.7649
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 6.574), junction_obe (вклад 2.923), hapax_share_of_types (вклад 2.24), zipf_slope_top1000 (вклад 1.515)
+  - примечания: junction_test: стык в серой зоне при данном объёме; lexical_test: одна метрика за порогом (zipf_slope_top1000): требуется больший объём; multisig_test: все ключевые сигнатуры в интервалах цели
+- ❌ **section_adapter** №2719 — `tail_len=2, p_new=0.057689, p_repeat=0.02592, w_temp=0.5, p_rare=0.121155, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.322752, bonus_k=11.54401, drift_len=0.0, n_sections=6, comp_drift=1.485977, line_reset=False, len_pull=0.0, rep_avoid=0.0, p_glob=0.026186, q_boost=0.559319` → **rejected**, дистанция 3.4143
+  - область действия: лексика не воспроизводится при N=5000 | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: immediate_repeat_share (вклад 9.117), hapax_share_of_types (вклад 6.08), junction_profile_dist (вклад 3.954), junction_obe (вклад 3.488)
+  - примечания: junction_test: стык в серой зоне при данном объёме; lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: hapax_share_of_types, immediate_repeat_share; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: hapax_share_of_types; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe
+- ❌ **lexical_adapter** №2720 — `tail_len=1, p_new=0.543612, p_repeat=0.039453, w_temp=0.568811, p_rare=0.267553, len_gain=0.700959, p_topic=0.20476, n_topics=32, p_phrase=0.218479, bonus_k=12.013771, drift_len=0.803353, line_reset=False` → **rejected**, дистанция 3.6995
+  - область действия: стык y|q не воспроизводится (junction_obe) | лексика не воспроизводится при N=5000 | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: hapax_share_of_types (вклад 9.12), junction_obe (вклад 6.896), junction_profile_dist (вклад 6.576), immediate_repeat_share (вклад 2.806)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-3.5); lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: hapax_share_of_types, zipf_slope_top1000, immediate_repeat_share; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe, hapax_share_of_types; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **verbose_grown** №2721 — `source=it, p2=0.462557, coupling=0.0, p_new_form=0.371163, reuse_exp=1.39193, n_initial=56.507534` → **rejected**, дистанция 8.5954
+  - область действия: стык y|q не воспроизводится (junction_obe) | лексика не воспроизводится при N=5000 | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: hapax_share_of_types (вклад 32.122), zipf_slope_top1000 (вклад 12.436), junction_obe (вклад 8.6), junction_profile_dist (вклад 8.4)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.3); lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: mattr_500, hapax_share_of_types, word_cond_entropy_bits_H(w|prev), zipf_slope_top1000, immediate_repeat_share, word_len_entropy_bits; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe, mattr_500, hapax_share_of_types; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ➖ **section_adapter** №2722 — `tail_len=2, p_new=0.130713, p_repeat=0.038023, w_temp=0.5, p_rare=0.346873, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.079612, bonus_k=8.248045, drift_len=0.0, n_sections=12, comp_drift=0.606326, line_reset=False, len_pull=0.436578, rep_avoid=0.0, p_glob=0.025144, q_boost=0.0` → **inconclusive**
+  - примечания: ошибка испытания: ValueError('Total of weights must be greater than zero')
+- ❌ **chain_positional** №2723 — `k=2, gain=0.51658, n_sim=311.356801` → **rejected**, дистанция 1.4732
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 2.562), hapax_share_of_types (вклад 2.158), mattr_500 (вклад 1.63), junction_obe (вклад 1.485)
+  - примечания: lexical_test: одна метрика за порогом (word_len_entropy_bits): требуется больший объём; multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: junction_obe, mean_word_glyphs
+- ❌ **lexical_adapter** №2724 — `tail_len=1, p_new=0.099757, p_repeat=0.243795, w_temp=1.928847, p_rare=0.178835, len_gain=0.038977, p_topic=0.424701, n_topics=16, p_phrase=0.013269, bonus_k=19.954462, drift_len=0.926048, line_reset=False` → **rejected**, дистанция 9.7749
+  - область действия: лексика не воспроизводится при N=5000 | совместный критерий не выполнен
+  - вклад метрик в дистанцию: immediate_repeat_share (вклад 51.006), hapax_share_of_types (вклад 14.937), zipf_slope_top1000 (вклад 6.079), junction_obe (вклад 5.973)
+  - примечания: junction_test: стык в серой зоне при данном объёме; lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: hapax_share_of_types, zipf_slope_top1000, immediate_repeat_share; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: hapax_share_of_types; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **verbose_grown** №2725 — `source=it, p2=0.502454, coupling=0.192729, p_new_form=0.025883, reuse_exp=0.689481, n_initial=27.942617` → **rejected**, дистанция 10.3277
+  - область действия: стык y|q не воспроизводится (junction_obe) | лексика не воспроизводится при N=5000 | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: hapax_share_of_types (вклад 39.801), junction_obe (вклад 25.355), junction_profile_dist (вклад 8.829), mattr_500 (вклад 5.423)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=+12.7); lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: mattr_500, hapax_share_of_types, word_cond_entropy_bits_H(w|prev), zipf_slope_top1000, word_len_entropy_bits; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe, mattr_500, hapax_share_of_types; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **section_adapter** №2726 — `tail_len=2, p_new=0.223666, p_repeat=0.0, w_temp=1.399186, p_rare=0.294786, len_gain=0.0, p_topic=0.0, n_topics=8, p_phrase=0.270398, bonus_k=28.15074, drift_len=0.0, n_sections=12, comp_drift=1.057589, line_reset=False, len_pull=1.07198, rep_avoid=0.526943, p_glob=0.363631, q_boost=2.302987` → **rejected**, дистанция 1.1386
+  - область действия: не переносится fit→hold
+  - вклад метрик в дистанцию: junction_profile_dist (вклад 3.067), junction_obe (вклад 1.241), immediate_repeat_share (вклад 1.118), mean_word_glyphs (вклад 0.913)
+  - примечания: multisig_test: все ключевые сигнатуры в интервалах цели; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **lexical_adapter** №2727 — `tail_len=2, p_new=0.533522, p_repeat=0.08214, w_temp=1.097261, p_rare=0.0, len_gain=0.046872, p_topic=0.07596, n_topics=32, p_phrase=0.0, bonus_k=0.0, drift_len=0.088356` → **rejected**, дистанция 6.2117
+  - область действия: стык y|q не воспроизводится (junction_obe) | лексика не воспроизводится при N=5000 | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: immediate_repeat_share (вклад 27.609), hapax_share_of_types (вклад 12.104), junction_obe (вклад 6.371), junction_profile_dist (вклад 5.263)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-3.2); lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: hapax_share_of_types, immediate_repeat_share; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe, hapax_share_of_types; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **chain_hybrid** №2728 — `k=2, min_len=3.608069, space_temp=0.837282, p_vocab=0.292982, p_repeat=0.040457` → **rejected**, дистанция 5.2671
+  - область действия: стык y|q не воспроизводится (junction_obe) | лексика не воспроизводится при N=5000 | совместный критерий не выполнен
+  - вклад метрик в дистанцию: immediate_repeat_share (вклад 10.524), junction_obe (вклад 8.189), junction_profile_dist (вклад 7.496), mattr_500 (вклад 5.697)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=-4.1); lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: mattr_500, hapax_share_of_types, word_cond_entropy_bits_H(w|prev), zipf_slope_top1000, immediate_repeat_share; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe, mattr_500, hapax_share_of_types; transfer_test: перенос в серой зоне при данном объёме
+- ❌ **verbose_grown** №2729 — `source=it, p2=0.571774, coupling=0.205518, p_new_form=0.301846, reuse_exp=1.968298, n_initial=41.484358` → **rejected**, дистанция 10.7671
+  - область действия: стык y|q не воспроизводится (junction_obe) | лексика не воспроизводится при N=5000 | совместный критерий не выполнен | не переносится fit→hold
+  - вклад метрик в дистанцию: hapax_share_of_types (вклад 35.465), junction_obe (вклад 28.423), zipf_slope_top1000 (вклад 11.313), junction_profile_dist (вклад 7.479)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=+14.2); lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: mattr_500, hapax_share_of_types, word_cond_entropy_bits_H(w|prev), zipf_slope_top1000, immediate_repeat_share; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe, mattr_500, hapax_share_of_types; transfer_test: правило решения: fit в допуске, hold вне допуска → подгонка под половину; метрики: mean_word_glyphs
+- ❌ **verbose_homophonic** №2730 — `source=la, p2=0.886828, coupling=0.357245, n_homophones=35.509149` → **rejected**, дистанция 15.206
+  - область действия: стык y|q не воспроизводится (junction_obe) | лексика не воспроизводится при N=5000 | совместный критерий не выполнен
+  - вклад метрик в дистанцию: hapax_share_of_types (вклад 48.534), junction_obe (вклад 41.233), immediate_repeat_share (вклад 14.544), mattr_500 (вклад 12.895)
+  - примечания: junction_test: правило решения: |z|>3 по стыковой метрике (хуже всех junction_obe: z=+20.7); lexical_test: правило решения: |z|>3 по ≥2 метрикам после поправки БХ; метрики: mattr_500, hapax_share_of_types, mean_word_glyphs, word_cond_entropy_bits_H(w|prev), zipf_slope_top1000, immediate_repeat_share; multisig_test: правило решения: все ключевые сигнатуры одновременно в интервале; вне интервала: junction_obe, mattr_500, hapax_share_of_types, mean_word_glyphs; transfer_test: перенос в серой зоне при данном объёме
 
 ## Исключённые семейства (с областью действия)
 

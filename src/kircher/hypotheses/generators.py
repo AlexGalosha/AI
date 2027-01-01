@@ -1446,7 +1446,7 @@ class SectionAdapter(LexicalAdapter):
                     y_end = bool(tail) and tail[-1] == "y"
                     ws_w = [bucket[x] * (1 + bonus_k * bucket[x] / bsum3)
                             * max(0.05, 1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
-                            * (q_boost if (y_end and glyphs_of(x)[:1] == ["q"]) else 1.0)
+                            * max(0.05, q_boost if (y_end and glyphs_of(x)[:1] == ["q"]) else 1.0)
                             for x in ws]
                     w = rng.choices(ws, weights=ws_w)[0]
                 else:
