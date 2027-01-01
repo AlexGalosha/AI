@@ -984,6 +984,36 @@ class LexicalAdapter(Hypothesis):
         words = list(vocab)
         weights = [max(vocab[w], 0.02) ** w_temp for w in words]
         rare_words = [w for w in words if vocab[w] == 1]
+        # nonce без возвращения (v3, H9): нонс-форма по определению
+        # используется в тексте один раз. v4 (H9, до прогона 6): нонс
+        # ГРАММАТИЧЕН — его начальный глиф подчиняется переходу tail→head
+        # (иначе высокое p_rare разбавляет сильные пары профиля);
+        # индекс по старт-глифу, потребление без возвращения.
+        rng.shuffle(rare_words)
+        rare_by_start: dict[str, list[str]] = defaultdict(list)
+        for rw in rare_words:
+            rgs = glyphs_of(rw)
+            if rgs:
+                rare_by_start[rgs[0]].append(rw)
+
+        def start_probs(tail_: tuple) -> dict[str, float]:
+            """P(первый глиф следующего слова | tail) из trans (или глоб.)."""
+            bucket = trans.get(tail_) if tail_ else None
+            if bucket:
+                bsum = sum(bucket.values()) or 1
+                agg: Counter = Counter()
+                for wd, c in bucket.items():
+                    rgs = glyphs_of(wd)
+                    if rgs:
+                        agg[rgs[0]] += c
+                return {g: c / bsum for g, c in agg.items()}
+            gs_all = Counter()
+            for w2 in words:
+                rgs = glyphs_of(w2)
+                if rgs:
+                    gs_all[rgs[0]] += vocab[w2]
+            tsum = sum(gs_all.values()) or 1
+            return {g: c / tsum for g, c in gs_all.items()}
         lens = [len(glyphs_of(w)) for w in words]
         # эмпирические длины слов по третям строки (fit-данные): для len_gain
         # длина сэмплируется из распределения трети (моментное согласование,
@@ -1030,7 +1060,21 @@ class LexicalAdapter(Hypothesis):
                 if prev is not None and rng.random() < p_repeat:
                     w = prev
                 elif rare_words and rng.random() < p_rare:
-                    w = rng.choice(rare_words)
+                    sp = start_probs(tail)
+                    gs_list = list(sp)
+                    w = None
+                    for _ in range(6):
+                        g = rng.choices(gs_list, weights=[sp[x] for x in gs_list])[0]
+                        if rare_by_start.get(g):
+                            w = rare_by_start[g].pop()
+                            break
+                    if w is None:
+                        w = rare_words[0] if rare_words else None
+                    # v3 (H9, до прогона 6): нонс-слово — лексическая вставка:
+                    # его концовка не предсказывает начало следующего слова
+                    # (в MS гапаксы ≈5% пар и не структурируют переходы),
+                    # поэтому tail сбрасывается — глобальное распределение.
+                    tail = ()
                 elif rng.random() < p_new:
                     w = rng.choices(words, weights=weights)[0]
                 else:
