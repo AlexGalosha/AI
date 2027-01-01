@@ -21,8 +21,19 @@ ROOT = Path(__file__).resolve().parents[1]
 KIR = ROOT / "results/kircher"
 STATE = KIR / "state.json"
 LEDGER = KIR / "ledger.jsonl"
-TARGET_GEN = 526          # прогон 3: старт с 426 + 100 поколений
-START_GEN = 426
+# Диапазон текущего прогона определяется при старте дашборда: если движок
+# работает/только что запущен — старт = текущее поколение, цель = старт + 100.
+_TARGET_ENV = os.environ.get("KIRCHER_TARGET_GEN")
+_START_ENV = os.environ.get("KIRCHER_START_GEN")
+if _START_ENV and _TARGET_ENV:
+    START_GEN, TARGET_GEN = int(_START_ENV), int(_TARGET_ENV)
+else:
+    try:
+        _g = json.loads(STATE.read_text(encoding="utf-8")).get("generation")
+    except Exception:
+        _g = None
+    START_GEN = int(_g) if isinstance(_g, int) else 426
+    TARGET_GEN = START_GEN + 100
 
 
 def engine_alive() -> bool:

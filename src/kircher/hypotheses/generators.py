@@ -917,3 +917,94 @@ class AnagramCipher(Hypothesis):
             out_words.append(stream[pos : pos + L])
             pos += L
         return _rechunk_like(out_words[: ctx.n_tokens], ctx)
+
+
+@register_family
+class LexicalAdapter(Hypothesis):
+    """H9 (01.01.2027): лексический переходник tail→head.
+
+    Следствие H8 (results/kircher/edge_coupling.json): межсловное сцепление
+    имеет «морфемный» профиль окончание→начало (o|r 2.13, o|l 1.86, s|a 1.73;
+    хвост пар «запрещённых» глифовой цепи), и ни один из 9 классов его не
+    воспроизводит. Минимальный механизм: слова берутся ИЗ СЛОВАРЯ fit-данных,
+    следующее слово выбирается с весом, зависящим от КОНЦА предыдущего слова
+    (tail_len глифов), с перемычкой p_new на глобальный частотный словарь,
+    опциональным немедленным повтором p_repeat и сбросом контекста на
+    границе строки (line_reset).
+    """
+
+    family_id = "lexical_adapter"
+    summary = "словарь fit + выбор следующего слова по концу предыдущего (tail→head)"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"tail_len": 2, "p_new": 0.15, "p_repeat": 0.05, "w_temp": 1.0, "p_rare": 0.1}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        # w_temp, p_rare добавлены 01.01.2027 ДО прогона 4 (см. H9-примечание):
+        # частотно-пропорциональный сэмплинг систематически занижает hapax
+        # (0.48 vs 0.70) и длину слова (4.01 vs 4.55), p_repeat ломает
+        # immediate_repeat_share; w_temp выравнивает распределение частот,
+        # p_rare вставляет однократные формы fit-данных (нонс-слова автора).
+        return {"tail_len": [0, 1, 2, 3], "p_new": (0.0, 0.6),
+                "p_repeat": (0.0, 0.3), "line_reset": [True, False],
+                "w_temp": (0.5, 3.0), "p_rare": (0.0, 0.5)}
+
+    def _train(self, ctx: GenContext) -> dict:
+        tail_len = int(self.params.get("tail_len", 2))
+        trans: dict[tuple, Counter] = defaultdict(Counter)
+        vocab: Counter = Counter()
+        for line in ctx.fit_lines:
+            tail: tuple[str, ...] = ()
+            for w in line:
+                gs = glyphs_of(w)
+                if not gs:
+                    continue
+                vocab[w] += 1
+                trans[tail][w] += 1
+                tail = tuple(gs[-tail_len:]) if tail_len > 0 else ()
+        return {"trans": trans, "vocab": vocab}
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        p_new = float(self.params.get("p_new", 0.15))
+        p_repeat = float(self.params.get("p_repeat", 0.05))
+        p_rare = float(self.params.get("p_rare", 0.1))
+        w_temp = float(self.params.get("w_temp", 1.0))
+        line_reset = bool(self.params.get("line_reset", True))
+        model = self._train(ctx)
+        trans, vocab = model["trans"], model["vocab"]
+        words = list(vocab)
+        weights = [max(vocab[w], 0.02) ** w_temp for w in words]
+        rare_words = [w for w in words if vocab[w] == 1]
+        out: list[str] = []
+        tail: tuple[str, ...] = ()
+        prev: str | None = None
+        budget = ctx.n_tokens
+        guard = 0
+        while len(out) < budget and guard < budget * 4:
+            guard += 1
+            if line_reset and prev is None:
+                tail = ()
+            w: str | None = None
+            if prev is not None and rng.random() < p_repeat:
+                w = prev
+            elif rare_words and rng.random() < p_rare:
+                w = rng.choice(rare_words)
+            elif rng.random() < p_new:
+                w = rng.choices(words, weights=weights)[0]
+            else:
+                bucket = trans.get(tail)
+                if bucket:
+                    ws = list(bucket)
+                    ws_w = [bucket[x] for x in ws]
+                    w = rng.choices(ws, weights=ws_w)[0]
+                else:
+                    w = rng.choices(words, weights=weights)[0]
+            out.append(w)
+            prev = w
+            gs = glyphs_of(w)
+            tl = int(self.params.get("tail_len", 2))
+            tail = tuple(gs[-tl:]) if tl > 0 else ()
+        return _rechunk_like(out[:budget], ctx)
