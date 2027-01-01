@@ -1,1096 +1,316 @@
 {
-  "input": "data/page001..page213.jpg (порядок переплёта)",
-  "reference": "docs/*.jpg (113 миниатюр) + канонический порядок ZL3b",
-  "n_scans": 213,
-  "n_canonical_pages": 226,
-  "anchors_after_lis": 112,
-  "assigned": [
-    {
-      "scan": "page001.jpg",
-      "page": null,
-      "ncc": null
-    },
-    {
-      "scan": "page002.jpg",
-      "page": null,
-      "ncc": null
-    },
-    {
-      "scan": "page003.jpg",
-      "page": "f1r",
-      "ncc": 8798.768
-    },
-    {
-      "scan": "page004.jpg",
-      "page": "f1v",
-      "ncc": 8798.375
-    },
-    {
-      "scan": "page005.jpg",
-      "page": "f2r",
-      "ncc": 8798.866
-    },
-    {
-      "scan": "page006.jpg",
-      "page": "f2v",
-      "ncc": 8798.366
-    },
-    {
-      "scan": "page007.jpg",
-      "page": "f3r",
-      "ncc": 8798.763
-    },
-    {
-      "scan": "page008.jpg",
-      "page": "f3v",
-      "ncc": 8798.618
-    },
-    {
-      "scan": "page009.jpg",
-      "page": "f4r",
-      "ncc": 8798.693
-    },
-    {
-      "scan": "page010.jpg",
-      "page": "f4v",
-      "ncc": 8798.101
-    },
-    {
-      "scan": "page011.jpg",
-      "page": "f5r",
-      "ncc": 8798.758
-    },
-    {
-      "scan": "page012.jpg",
-      "page": "f5v",
-      "ncc": 8797.412
-    },
-    {
-      "scan": "page013.jpg",
-      "page": "f6r",
-      "ncc": 8798.99
-    },
-    {
-      "scan": "page014.jpg",
-      "page": "f6v",
-      "ncc": 8798.338
-    },
-    {
-      "scan": "page015.jpg",
-      "page": "f7r",
-      "ncc": 8798.964
-    },
-    {
-      "scan": "page016.jpg",
-      "page": "f7v",
-      "ncc": 8798.544
-    },
-    {
-      "scan": "page017.jpg",
-      "page": "f8r",
-      "ncc": 8798.742
-    },
-    {
-      "scan": "page018.jpg",
-      "page": "f8v",
-      "ncc": 8798.569
-    },
-    {
-      "scan": "page019.jpg",
-      "page": "f9r",
-      "ncc": 8798.874
-    },
-    {
-      "scan": "page020.jpg",
-      "page": "f9v",
-      "ncc": 8798.613
-    },
-    {
-      "scan": "page021.jpg",
-      "page": "f10r",
-      "ncc": 8798.907
-    },
-    {
-      "scan": "page022.jpg",
-      "page": "f10v",
-      "ncc": 8798.744
-    },
-    {
-      "scan": "page023.jpg",
-      "page": "f11r",
-      "ncc": 8798.759
-    },
-    {
-      "scan": "page024.jpg",
-      "page": "f11v",
-      "ncc": 8798.277
-    },
-    {
-      "scan": "page025.jpg",
-      "page": "f13r",
-      "ncc": 8799.11
-    },
-    {
-      "scan": "page026.jpg",
-      "page": "f13v",
-      "ncc": 8798.53
-    },
-    {
-      "scan": "page027.jpg",
-      "page": "f14r",
-      "ncc": 8798.798
-    },
-    {
-      "scan": "page028.jpg",
-      "page": "f14v",
-      "ncc": 8798.15
-    },
-    {
-      "scan": "page029.jpg",
-      "page": "f15r",
-      "ncc": 8798.545
-    },
-    {
-      "scan": "page030.jpg",
-      "page": "f15v",
-      "ncc": 8798.309
-    },
-    {
-      "scan": "page031.jpg",
-      "page": "f16r",
-      "ncc": 8798.941
-    },
-    {
-      "scan": "page032.jpg",
-      "page": "f16v",
-      "ncc": 8798.483
-    },
-    {
-      "scan": "page033.jpg",
-      "page": "f17r",
-      "ncc": 8798.869
-    },
-    {
-      "scan": "page034.jpg",
-      "page": "f17v",
-      "ncc": 8798.581
-    },
-    {
-      "scan": "page035.jpg",
-      "page": "f18r",
-      "ncc": 8798.873
-    },
-    {
-      "scan": "page036.jpg",
-      "page": "f18v",
-      "ncc": 8798.519
-    },
-    {
-      "scan": "page037.jpg",
-      "page": "f19r",
-      "ncc": 8799.035
-    },
-    {
-      "scan": "page038.jpg",
-      "page": "f19v",
-      "ncc": 8798.503
-    },
-    {
-      "scan": "page039.jpg",
-      "page": "f20r",
-      "ncc": 8799.033
-    },
-    {
-      "scan": "page040.jpg",
-      "page": "f20v",
-      "ncc": 8798.468
-    },
-    {
-      "scan": "page041.jpg",
-      "page": "f21r",
-      "ncc": 8799.06
-    },
-    {
-      "scan": "page042.jpg",
-      "page": "f21v",
-      "ncc": 8798.801
-    },
-    {
-      "scan": "page043.jpg",
-      "page": "f22r",
-      "ncc": 8799.032
-    },
-    {
-      "scan": "page044.jpg",
-      "page": "f22v",
-      "ncc": 8798.416
-    },
-    {
-      "scan": "page045.jpg",
-      "page": "f23r",
-      "ncc": 8798.577
-    },
-    {
-      "scan": "page046.jpg",
-      "page": "f23v",
-      "ncc": 8798.192
-    },
-    {
-      "scan": "page047.jpg",
-      "page": "f24r",
-      "ncc": 8799.223
-    },
-    {
-      "scan": "page048.jpg",
-      "page": "f24v",
-      "ncc": 8798.146
-    },
-    {
-      "scan": "page049.jpg",
-      "page": "f25r",
-      "ncc": 8799.195
-    },
-    {
-      "scan": "page050.jpg",
-      "page": "f25v",
-      "ncc": 8798.51
-    },
-    {
-      "scan": "page051.jpg",
-      "page": "f26r",
-      "ncc": 8799.034
-    },
-    {
-      "scan": "page052.jpg",
-      "page": "f26v",
-      "ncc": 8798.592
-    },
-    {
-      "scan": "page053.jpg",
-      "page": "f27r",
-      "ncc": 8799.128
-    },
-    {
-      "scan": "page054.jpg",
-      "page": "f27v",
-      "ncc": 8798.831
-    },
-    {
-      "scan": "page055.jpg",
-      "page": "f28r",
-      "ncc": 8798.972
-    },
-    {
-      "scan": "page056.jpg",
-      "page": "f28v",
-      "ncc": 8798.66
-    },
-    {
-      "scan": "page057.jpg",
-      "page": "f29r",
-      "ncc": 8799.038
-    },
-    {
-      "scan": "page058.jpg",
-      "page": "f29v",
-      "ncc": 8798.612
-    },
-    {
-      "scan": "page059.jpg",
-      "page": "f30r",
-      "ncc": 8799.084
-    },
-    {
-      "scan": "page060.jpg",
-      "page": "f30v",
-      "ncc": 8798.694
-    },
-    {
-      "scan": "page061.jpg",
-      "page": "f31r",
-      "ncc": 8798.88
-    },
-    {
-      "scan": "page062.jpg",
-      "page": "f31v",
-      "ncc": 8798.536
-    },
-    {
-      "scan": "page063.jpg",
-      "page": "f32r",
-      "ncc": 8799.01
-    },
-    {
-      "scan": "page064.jpg",
-      "page": "f32v",
-      "ncc": 8798.654
-    },
-    {
-      "scan": "page065.jpg",
-      "page": "f33r",
-      "ncc": 8798.793
-    },
-    {
-      "scan": "page066.jpg",
-      "page": "f33v",
-      "ncc": 8798.301
-    },
-    {
-      "scan": "page067.jpg",
-      "page": "f34r",
-      "ncc": 8798.665
-    },
-    {
-      "scan": "page068.jpg",
-      "page": "f34v",
-      "ncc": 8798.057
-    },
-    {
-      "scan": "page069.jpg",
-      "page": "f35r",
-      "ncc": 8799.129
-    },
-    {
-      "scan": "page070.jpg",
-      "page": "f35v",
-      "ncc": 8798.728
-    },
-    {
-      "scan": "page071.jpg",
-      "page": "f36r",
-      "ncc": 8799.092
-    },
-    {
-      "scan": "page072.jpg",
-      "page": "f36v",
-      "ncc": 8798.363
-    },
-    {
-      "scan": "page073.jpg",
-      "page": "f37r",
-      "ncc": 8799.012
-    },
-    {
-      "scan": "page074.jpg",
-      "page": "f37v",
-      "ncc": 8798.436
-    },
-    {
-      "scan": "page075.jpg",
-      "page": "f38r",
-      "ncc": 8799.13
-    },
-    {
-      "scan": "page076.jpg",
-      "page": "f38v",
-      "ncc": 8798.522
-    },
-    {
-      "scan": "page077.jpg",
-      "page": "f39r",
-      "ncc": 8799.063
-    },
-    {
-      "scan": "page078.jpg",
-      "page": "f39v",
-      "ncc": 8798.426
-    },
-    {
-      "scan": "page079.jpg",
-      "page": "f40r",
-      "ncc": 8798.909
-    },
-    {
-      "scan": "page080.jpg",
-      "page": "f40v",
-      "ncc": 8798.254
-    },
-    {
-      "scan": "page081.jpg",
-      "page": "f41r",
-      "ncc": 8798.526
-    },
-    {
-      "scan": "page082.jpg",
-      "page": "f41v",
-      "ncc": 8798.352
-    },
-    {
-      "scan": "page083.jpg",
-      "page": "f42r",
-      "ncc": 8798.95
-    },
-    {
-      "scan": "page084.jpg",
-      "page": "f42v",
-      "ncc": 8798.52
-    },
-    {
-      "scan": "page085.jpg",
-      "page": "f43r",
-      "ncc": 8798.385
-    },
-    {
-      "scan": "page086.jpg",
-      "page": "f43v",
-      "ncc": 8798.561
-    },
-    {
-      "scan": "page087.jpg",
-      "page": "f44r",
-      "ncc": 8798.621
-    },
-    {
-      "scan": "page088.jpg",
-      "page": "f44v",
-      "ncc": 8798.322
-    },
-    {
-      "scan": "page089.jpg",
-      "page": "f45r",
-      "ncc": 8798.545
-    },
-    {
-      "scan": "page090.jpg",
-      "page": "f45v",
-      "ncc": 8798.815
-    },
-    {
-      "scan": "page091.jpg",
-      "page": "f46r",
-      "ncc": 8798.871
-    },
-    {
-      "scan": "page092.jpg",
-      "page": "f46v",
-      "ncc": 8798.38
-    },
-    {
-      "scan": "page093.jpg",
-      "page": "f47r",
-      "ncc": 8799.166
-    },
-    {
-      "scan": "page094.jpg",
-      "page": "f47v",
-      "ncc": 8798.757
-    },
-    {
-      "scan": "page095.jpg",
-      "page": "f48r",
-      "ncc": 8798.903
-    },
-    {
-      "scan": "page096.jpg",
-      "page": "f48v",
-      "ncc": 8798.226
-    },
-    {
-      "scan": "page097.jpg",
-      "page": "f49r",
-      "ncc": 8799.007
-    },
-    {
-      "scan": "page098.jpg",
-      "page": "f49v",
-      "ncc": 8798.513
-    },
-    {
-      "scan": "page099.jpg",
-      "page": "f50r",
-      "ncc": 8798.327
-    },
-    {
-      "scan": "page100.jpg",
-      "page": "f50v",
-      "ncc": 8798.643
-    },
-    {
-      "scan": "page101.jpg",
-      "page": "f51r",
-      "ncc": 8798.983
-    },
-    {
-      "scan": "page102.jpg",
-      "page": "f51v",
-      "ncc": 8798.289
-    },
-    {
-      "scan": "page103.jpg",
-      "page": "f52r",
-      "ncc": 8798.956
-    },
-    {
-      "scan": "page104.jpg",
-      "page": "f52v",
-      "ncc": 8798.455
-    },
-    {
-      "scan": "page105.jpg",
-      "page": "f53r",
-      "ncc": 8798.573
-    },
-    {
-      "scan": "page106.jpg",
-      "page": "f53v",
-      "ncc": 8798.552
-    },
-    {
-      "scan": "page107.jpg",
-      "page": "f54r",
-      "ncc": 8798.977
-    },
-    {
-      "scan": "page108.jpg",
-      "page": "f54v",
-      "ncc": 8798.242
-    },
-    {
-      "scan": "page109.jpg",
-      "page": "f55r",
-      "ncc": 8798.976
-    },
-    {
-      "scan": "page110.jpg",
-      "page": "f55v",
-      "ncc": 8798.705
-    },
-    {
-      "scan": "page111.jpg",
-      "page": "f56r",
-      "ncc": 7941.223
-    },
-    {
-      "scan": "page112.jpg",
-      "page": "f56v",
-      "ncc": 8798.697
-    },
-    {
-      "scan": "page113.jpg",
-      "page": "f57r",
-      "ncc": 8798.569
-    },
-    {
-      "scan": "page114.jpg",
-      "page": "f57v",
-      "ncc": 8290.773
-    },
-    {
-      "scan": "page115.jpg",
-      "page": "f58r",
-      "ncc": 8447.609
-    },
-    {
-      "scan": "page116.jpg",
-      "page": "f58v",
-      "ncc": 8345.013
-    },
-    {
-      "scan": "page117.jpg",
-      "page": "f65r",
-      "ncc": 8798.384
-    },
-    {
-      "scan": "page118.jpg",
-      "page": "f65v",
-      "ncc": 8798.441
-    },
-    {
-      "scan": "page119.jpg",
-      "page": "f66r",
-      "ncc": 8359.429
-    },
-    {
-      "scan": "page120.jpg",
-      "page": "f66v",
-      "ncc": 8798.049
-    },
-    {
-      "scan": "page121.jpg",
-      "page": "f67r1",
-      "ncc": 7454.484
-    },
-    {
-      "scan": "page122.jpg",
-      "page": "f67r2",
-      "ncc": 7882.59
-    },
-    {
-      "scan": "page123.jpg",
-      "page": "f67v2",
-      "ncc": 7469.372
-    },
-    {
-      "scan": "page124.jpg",
-      "page": "f67v1",
-      "ncc": 7560.707
-    },
-    {
-      "scan": "page125.jpg",
-      "page": "f68r1",
-      "ncc": 8330.164
-    },
-    {
-      "scan": "page126.jpg",
-      "page": "f68r2",
-      "ncc": 6865.287
-    },
-    {
-      "scan": "page127.jpg",
-      "page": "f68r3",
-      "ncc": 8192.789
-    },
-    {
-      "scan": "page128.jpg",
-      "page": "f68v3",
-      "ncc": 8078.206
-    },
-    {
-      "scan": "page129.jpg",
-      "page": "f68v2",
-      "ncc": 8324.53
-    },
-    {
-      "scan": "page130.jpg",
-      "page": "f68v1",
-      "ncc": 6414.231
-    },
-    {
-      "scan": "page131.jpg",
-      "page": "f69r",
-      "ncc": 7061.044
-    },
-    {
-      "scan": "page132.jpg",
-      "page": "f69v",
-      "ncc": 8194.278
-    },
-    {
-      "scan": "page133.jpg",
-      "page": "f70r1",
-      "ncc": 8335.35
-    },
-    {
-      "scan": "page134.jpg",
-      "page": "f70r2",
-      "ncc": 8213.917
-    },
-    {
-      "scan": "page135.jpg",
-      "page": "f70v2",
-      "ncc": 8042.97
-    },
-    {
-      "scan": "page136.jpg",
-      "page": "f70v1",
-      "ncc": 8205.689
-    },
-    {
-      "scan": "page137.jpg",
-      "page": "f71r",
-      "ncc": 8347.463
-    },
-    {
-      "scan": "page138.jpg",
-      "page": "f71v",
-      "ncc": 8139.705
-    },
-    {
-      "scan": "page139.jpg",
-      "page": "f72r1",
-      "ncc": 8353.846
-    },
-    {
-      "scan": "page140.jpg",
-      "page": "f72r2",
-      "ncc": 8196.104
-    },
-    {
-      "scan": "page141.jpg",
-      "page": "f72r3",
-      "ncc": 8200.681
-    },
-    {
-      "scan": "page142.jpg",
-      "page": "f72v3",
-      "ncc": 8120.073
-    },
-    {
-      "scan": "page143.jpg",
-      "page": "f72v2",
-      "ncc": 8171.449
-    },
-    {
-      "scan": "page144.jpg",
-      "page": "f72v1",
-      "ncc": 7921.809
-    },
-    {
-      "scan": "page145.jpg",
-      "page": "f73r",
-      "ncc": 8341.52
-    },
-    {
-      "scan": "page146.jpg",
-      "page": "f73v",
-      "ncc": 8231.901
-    },
-    {
-      "scan": "page147.jpg",
-      "page": "f75r",
-      "ncc": 8015.805
-    },
-    {
-      "scan": "page148.jpg",
-      "page": "f75v",
-      "ncc": 8001.005
-    },
-    {
-      "scan": "page149.jpg",
-      "page": "f76r",
-      "ncc": 8116.689
-    },
-    {
-      "scan": "page150.jpg",
-      "page": "f76v",
-      "ncc": 7988.834
-    },
-    {
-      "scan": "page151.jpg",
-      "page": "f77r",
-      "ncc": 8388.964
-    },
-    {
-      "scan": "page152.jpg",
-      "page": "f77v",
-      "ncc": 7925.259
-    },
-    {
-      "scan": "page153.jpg",
-      "page": "f78r",
-      "ncc": 8156.41
-    },
-    {
-      "scan": "page154.jpg",
-      "page": "f78v",
-      "ncc": 8101.416
-    },
-    {
-      "scan": "page155.jpg",
-      "page": "f79r",
-      "ncc": 8355.564
-    },
-    {
-      "scan": "page156.jpg",
-      "page": "f79v",
-      "ncc": 6718.759
-    },
-    {
-      "scan": "page157.jpg",
-      "page": "f80r",
-      "ncc": 7444.292
-    },
-    {
-      "scan": "page158.jpg",
-      "page": "f80v",
-      "ncc": 6634.104
-    },
-    {
-      "scan": "page159.jpg",
-      "page": "f81r",
-      "ncc": 7718.055
-    },
-    {
-      "scan": "page160.jpg",
-      "page": "f81v",
-      "ncc": 7819.761
-    },
-    {
-      "scan": "page161.jpg",
-      "page": "f82r",
-      "ncc": 7833.525
-    },
-    {
-      "scan": "page162.jpg",
-      "page": "f82v",
-      "ncc": 6940.139
-    },
-    {
-      "scan": "page163.jpg",
-      "page": "f83r",
-      "ncc": 7394.867
-    },
-    {
-      "scan": "page164.jpg",
-      "page": "f83v",
-      "ncc": 6735.544
-    },
-    {
-      "scan": "page165.jpg",
-      "page": "f84r",
-      "ncc": 8083.14
-    },
-    {
-      "scan": "page166.jpg",
-      "page": "f84v",
-      "ncc": 7930.98
-    },
-    {
-      "scan": "page167.jpg",
-      "page": "f85r1",
-      "ncc": 7747.833
-    },
-    {
-      "scan": "page168.jpg",
-      "page": "f85r2",
-      "ncc": 7848.746
-    },
-    {
-      "scan": "page169.jpg",
-      "page": "f86v4",
-      "ncc": 7899.459
-    },
-    {
-      "scan": "page170.jpg",
-      "page": "f86v6",
-      "ncc": 6755.539
-    },
-    {
-      "scan": "page171.jpg",
-      "page": "f86v5",
-      "ncc": 7826.415
-    },
-    {
-      "scan": "page172.jpg",
-      "page": "f86v3",
-      "ncc": 7150.965
-    },
-    {
-      "scan": "page173.jpg",
-      "page": "f87r",
-      "ncc": 7680.245
-    },
-    {
-      "scan": "page174.jpg",
-      "page": "f87v",
-      "ncc": 7865.157
-    },
-    {
-      "scan": "page175.jpg",
-      "page": "f88r",
-      "ncc": 7804.363
-    },
-    {
-      "scan": "page176.jpg",
-      "page": "f88v",
-      "ncc": 7716.233
-    },
-    {
-      "scan": "page177.jpg",
-      "page": "f89r1",
-      "ncc": 7704.64
-    },
-    {
-      "scan": "page178.jpg",
-      "page": "f89r2",
-      "ncc": 6794.152
-    },
-    {
-      "scan": "page179.jpg",
-      "page": "f89v2",
-      "ncc": 7706.9
-    },
-    {
-      "scan": "page180.jpg",
-      "page": "f89v1",
-      "ncc": 6485.096
-    },
-    {
-      "scan": "page181.jpg",
-      "page": "f90r1",
-      "ncc": 7624.797
-    },
-    {
-      "scan": "page182.jpg",
-      "page": "f90r2",
-      "ncc": 7638.436
-    },
-    {
-      "scan": "page183.jpg",
-      "page": "f90v2",
-      "ncc": 8057.349
-    },
-    {
-      "scan": "page184.jpg",
-      "page": "f90v1",
-      "ncc": 8064.32
-    },
-    {
-      "scan": "page185.jpg",
-      "page": "f93r",
-      "ncc": 8151.935
-    },
-    {
-      "scan": "page186.jpg",
-      "page": "f93v",
-      "ncc": 8071.695
-    },
-    {
-      "scan": "page187.jpg",
-      "page": "f94r",
-      "ncc": 8093.507
-    },
-    {
-      "scan": "page188.jpg",
-      "page": "f94v",
-      "ncc": 8032.301
-    },
-    {
-      "scan": "page189.jpg",
-      "page": "f95r1",
-      "ncc": 8234.018
-    },
-    {
-      "scan": "page190.jpg",
-      "page": "f95r2",
-      "ncc": 8038.216
-    },
-    {
-      "scan": "page191.jpg",
-      "page": "f95v2",
-      "ncc": 8204.829
-    },
-    {
-      "scan": "page192.jpg",
-      "page": "f95v1",
-      "ncc": 8106.296
-    },
-    {
-      "scan": "page193.jpg",
-      "page": "f96r",
-      "ncc": 8288.852
-    },
-    {
-      "scan": "page194.jpg",
-      "page": "f96v",
-      "ncc": 8151.032
-    },
-    {
-      "scan": "page195.jpg",
-      "page": "f99r",
-      "ncc": 8337.562
-    },
-    {
-      "scan": "page196.jpg",
-      "page": "f99v",
-      "ncc": 8130.978
-    },
-    {
-      "scan": "page197.jpg",
-      "page": "f100r",
-      "ncc": 8373.018
-    },
-    {
-      "scan": "page198.jpg",
-      "page": "f100v",
-      "ncc": 8136.925
-    },
-    {
-      "scan": "page199.jpg",
-      "page": "f101r",
-      "ncc": 8322.699
-    },
-    {
-      "scan": "page200.jpg",
-      "page": "f101v",
-      "ncc": 8119.764
-    },
-    {
-      "scan": "page201.jpg",
-      "page": "f102r1",
-      "ncc": 8241.905
-    },
-    {
-      "scan": "page202.jpg",
-      "page": "f102r2",
-      "ncc": 8078.833
-    },
-    {
-      "scan": "page203.jpg",
-      "page": "f102v2",
-      "ncc": 8224.087
-    },
-    {
-      "scan": "page204.jpg",
-      "page": "f102v1",
-      "ncc": 8115.072
-    },
-    {
-      "scan": "page205.jpg",
-      "page": "f103r",
-      "ncc": 8092.848
-    },
-    {
-      "scan": "page206.jpg",
-      "page": "f103v",
-      "ncc": 7959.61
-    },
-    {
-      "scan": "page207.jpg",
-      "page": "f104r",
-      "ncc": 8264.813
-    },
-    {
-      "scan": "page208.jpg",
-      "page": "f104v",
-      "ncc": 7259.124
-    },
-    {
-      "scan": "page209.jpg",
-      "page": "f105r",
-      "ncc": 4366.87
-    },
-    {
-      "scan": "page210.jpg",
-      "page": "f105v",
-      "ncc": 4011.385
-    },
-    {
-      "scan": "page211.jpg",
-      "page": "f106r",
-      "ncc": 5575.12
-    },
-    {
-      "scan": "page212.jpg",
-      "page": "f106v",
-      "ncc": 5193.598
-    },
-    {
-      "scan": "page213.jpg",
-      "page": "f107r",
-      "ncc": 7054.623
+  "source": "data/voynich_yale_page_folio.csv (авторитетная карта оператора)",
+  "n_pages": 213,
+  "folio_rows": 204,
+  "kinds": {
+    "single": 185,
+    "spread": 5,
+    "part": 11,
+    "mixedpart": 3,
+    "nonfolio": 9
+  },
+  "sides_in_csv": 204,
+  "canon_sides_zl3b": 202,
+  "canon_minus_csv": [],
+  "csv_minus_canon": [
+    "f85v",
+    "f86r"
+  ],
+  "folios_present": 204,
+  "missing_folios": [
+    "12",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "74",
+    "91",
+    "92",
+    "97",
+    "98",
+    "109",
+    "110"
+  ],
+  "ncc_spot_checks": [
+    {
+      "folio": "f36r",
+      "ncc_same": 8799.092,
+      "ncc_best_ref": "36r",
+      "agree": true
+    },
+    {
+      "folio": "f36v",
+      "ncc_same": 8798.363,
+      "ncc_best_ref": "36v",
+      "agree": true
+    },
+    {
+      "folio": "f2r",
+      "ncc_same": 8798.866,
+      "ncc_best_ref": "2r",
+      "agree": true
+    },
+    {
+      "folio": "f65r",
+      "ncc_same": 8798.384,
+      "ncc_best_ref": "65r",
+      "agree": true
+    },
+    {
+      "folio": "f35r",
+      "ncc_same": 8799.129,
+      "ncc_best_ref": "35r",
+      "agree": true
+    },
+    {
+      "folio": "f8v",
+      "ncc_same": 8798.569,
+      "ncc_best_ref": "8v",
+      "agree": true
+    },
+    {
+      "folio": "f41r",
+      "ncc_same": 8798.526,
+      "ncc_best_ref": "41r",
+      "agree": true
+    },
+    {
+      "folio": "f26r",
+      "ncc_same": 8799.034,
+      "ncc_best_ref": "26r",
+      "agree": true
+    },
+    {
+      "folio": "f18v",
+      "ncc_same": 8798.519,
+      "ncc_best_ref": "18v",
+      "agree": true
     }
   ],
-  "pages_without_scan": [
-    "f107v",
-    "f108r",
-    "f108v",
-    "f111r",
-    "f111v",
-    "f112r",
-    "f112v",
-    "f113r",
-    "f113v",
-    "f114r",
-    "f114v",
-    "f115r",
-    "f115v",
-    "f116r",
-    "f116v"
-  ],
-  "unassigned_scans": [
-    "page001.jpg",
-    "page002.jpg"
-  ],
-  "problems": []
+  "diff_vs_ncc_map": {
+    "n": 93,
+    "first": [
+      "page121.jpg",
+      "f67r1",
+      [
+        "f67r"
+      ]
+    ]
+  },
+  "copy_map": {
+    "f1r": "page003.jpg (single)",
+    "f1v": "page004.jpg (single)",
+    "f2r": "page005.jpg (single)",
+    "f2v": "page006.jpg (single)",
+    "f3r": "page007.jpg (single)",
+    "f3v": "page008.jpg (single)",
+    "f4r": "page009.jpg (single)",
+    "f4v": "page010.jpg (single)",
+    "f5r": "page011.jpg (single)",
+    "f5v": "page012.jpg (single)",
+    "f6r": "page013.jpg (single)",
+    "f6v": "page014.jpg (single)",
+    "f7r": "page015.jpg (single)",
+    "f7v": "page016.jpg (single)",
+    "f8r": "page017.jpg (single)",
+    "f8v": "page018.jpg (single)",
+    "f9r": "page019.jpg (single)",
+    "f9v": "page020.jpg (single)",
+    "f10r": "page021.jpg (single)",
+    "f10v": "page022.jpg (single)",
+    "f11r": "page023.jpg (single)",
+    "f11v": "page024.jpg (single)",
+    "f13r": "page025.jpg (single)",
+    "f13v": "page026.jpg (single)",
+    "f14r": "page027.jpg (single)",
+    "f14v": "page028.jpg (single)",
+    "f15r": "page029.jpg (single)",
+    "f15v": "page030.jpg (single)",
+    "f16r": "page031.jpg (single)",
+    "f16v": "page032.jpg (single)",
+    "f17r": "page033.jpg (single)",
+    "f17v": "page034.jpg (single)",
+    "f18r": "page035.jpg (single)",
+    "f18v": "page036.jpg (single)",
+    "f19r": "page037.jpg (single)",
+    "f19v": "page038.jpg (single)",
+    "f20r": "page039.jpg (single)",
+    "f20v": "page040.jpg (single)",
+    "f21r": "page041.jpg (single)",
+    "f21v": "page042.jpg (single)",
+    "f22r": "page043.jpg (single)",
+    "f22v": "page044.jpg (single)",
+    "f23r": "page045.jpg (single)",
+    "f23v": "page046.jpg (single)",
+    "f24r": "page047.jpg (single)",
+    "f24v": "page048.jpg (single)",
+    "f25r": "page049.jpg (single)",
+    "f25v": "page050.jpg (single)",
+    "f26r": "page051.jpg (single)",
+    "f26v": "page052.jpg (single)",
+    "f27r": "page053.jpg (single)",
+    "f27v": "page054.jpg (single)",
+    "f28r": "page055.jpg (single)",
+    "f28v": "page056.jpg (single)",
+    "f29r": "page057.jpg (single)",
+    "f29v": "page058.jpg (single)",
+    "f30r": "page059.jpg (single)",
+    "f30v": "page060.jpg (single)",
+    "f31r": "page061.jpg (single)",
+    "f31v": "page062.jpg (single)",
+    "f32r": "page063.jpg (single)",
+    "f32v": "page064.jpg (single)",
+    "f33r": "page065.jpg (single)",
+    "f33v": "page066.jpg (single)",
+    "f34r": "page067.jpg (single)",
+    "f34v": "page068.jpg (single)",
+    "f35r": "page069.jpg (single)",
+    "f35v": "page070.jpg (single)",
+    "f36r": "page071.jpg (single)",
+    "f36v": "page072.jpg (single)",
+    "f37r": "page073.jpg (single)",
+    "f37v": "page074.jpg (single)",
+    "f38r": "page075.jpg (single)",
+    "f38v": "page076.jpg (single)",
+    "f39r": "page077.jpg (single)",
+    "f39v": "page078.jpg (single)",
+    "f40r": "page079.jpg (single)",
+    "f40v": "page080.jpg (single)",
+    "f41r": "page081.jpg (single)",
+    "f41v": "page082.jpg (single)",
+    "f42r": "page083.jpg (single)",
+    "f42v": "page084.jpg (single)",
+    "f43r": "page085.jpg (single)",
+    "f43v": "page086.jpg (single)",
+    "f44r": "page087.jpg (single)",
+    "f44v": "page088.jpg (single)",
+    "f45r": "page089.jpg (single)",
+    "f45v": "page090.jpg (single)",
+    "f46r": "page091.jpg (single)",
+    "f46v": "page092.jpg (single)",
+    "f47r": "page093.jpg (single)",
+    "f47v": "page094.jpg (single)",
+    "f48r": "page095.jpg (single)",
+    "f48v": "page096.jpg (single)",
+    "f49r": "page097.jpg (single)",
+    "f49v": "page098.jpg (single)",
+    "f50r": "page099.jpg (single)",
+    "f50v": "page100.jpg (single)",
+    "f51r": "page101.jpg (single)",
+    "f51v": "page102.jpg (single)",
+    "f52r": "page103.jpg (single)",
+    "f52v": "page104.jpg (single)",
+    "f53r": "page105.jpg (single)",
+    "f53v": "page106.jpg (single)",
+    "f54r": "page107.jpg (single)",
+    "f54v": "page108.jpg (single)",
+    "f55r": "page109.jpg (single)",
+    "f55v": "page110.jpg (single)",
+    "f56r": "page111.jpg (single)",
+    "f56v": "page112.jpg (single)",
+    "f57r": "page113.jpg (single)",
+    "f57v": "page114.jpg (single)",
+    "f58r": "page115.jpg (single)",
+    "f58v": "page116.jpg (single)",
+    "f65r": "page117.jpg (single)",
+    "f65v": "page118.jpg (single)",
+    "f66r": "page119.jpg (single)",
+    "f66v": "page120.jpg (single)",
+    "f67r": "page121.jpg (single)",
+    "f67v": "page122.jpg (single)",
+    "f68r": "page123.jpg (single)",
+    "f68v": "page124.jpg (single)",
+    "f69r": "page125.jpg (single)",
+    "f69v": "page126.jpg (spread f69v+f70r)",
+    "f70r": "page126.jpg (spread f69v+f70r)",
+    "f70v.part1": "page127.jpg",
+    "f70v.part2": "page128.jpg",
+    "f71r": "page129.jpg (single)",
+    "f71v": "page130.jpg (spread f71v+f72r)",
+    "f72r": "page130.jpg (spread f71v+f72r)",
+    "f72v.part1": "page131.jpg",
+    "f72v.part2": "page132.jpg",
+    "f73r": "page133.jpg (single)",
+    "f73v": "page134.jpg (single)",
+    "f75r": "page135.jpg (single)",
+    "f75v": "page136.jpg (single)",
+    "f76r": "page137.jpg (single)",
+    "f76v": "page138.jpg (single)",
+    "f77r": "page139.jpg (single)",
+    "f77v": "page140.jpg (single)",
+    "f78r": "page141.jpg (single)",
+    "f78v": "page142.jpg (single)",
+    "f79r": "page143.jpg (single)",
+    "f79v": "page144.jpg (single)",
+    "f80r": "page145.jpg (single)",
+    "f80v": "page146.jpg (single)",
+    "f81r": "page147.jpg (single)",
+    "f81v": "page148.jpg (single)",
+    "f82r": "page149.jpg (single)",
+    "f82v": "page150.jpg (single)",
+    "f83r": "page151.jpg (single)",
+    "f83v": "page152.jpg (single)",
+    "f84r": "page153.jpg (single)",
+    "f84v": "page154.jpg (single)",
+    "f85r.part1": "page155.jpg",
+    "f85r.part2": "page156.jpg",
+    "f86v.part1": "page156.jpg",
+    "f86v.part2": "page157.jpg",
+    "f85v": "page158.jpg (spread f85v+f86r)",
+    "f86r": "page158.jpg (spread f85v+f86r)",
+    "f87r": "page159.jpg (single)",
+    "f87v": "page160.jpg (single)",
+    "f88r": "page161.jpg (single)",
+    "f88v": "page162.jpg (spread f88v+f89r)",
+    "f89r": "page162.jpg (spread f88v+f89r)",
+    "f89v.part1": "page163.jpg",
+    "f89v.part2": "page164.jpg",
+    "f90r.part?": "page164.jpg",
+    "f90r": "page165.jpg (single)",
+    "f90v.part1": "page166.jpg",
+    "f93r": "page167.jpg (single)",
+    "f93v": "page168.jpg (single)",
+    "f94r": "page169.jpg (single)",
+    "f94v": "page170.jpg (single)",
+    "f95r": "page171.jpg (single)",
+    "f95v": "page172.jpg (single)",
+    "f96r": "page173.jpg (single)",
+    "f96v": "page174.jpg (single)",
+    "f99r": "page175.jpg (single)",
+    "f99v": "page176.jpg (single)",
+    "f100r": "page177.jpg (single)",
+    "f100v": "page178.jpg (spread f100v+f101r)",
+    "f101r": "page178.jpg (spread f100v+f101r)",
+    "f101v.part1": "page179.jpg",
+    "f101v.part2": "page180.jpg",
+    "f102r.part?": "page180.jpg",
+    "f102v.part1": "page181.jpg",
+    "f102v.part2": "page182.jpg",
+    "f103r": "page183.jpg (single)",
+    "f103v": "page184.jpg (single)",
+    "f104r": "page185.jpg (single)",
+    "f104v": "page186.jpg (single)",
+    "f105r": "page187.jpg (single)",
+    "f105v": "page188.jpg (single)",
+    "f106r": "page189.jpg (single)",
+    "f106v": "page190.jpg (single)",
+    "f107r": "page191.jpg (single)",
+    "f107v": "page192.jpg (single)",
+    "f108r": "page193.jpg (single)",
+    "f108v": "page194.jpg (single)",
+    "f111r": "page195.jpg (single)",
+    "f111v": "page196.jpg (single)",
+    "f112r": "page197.jpg (single)",
+    "f112v": "page198.jpg (single)",
+    "f113r": "page199.jpg (single)",
+    "f113v": "page200.jpg (single)",
+    "f114r": "page201.jpg (single)",
+    "f114v": "page202.jpg (single)",
+    "f115r": "page203.jpg (single)",
+    "f115v": "page204.jpg (single)",
+    "f116r": "page205.jpg (single)",
+    "f116v": "page206.jpg (single)"
+  }
 }
