@@ -20,6 +20,7 @@
 """
 from __future__ import annotations
 
+import math
 import random
 import re
 import unicodedata
@@ -1227,7 +1228,8 @@ class SectionAdapter(LexicalAdapter):
                 "p_rare": 0.1, "len_gain": 0.0, "p_topic": 0.0, "n_topics": 8,
                 "p_phrase": 0.1, "bonus_k": 5.0, "drift_len": 0.0,
                 "n_sections": 6, "comp_drift": 1.0, "line_reset": False,
-                "len_pull": 0.0, "rep_avoid": 0.0, "p_glob": 0.0, "q_boost": 1.0}
+                "len_pull": 0.0, "rep_avoid": 0.0, "p_glob": 0.0, "q_boost": 1.0,
+                "dialect_gain": 0.0}
 
     @classmethod
     def param_space(cls) -> dict:
@@ -1237,7 +1239,8 @@ class SectionAdapter(LexicalAdapter):
                 "len_gain": (0.0, 0.0), "p_topic": (0.0, 0.0),
                 "n_sections": [4, 6, 8, 12], "comp_drift": (0.0, 2.0),
                 "len_pull": (0.0, 1.5), "rep_avoid": (0.0, 1.0),
-                "p_glob": (0.0, 0.6), "q_boost": (0.0, 4.0)}
+                "p_glob": (0.0, 0.6), "q_boost": (0.0, 4.0),
+                "dialect_gain": (0.0, 1.0)}
 
     def _train(self, ctx: GenContext) -> dict:
         S = max(1, int(self.params.get("n_sections", 6)))
@@ -1286,8 +1289,39 @@ class SectionAdapter(LexicalAdapter):
                     continue
                 glob_trans[tail_g][w] += 1
                 tail_g = tuple(gs[-tail_len:]) if tail_len > 0 else ()
+        # H19: авто-детект маркерных суффикс-классов (последние 2 глифа)
+        # с экстремальным контрастом частоты по секциям; z = (rate_sec -
+        # rate_glob)/sd_sec — подавление/усиление лексем по диалекту секции
+        glob_suf = Counter()
+        sec_suf = [Counter() for _ in range(S)]
+        for si, line in enumerate(ctx.fit_lines):
+            k = min(S - 1, si // seg)
+            for w in line:
+                gs = glyphs_of(w)
+                if gs and len(gs) >= 2:
+                    glob_suf["".join(gs[-2:])] += 1
+                    sec_suf[k]["".join(gs[-2:])] += 1
+        tot_glob_suf = sum(glob_suf.values()) or 1
+        sec_tok = [sum(sec_suf[k].values()) or 1 for k in range(S)]
+        rates = []
+        for k in range(S):
+            rates.append({s: c / sec_tok[k] for s, c in sec_suf[k].items()})
+        all_suf = list(glob_suf)
+        marker_z = {}
+        for s in all_suf:
+            if glob_suf[s] < 20:
+                continue
+            vals = [rates[k].get(s, 0.0) for k in range(S)]
+            m = sum(vals) / S
+            sd = (sum((v - m) ** 2 for v in vals) / S) ** 0.5 or 1e-9
+            rg = glob_suf[s] / tot_glob_suf
+            zs = [max(-3.0, min(3.0, (rates[k].get(s, 0.0) - rg) / sd)) for k in range(S)]
+            if max(abs(z) for z in zs) >= 2.0:
+                marker_z[s] = zs
+        top_markers = sorted(marker_z.items(), key=lambda kv: -max(abs(z) for z in kv[1]))[:8]
+        marker_z = dict(top_markers)
         return {"sec_trans": sec_trans, "sec_n": sec_n, "sec_slopes": slopes,
-                "glob_trans": dict(glob_trans)}
+                "glob_trans": dict(glob_trans), "marker_z": marker_z}
 
     def generate(self, ctx: GenContext) -> Lines:
         rng = random.Random(ctx.seed)
@@ -1301,11 +1335,20 @@ class SectionAdapter(LexicalAdapter):
         rep_avoid = float(self.params.get("rep_avoid", 0.0))
         p_glob = float(self.params.get("p_glob", 0.0))
         q_boost = float(self.params.get("q_boost", 0.0))
+        dialect_gain = float(self.params.get("dialect_gain", 0.0))
+
+        def suf_z(w: str, sec: int) -> float:
+            gs = glyphs_of(w)
+            if not gs or len(gs) < 2:
+                return 0.0
+            zs = marker_z.get("".join(gs[-2:]))
+            return zs[sec] if zs else 0.0
         line_reset = bool(self.params.get("line_reset", False))
 
         model = self._train(ctx)
         sec_trans = model["sec_trans"]
         glob_trans = model["glob_trans"]
+        marker_z = model["marker_z"]
         sec_n = model["sec_n"]
         slopes = model["sec_slopes"]
         S = len(sec_trans)
@@ -1425,12 +1468,26 @@ class SectionAdapter(LexicalAdapter):
                         break
                 if w is None:
                     w = rare_words[0] if rare_words else None
+                # H19: диалектный фильтр — маркерные классы секции
+                for _ in range(3):
+                    if w is None or dialect_gain <= 0:
+                        break
+                    zz = suf_z(w, cur_sec)
+                    if math.exp(dialect_gain * zz) >= 1.0 or rng.random() < math.exp(dialect_gain * zz):
+                        break
+                    w = None
+                    sp2 = sp
+                    for _ in range(6):
+                        g = rng.choices(gs_list, weights=[sp2[x] for x in gs_list])[0]
+                        if rare_by_start.get(g):
+                            w = rare_by_start[g].pop()
+                            break
                 tail = ()
             elif rng.random() < p_new:
-                ws_pn = words
-                w_pn = [max(0.05, wt * (1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0))
+                w_pn = [max(0.05, wt * (1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
+                             * math.exp(dialect_gain * suf_z(x, cur_sec)))
                         for x, wt in zip(words, weights)]
-                w = rng.choices(ws_pn, weights=w_pn)[0]
+                w = rng.choices(words, weights=w_pn)[0]
             else:
                 # v8: детерминистическая интерполяция секций по позиции
                 bucket = mixed_bucket(gtok * span_scale, tail) if tail else None
