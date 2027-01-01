@@ -38,6 +38,7 @@ class GenContext:
     glyph_unigrams: dict[str, float] = field(default_factory=dict)  # частоты глифов fit-половины
     word_lengths: list[int] = field(default_factory=list)  # длины слов (в глифах) fit-половины
     line_langs: list[str] | None = None  # H20: диалект ($L) каждой строки fit+hold
+    line_genres: list[str] | None = None  # H21: жанр ($I) каждой строки fit+hold
 
     def glyph_weights(self) -> dict[str, float]:
         return self.glyph_unigrams or {"d": 1.0, "a": 1.0, "i": 1.0, "o": 1.0, "n": 1.0, "y": 1.0}

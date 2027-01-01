@@ -1107,7 +1107,6 @@ class LexicalAdapter(Hypothesis):
             if line_reset and prev is None:
                 tail = ()
             w: str | None = None
-            # len_gain/drift_len (v6, H11): позиционная длина — сэмпл из
             # эмпирической трети, СДВИГ дрейфом длины (виртуальная позиция
             # рукописи, наклон измерен внутри fit); внутри бакета вес =
             # freq^w_temp * (1 + bonus_k·P(w|tail)), P НОРМАЛИЗОВАНА
@@ -1351,9 +1350,38 @@ class SectionAdapter(LexicalAdapter):
                 lg_k = fit_langs[k * seg:(k + 1) * seg if k < S - 1 else None]
                 tk = sum(len(l) for l in chunk)
                 b_shares[k] = (sum(len(l) for l, g in zip(chunk, lg_k) if g == "B") / tk) if tk else 0.0
+        # H21: жанровые таблицы ($I) — списки слов по жанрам fit +
+        # доли жанров по секциям (виртуальная позиция сэмплирует жанр)
+        genre_layer: dict = {}
+        genres_all = list(getattr(ctx, "line_genres", None) or [])
+        if genres_all and len(genres_all) >= len(ctx.fit_lines):
+            fit_genres = genres_all[: len(ctx.fit_lines)]
+            g_cnt: dict[str, Counter] = {}
+            g_tok: Counter = Counter()
+            sec_g: list = [Counter() for _ in range(S)]
+            sec_g_tok = [0] * S
+            for si, (line, gg) in enumerate(zip(ctx.fit_lines, fit_genres)):
+                k = min(S - 1, si // seg)
+                if gg and gg != "?":
+                    for w2 in line:
+                        g_tok[gg] += 1
+                        if gg not in g_cnt:
+                            g_cnt[gg] = Counter()
+                        g_cnt[gg][w2] += 1
+                    sec_g[k][gg] += len(line)
+                    sec_g_tok[k] += len(line)
+            if len(g_tok) >= 2:
+                g_lists = {g: [w2 for w2, c in cnt.most_common(150) for _ in range(min(4, c))]
+                           for g, cnt in g_cnt.items()}
+                sec_share = []
+                for k in range(S):
+                    tot_k = sec_g_tok[k] or 1
+                    sec_share.append({g: c / tot_k for g, c in sec_g[k].items()})
+                genre_layer = {"names": sorted(g_tok), "sec_share": sec_share, "lists": g_lists}
         return {"sec_trans": sec_trans, "sec_n": sec_n, "sec_slopes": slopes,
                 "glob_trans": dict(glob_trans), "marker_z": marker_z,
-                "dialect_rate": dialect_rate, "b_shares": b_shares}
+                "dialect_rate": dialect_rate, "b_shares": b_shares,
+                "genre_layer": genre_layer}
 
     def generate(self, ctx: GenContext) -> Lines:
         rng = random.Random(ctx.seed)
@@ -1383,6 +1411,13 @@ class SectionAdapter(LexicalAdapter):
         marker_z = model["marker_z"]
         dialect_rate = model.get("dialect_rate", {})
         b_shares = model.get("b_shares", [])
+        genre_layer = model.get("genre_layer") or {}
+        genre_names: list[str] = genre_layer.get("names", [])
+        genre_lists: dict = genre_layer.get("lists", {})
+        genre_sec: list = genre_layer.get("sec_share", [])
+        p_topic = float(self.params.get("p_topic", 0.0))
+        track_genres = bool(genre_names) and p_topic > 0
+        out_genres: list[str] = []
 
         def dialect_mult(w: str, dialect: str) -> float:
             """H20: множитель веса лексемы по согласию суффикса с диалектом."""
@@ -1472,6 +1507,11 @@ class SectionAdapter(LexicalAdapter):
         line_pos = 0
         line_len = max(1, rng.choice(ctx.line_lengths) if ctx.line_lengths else 12)
         cur_sec = min(S - 1, max(0, int(gtok * span_scale / fit_tok_total * S)))
+        if track_genres:
+            _k0 = min(len(genre_sec) - 1, int(gtok * span_scale / fit_tok_total * S))
+            _ws0 = [genre_sec[_k0].get(g, 0.0) for g in genre_names]
+            if sum(_ws0) > 0:
+                cur_topic = rng.choices(genre_names, weights=_ws0)[0]
         budget = ctx.n_tokens
         guard = 0
         while len(out) < budget and guard < budget * 4:
@@ -1479,6 +1519,11 @@ class SectionAdapter(LexicalAdapter):
             if line_reset and prev is None:
                 tail = ()
             w: str | None = None
+            # H21: жанровая ветка — ГОЛОВА цепочки выбора (защита от
+            # перезаписи, урок H11); слово из жанрового списка секции
+            if (track_genres and p_topic > 0 and cur_topic is not None
+                    and rng.random() < p_topic and genre_lists.get(cur_topic)):
+                w = rng.choice(genre_lists[cur_topic])
             if phrases and rng.random() < p_phrase:
                 ph = rng.choices(phrases, weights=ph_w)[0]
                 for pw in ph:
@@ -1489,6 +1534,8 @@ class SectionAdapter(LexicalAdapter):
                     if pw == prev and rng.random() < rep_avoid:
                         continue
                     out.append(pw)
+                    if track_genres:
+                        out_genres.append(cur_topic)
                     prev = pw
                     gtok += 1
                     gs2 = glyphs_of(pw)
@@ -1496,9 +1543,9 @@ class SectionAdapter(LexicalAdapter):
                     tl2 = int(self.params.get("tail_len", 2))
                     tail = tuple(gs2[-tl2:]) if tl2 > 0 else ()
                 continue
-            if prev is not None and rng.random() < self.params.get("p_repeat", 0.0):
+            if w is None and prev is not None and rng.random() < self.params.get("p_repeat", 0.0):
                 w = prev
-            elif rare_words and rng.random() < p_rare:
+            elif w is None and rare_words and rng.random() < p_rare:
                 # грамматичный нонс (v4): старт-глиф подчиняется P(начало|tail)
                 # ТЕКУЩЕЙ СЕКЦИИ
                 bucket = mixed_bucket(gtok * span_scale, tail) if tail else None
@@ -1541,7 +1588,7 @@ class SectionAdapter(LexicalAdapter):
                         if w is None:
                             w = rare_words[0] if rare_words else None
                 tail = ()
-            elif rng.random() < p_new:
+            elif w is None and rng.random() < p_new:
                 if dialect_rate and dialect_gain > 0:
                     dia = cur_dialect()
                     w_pn = [max(0.02, wt * (1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
@@ -1553,7 +1600,7 @@ class SectionAdapter(LexicalAdapter):
                                 * math.exp(dialect_gain * suf_z(x, cur_sec)))
                             for x, wt in zip(words, weights)]
                     w = rng.choices(words, weights=w_pn)[0]
-            else:
+            elif w is None:
                 # v8: детерминистическая интерполяция секций по позиции
                 bucket = mixed_bucket(gtok * span_scale, tail) if tail else None
                 # p_glob (H12): подмес глобального переходника — секционное
@@ -1588,6 +1635,8 @@ class SectionAdapter(LexicalAdapter):
                                  for x in ws2]
                         w = rng.choices(ws2, weights=ws_w2)[0]
             out.append(w)
+            if track_genres:
+                out_genres.append(cur_topic)
             prev = w
             gtok += 1
             gs = glyphs_of(w)
@@ -1603,4 +1652,12 @@ class SectionAdapter(LexicalAdapter):
                 # экстраполированный на виртуальную позицию (comp_drift)
                 wts = sec_weights(gtok * span_scale)
                 cur_sec = rng.choices(range(S), weights=wts)[0]
+                # H21: жанр секции — сэмпл из жанрового состава секции fit
+                if track_genres:
+                    _k = min(len(genre_sec) - 1, int(gtok * span_scale / fit_tok_total * S))
+                    _ws = [genre_sec[_k].get(g, 0.0) for g in genre_names]
+                    if sum(_ws) > 0:
+                        cur_topic = rng.choices(genre_names, weights=_ws)[0]
+        if track_genres:
+            self.last_genres = out_genres
         return _rechunk_like(out[:budget], ctx)
