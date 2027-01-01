@@ -1204,3 +1204,267 @@ class LexicalAdapter(Hypothesis):
                     step = rng.choice((-1, 0, 0, 1))
                     cur_topic = max(0, min(n_topics - 1, cur_topic + step))
         return _rechunk_like(out[:budget], ctx)
+
+
+@register_family
+class SectionAdapter(LexicalAdapter):
+    """H12 (v7): секционный генератор. Переходник tail→head, фразы, редкие
+    и словарь — глобально, но переходы ПОСЕКЦИОННО: fit разбит на S
+    последовательных сегментов (порядок фолио сохранён); секция строки
+    выбирается по составу w_s(t), где t — виртуальная позиция документа
+    (span 39000 токенов). Дрейф состава = линейный тренд долей секций
+    внутри fit, экстраполированный с силой comp_drift. Объясняет
+    obe-различие fit/hold и wlen-дрейф композицией разделов A→B
+    (H11-П2) без отдельных механизмов дрейфа.
+    """
+
+    family_id = "section_adapter"
+    summary = "секционный lexical_adapter: переходы по секциям, состав по позиции документа"
+
+    @classmethod
+    def default_params(cls) -> dict:
+        return {"tail_len": 2, "p_new": 0.15, "p_repeat": 0.0, "w_temp": 1.0,
+                "p_rare": 0.1, "len_gain": 0.0, "p_topic": 0.0, "n_topics": 8,
+                "p_phrase": 0.1, "bonus_k": 5.0, "drift_len": 0.0,
+                "n_sections": 6, "comp_drift": 1.0, "line_reset": False,
+                "len_pull": 0.0, "rep_avoid": 0.0, "p_glob": 0.0}
+
+    @classmethod
+    def param_space(cls) -> dict:
+        return {"tail_len": [1, 2, 3], "p_new": (0.0, 0.4), "p_repeat": (0.0, 0.1),
+                "line_reset": [False], "w_temp": (0.5, 2.5), "p_rare": (0.0, 0.5),
+                "p_phrase": (0.0, 0.4), "bonus_k": (0.0, 30.0),
+                "len_gain": (0.0, 0.0), "p_topic": (0.0, 0.0),
+                "n_sections": [4, 6, 8, 12], "comp_drift": (0.0, 2.0),
+                "len_pull": (0.0, 1.5), "rep_avoid": (0.0, 1.0),
+                "p_glob": (0.0, 0.6)}
+
+    def _train(self, ctx: GenContext) -> dict:
+        S = max(1, int(self.params.get("n_sections", 6)))
+        tail_len = int(self.params.get("tail_len", 2))
+        line_reset = bool(self.params.get("line_reset", False))
+        lines = ctx.fit_lines
+        seg = max(1, len(lines) // S)
+        sec_trans: list[dict] = []
+        sec_n: list[int] = []
+        for si in range(S):
+            chunk = lines[si * seg: (si + 1) * seg] if si < S - 1 else lines[si * seg:]
+            trans: dict[tuple, Counter] = defaultdict(Counter)
+            tail: tuple[str, ...] = ()
+            for line in chunk:
+                if line_reset:
+                    tail = ()
+                for w in line:
+                    gs = glyphs_of(w)
+                    if not gs:
+                        continue
+                    trans[tail][w] += 1
+                    tail = tuple(gs[-tail_len:]) if tail_len > 0 else ()
+            sec_trans.append(dict(trans))
+            sec_n.append(max(1, len(chunk)))
+        # тренд долей секций по позиции внутри fit (K бинов строк)
+        K = 6
+        bin_sec = [[0] * S for _ in range(K)]
+        for si, line in enumerate(lines):
+            k = min(K - 1, int(K * si / max(1, len(lines))))
+            bin_sec[k][min(S - 1, si // seg)] += 1
+        slopes = []
+        for s in range(S):
+            ys = [bin_sec[k][s] / max(1, sum(bin_sec[k])) for k in range(K)]
+            xs = [(K - 1) / 2] * K
+            xs = list(range(K))
+            xm = (K - 1) / 2
+            ym = sum(ys) / K
+            denom = sum((x - xm) ** 2 for x in xs) or 1.0
+            slopes.append(sum((x - xm) * (y - ym) for x, y in zip(xs, ys)) / denom)
+        glob_trans: dict[tuple, Counter] = defaultdict(Counter)
+        tail_g: tuple[str, ...] = ()
+        for line in ctx.fit_lines:
+            for w in line:
+                gs = glyphs_of(w)
+                if not gs:
+                    continue
+                glob_trans[tail_g][w] += 1
+                tail_g = tuple(gs[-tail_len:]) if tail_len > 0 else ()
+        return {"sec_trans": sec_trans, "sec_n": sec_n, "sec_slopes": slopes,
+                "glob_trans": dict(glob_trans)}
+
+    def generate(self, ctx: GenContext) -> Lines:
+        rng = random.Random(ctx.seed)
+        p_new = float(self.params.get("p_new", 0.15))
+        p_rare = float(self.params.get("p_rare", 0.1))
+        w_temp = float(self.params.get("w_temp", 1.0))
+        p_phrase = float(self.params.get("p_phrase", 0.0))
+        bonus_k = float(self.params.get("bonus_k", 5.0))
+        comp_drift = float(self.params.get("comp_drift", 1.0))
+        len_pull = float(self.params.get("len_pull", 0.0))
+        rep_avoid = float(self.params.get("rep_avoid", 0.0))
+        p_glob = float(self.params.get("p_glob", 0.0))
+        line_reset = bool(self.params.get("line_reset", False))
+
+        model = self._train(ctx)
+        sec_trans = model["sec_trans"]
+        glob_trans = model["glob_trans"]
+        sec_n = model["sec_n"]
+        slopes = model["sec_slopes"]
+        S = len(sec_trans)
+
+        vocab = Counter(w for line in ctx.fit_lines for w in line)
+        words = list(vocab.keys())
+        weights = [max(vocab[w], 0.02) ** w_temp for w in words]
+        rare_words = [w for w in words if vocab[w] == 1]
+        rng.shuffle(rare_words)
+        rare_by_start: dict[str, list[str]] = defaultdict(list)
+        for rw in rare_words:
+            rgs = glyphs_of(rw)
+            if rgs:
+                rare_by_start[rgs[0]].append(rw)
+        phrases: list[list[str]] = []
+        ph_w: list[float] = []
+        ph_seen: dict[tuple, int] = {}
+        for line in ctx.fit_lines:
+            for i in range(len(line) - 1):
+                for L in (2, 3, 4):
+                    if i + L > len(line):
+                        continue
+                    tpl = tuple(line[i:i + L])
+                    ph_seen[tpl] = ph_seen.get(tpl, 0) + 1
+        for tpl, c in ph_seen.items():
+            if c >= 2 and all(glyphs_of(x) for x in tpl):
+                phrases.append(list(tpl))
+                # len_pull на фразах: предпочтение более длинных фраз —
+                # согласует wlen с zipf-требованиями при высоком pp
+                ml = sum(len(glyphs_of(x)) for x in tpl) / len(tpl)
+                ph_w.append(float(c) * max(0.05, 1.0 + len_pull * (ml - 4.0) / 4.0))
+
+        # виртуальная позиция: кандидат покрывает span 39000 токенов
+        VIRTUAL_SPAN = 39000
+        fit_tok_total = sum(len(l) for l in ctx.fit_lines) or 1
+        span_scale = VIRTUAL_SPAN / max(1, ctx.n_tokens)
+        share_fit = [n / sum(sec_n) for n in sec_n]
+
+        def sec_weights(t_virt: float) -> list[float]:
+            # H12: композиция = (1−cd)·fit-состав + cd·позиционная
+            # («документ продолжает состав в направлении тренда»: секция
+            # x·S доминирует); cd=comp_drift, 0 — чистый fit-состав.
+            x = t_virt / fit_tok_total
+            pos = min(S - 1, int(x * S))
+            ws = [(1.0 - comp_drift) * share_fit[s] + comp_drift * (1.0 if s == pos else 0.0)
+                  for s in range(S)]
+            tot = sum(ws) or 1.0
+            return [w / tot for w in ws]
+
+        out: list[str] = []
+        tail: tuple[str, ...] = ()
+        prev: str | None = None
+        gtok = 0
+        line_pos = 0
+        line_len = max(1, rng.choice(ctx.line_lengths) if ctx.line_lengths else 12)
+        cur_sec = min(S - 1, max(0, int(gtok * span_scale / fit_tok_total * S)))
+        budget = ctx.n_tokens
+        guard = 0
+        while len(out) < budget and guard < budget * 4:
+            guard += 1
+            if line_reset and prev is None:
+                tail = ()
+            w: str | None = None
+            if phrases and rng.random() < p_phrase:
+                ph = rng.choices(phrases, weights=ph_w)[0]
+                for pw in ph:
+                    if len(out) >= budget:
+                        break
+                    # rep_avoid внутри фраз: пропуск слова, совпадающего
+                    # с предыдущим токеном выхода
+                    if pw == prev and rng.random() < rep_avoid:
+                        continue
+                    out.append(pw)
+                    prev = pw
+                    gtok += 1
+                    gs2 = glyphs_of(pw)
+                    line_pos += 1
+                    tl2 = int(self.params.get("tail_len", 2))
+                    tail = tuple(gs2[-tl2:]) if tl2 > 0 else ()
+                continue
+            if prev is not None and rng.random() < self.params.get("p_repeat", 0.0):
+                w = prev
+            elif rare_words and rng.random() < p_rare:
+                # грамматичный нонс (v4): старт-глиф подчиняется P(начало|tail)
+                # ТЕКУЩЕЙ СЕКЦИИ
+                bucket = sec_trans[cur_sec].get(tail) if tail else None
+                sp: dict[str, float] = {}
+                if bucket:
+                    bsum = sum(bucket.values()) or 1
+                    agg: Counter = Counter()
+                    for wd, c in bucket.items():
+                        rgs = glyphs_of(wd)
+                        if rgs:
+                            agg[rgs[0]] += c
+                    sp = {g: c / bsum for g, c in agg.items()}
+                if not sp:
+                    gs_all = Counter()
+                    for w2 in words:
+                        rgs = glyphs_of(w2)
+                        if rgs:
+                            gs_all[rgs[0]] += vocab[w2]
+                    tsum = sum(gs_all.values()) or 1
+                    sp = {g: c / tsum for g, c in gs_all.items()}
+                gs_list = list(sp)
+                for _ in range(6):
+                    g = rng.choices(gs_list, weights=[sp[x] for x in gs_list])[0]
+                    if rare_by_start.get(g):
+                        w = rare_by_start[g].pop()
+                        break
+                if w is None:
+                    w = rare_words[0] if rare_words else None
+                tail = ()
+            elif rng.random() < p_new:
+                ws_pn = words
+                w_pn = [max(0.05, wt * (1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0))
+                        for x, wt in zip(words, weights)]
+                w = rng.choices(ws_pn, weights=w_pn)[0]
+            else:
+                bucket = sec_trans[cur_sec].get(tail) if tail else None
+                # p_glob (H12): подмес глобального переходника — секционное
+                # смешение сплющивает голову Ципфа, глобальный восстанавливает
+                if p_glob > 0 and rng.random() < p_glob:
+                    bucket = glob_trans.get(tail) if tail else None
+                if bucket:
+                    ws = list(bucket)
+                    bsum3 = sum(bucket.values()) or 1
+                    # len_pull (H12): длина-смещённый вес — прямой честный
+                    # рычаг средней длины слова внутри секций
+                    ws_w = [bucket[x] * (1 + bonus_k * bucket[x] / bsum3)
+                            * max(0.05, 1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
+                            for x in ws]
+                    w = rng.choices(ws, weights=ws_w)[0]
+                else:
+                    w = rng.choices(words, weights=weights)[0]
+            # rep_avoid (H12): язык избегает немедленных повторов
+            # (в MS доля 0.008): с вероятностью rep_avoid выбирается другое слово из того же бакета
+            if w == prev and w is not None and rng.random() < rep_avoid:
+                bucket2 = sec_trans[cur_sec].get(tail) if tail else None
+                if bucket2:
+                    ws2 = [x for x in bucket2 if x != w]
+                    if ws2:
+                        bsum4 = sum(bucket2.values()) or 1
+                        ws_w2 = [bucket2[x] * (1 + bonus_k * bucket2[x] / bsum4)
+                                 * max(0.05, 1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
+                                 for x in ws2]
+                        w = rng.choices(ws2, weights=ws_w2)[0]
+            out.append(w)
+            prev = w
+            gtok += 1
+            gs = glyphs_of(w)
+            line_pos += 1
+            tl = int(self.params.get("tail_len", 2))
+            tail = tuple(gs[-tl:]) if tl > 0 else ()
+            if line_pos >= line_len:
+                line_len = max(1, rng.choice(ctx.line_lengths) if ctx.line_lengths else 12)
+                line_pos = 0
+                if line_reset:
+                    tail = ()
+                # H12: секция строки по составу w_s(t) — тренд долей,
+                # экстраполированный на виртуальную позицию (comp_drift)
+                wts = sec_weights(gtok * span_scale)
+                cur_sec = rng.choices(range(S), weights=wts)[0]
+        return _rechunk_like(out[:budget], ctx)
