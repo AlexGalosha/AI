@@ -154,13 +154,16 @@ class Corpus:
     def fit_hold_lines(self) -> tuple[Lines, Lines]:
         """Строки слов fit/hold половин (для проверки переноса)."""
         fit_pages, hold_pages = set(self.fit_pages), set(self.hold_pages)
-        fit, hold = [], []
+        fit, hold, langs = [], [], []
         for l in self.loci:
             ws = words_of(l.text, "split")
             if not ws:
                 continue
             if l.page in fit_pages:
                 fit.append(ws)
+                langs.append(l.currier or "?")
             elif l.page in hold_pages:
                 hold.append(ws)
+                langs.append(l.currier or "?")
+        self.line_langs = langs
         return fit, hold

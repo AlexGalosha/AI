@@ -65,6 +65,7 @@ class Scheduler:
             seed=cfg.seed,
             fit_lines=fit_lines,
             hold_lines=hold_lines,
+            line_langs=getattr(self.corpus, "line_langs", None),
             glyph_fn=self.corpus.lines,  # не используется напрямую; см. hyp.glyph_fn()
             raw_dir=cfg.raw_dir,
             external_dir=cfg.external_dir,

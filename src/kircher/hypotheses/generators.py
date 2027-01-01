@@ -1320,8 +1320,40 @@ class SectionAdapter(LexicalAdapter):
                 marker_z[s] = zs
         top_markers = sorted(marker_z.items(), key=lambda kv: -max(abs(z) for z in kv[1]))[:8]
         marker_z = dict(top_markers)
+        # H20: диалектная таблица P(суффикс|диалект) из $L-лейблов строк fit;
+        # тренд B-доли по секциям (виртуальная позиция продолжает его)
+        dialect_rate: dict[str, tuple[float, float]] = {}
+        b_shares: list[float] = [0.0] * S
+        langs = list(getattr(ctx, "line_langs", None) or [])
+        if langs and len(langs) >= len(ctx.fit_lines):
+            fit_langs = langs[: len(ctx.fit_lines)]
+            dia_tok = {"A": 0, "B": 0}
+            dia_suf = {"A": Counter(), "B": Counter()}
+            for line, lg in zip(ctx.fit_lines, fit_langs):
+                if lg not in ("A", "B"):
+                    continue
+                for w in line:
+                    gs = glyphs_of(w)
+                    if gs and len(gs) >= 2:
+                        dia_tok[lg] += 1
+                        dia_suf[lg]["".join(gs[-2:])] += 1
+            tot_mix = dia_tok["A"] + dia_tok["B"] or 1
+            for s, cG in glob_suf.items():
+                if cG < 20:
+                    continue
+                ra = dia_suf["A"].get(s, 0) / max(1, dia_tok["A"])
+                rb = dia_suf["B"].get(s, 0) / max(1, dia_tok["B"])
+                mix = (dia_tok["A"] * ra + dia_tok["B"] * rb) / tot_mix
+                if max(ra, rb) / max(1e-6, min(ra, rb)) >= 2.0:
+                    dialect_rate[s] = (ra, rb, mix)
+            for k in range(S):
+                chunk = ctx.fit_lines[k * seg:(k + 1) * seg if k < S - 1 else None]
+                lg_k = fit_langs[k * seg:(k + 1) * seg if k < S - 1 else None]
+                tk = sum(len(l) for l in chunk)
+                b_shares[k] = (sum(len(l) for l, g in zip(chunk, lg_k) if g == "B") / tk) if tk else 0.0
         return {"sec_trans": sec_trans, "sec_n": sec_n, "sec_slopes": slopes,
-                "glob_trans": dict(glob_trans), "marker_z": marker_z}
+                "glob_trans": dict(glob_trans), "marker_z": marker_z,
+                "dialect_rate": dialect_rate, "b_shares": b_shares}
 
     def generate(self, ctx: GenContext) -> Lines:
         rng = random.Random(ctx.seed)
@@ -1349,6 +1381,33 @@ class SectionAdapter(LexicalAdapter):
         sec_trans = model["sec_trans"]
         glob_trans = model["glob_trans"]
         marker_z = model["marker_z"]
+        dialect_rate = model.get("dialect_rate", {})
+        b_shares = model.get("b_shares", [])
+
+        def dialect_mult(w: str, dialect: str) -> float:
+            """H20: множитель веса лексемы по согласию суффикса с диалектом."""
+            if not dialect_rate:
+                return 1.0
+            gs = glyphs_of(w)
+            if not gs or len(gs) < 2:
+                return 1.0
+            entry = dialect_rate.get("".join(gs[-2:]))
+            if not entry:
+                return 1.0
+            ra, rb, mix = entry
+            m = (rb if dialect == "B" else ra) / max(1e-9, mix)
+            m = min(30.0, max(0.02, m)) ** min(1.5, max(0.0, dialect_gain))
+            return min(30.0, max(0.02, m))
+
+        def cur_dialect() -> str:
+            if not b_shares:
+                return "A"
+            x = gtok * span_scale / fit_tok_total * S
+            k0 = max(0, min(len(b_shares) - 1, int(x)))
+            k1 = min(len(b_shares) - 1, k0 + 1)
+            f = min(1.0, x - k0)
+            b = b_shares[k0] + (b_shares[k1] - b_shares[k0]) * f
+            return "B" if rng.random() < min(1.0, max(0.0, b)) else "A"
         sec_n = model["sec_n"]
         slopes = model["sec_slopes"]
         S = len(sec_trans)
@@ -1468,26 +1527,32 @@ class SectionAdapter(LexicalAdapter):
                         break
                 if w is None:
                     w = rare_words[0] if rare_words else None
-                # H19: диалектный фильтр — маркерные классы секции
-                for _ in range(3):
-                    if w is None or dialect_gain <= 0:
-                        break
-                    zz = suf_z(w, cur_sec)
-                    if math.exp(dialect_gain * zz) >= 1.0 or rng.random() < math.exp(dialect_gain * zz):
-                        break
-                    w = None
-                    sp2 = sp
-                    for _ in range(6):
-                        g = rng.choices(gs_list, weights=[sp2[x] for x in gs_list])[0]
-                        if rare_by_start.get(g):
-                            w = rare_by_start[g].pop()
+                # H20: диалектный фильтр редких — accept/reject по согласию
+                if w is not None and dialect_rate and dialect_gain > 0:
+                    for _ in range(3):
+                        if rng.random() < min(1.0, dialect_mult(w, cur_dialect())):
                             break
+                        w = None
+                        for _ in range(6):
+                            g = rng.choices(gs_list, weights=[sp[x] for x in gs_list])[0]
+                            if rare_by_start.get(g):
+                                w = rare_by_start[g].pop()
+                                break
+                        if w is None:
+                            w = rare_words[0] if rare_words else None
                 tail = ()
             elif rng.random() < p_new:
-                w_pn = [max(0.05, wt * (1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
-                             * math.exp(dialect_gain * suf_z(x, cur_sec)))
-                        for x, wt in zip(words, weights)]
-                w = rng.choices(words, weights=w_pn)[0]
+                if dialect_rate and dialect_gain > 0:
+                    dia = cur_dialect()
+                    w_pn = [max(0.02, wt * (1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
+                                * dialect_mult(x, dia))
+                            for x, wt in zip(words, weights)]
+                    w = rng.choices(words, weights=w_pn)[0]
+                else:
+                    w_pn = [max(0.05, wt * (1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
+                                * math.exp(dialect_gain * suf_z(x, cur_sec)))
+                            for x, wt in zip(words, weights)]
+                    w = rng.choices(words, weights=w_pn)[0]
             else:
                 # v8: детерминистическая интерполяция секций по позиции
                 bucket = mixed_bucket(gtok * span_scale, tail) if tail else None
@@ -1501,9 +1566,11 @@ class SectionAdapter(LexicalAdapter):
                     # v9 (H12): адресный усилитель стыка — q-старт после
                     # y-концовки (явление из fit, сила = параметр)
                     y_end = bool(tail) and tail[-1] == "y"
+                    dia = cur_dialect() if (dialect_rate and dialect_gain > 0) else None
                     ws_w = [bucket[x] * (1 + bonus_k * bucket[x] / bsum3)
                             * max(0.05, 1.0 + len_pull * (len(glyphs_of(x)) - 4) / 4.0)
                             * max(0.05, q_boost if (y_end and glyphs_of(x)[:1] == ["q"]) else 1.0)
+                            * (dialect_mult(x, dia) if dia else 1.0)
                             for x in ws]
                     w = rng.choices(ws, weights=ws_w)[0]
                 else:
