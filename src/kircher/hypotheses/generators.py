@@ -1378,10 +1378,27 @@ class SectionAdapter(LexicalAdapter):
                     tot_k = sec_g_tok[k] or 1
                     sec_share.append({g: c / tot_k for g, c in sec_g[k].items()})
                 genre_layer = {"names": sorted(g_tok), "sec_share": sec_share, "lists": g_lists}
+        # H24: совместные ячейки (жанр, диалект) по секциям fit —
+        # сэмпл строки = (жанр, диалект) из состава секции
+        joint_cells: list = []
+        langs_h24 = list(getattr(ctx, "line_langs", None) or [])
+        if (genre_layer and genres_all and langs_h24
+                and len(langs_h24) >= len(ctx.fit_lines)
+                and len(genres_all) >= len(ctx.fit_lines)):
+            sec_jc = [Counter() for _ in range(S)]
+            for si, (line, gg, lg) in enumerate(zip(
+                    ctx.fit_lines, genres_all[: len(ctx.fit_lines)],
+                    langs_h24[: len(ctx.fit_lines)])):
+                if gg and gg != "?" and lg in ("A", "B"):
+                    k = min(S - 1, si // seg)
+                    sec_jc[k][(gg, lg)] += len(line)
+            for k in range(S):
+                tot_k = sum(sec_jc[k].values()) or 1
+                joint_cells.append({cd: c / tot_k for cd, c in sec_jc[k].items()})
         return {"sec_trans": sec_trans, "sec_n": sec_n, "sec_slopes": slopes,
                 "glob_trans": dict(glob_trans), "marker_z": marker_z,
                 "dialect_rate": dialect_rate, "b_shares": b_shares,
-                "genre_layer": genre_layer}
+                "genre_layer": genre_layer, "joint_cells": joint_cells}
 
     def generate(self, ctx: GenContext) -> Lines:
         rng = random.Random(ctx.seed)
@@ -1415,6 +1432,8 @@ class SectionAdapter(LexicalAdapter):
         genre_names: list[str] = genre_layer.get("names", [])
         genre_lists: dict = genre_layer.get("lists", {})
         genre_sec: list = genre_layer.get("sec_share", [])
+        joint_cells = model.get("joint_cells") or []
+        cur_dia_line: str | None = None
         p_topic = float(self.params.get("p_topic", 0.0))
         track_genres = bool(genre_names) and p_topic > 0
         out_genres: list[str] = []
@@ -1435,6 +1454,8 @@ class SectionAdapter(LexicalAdapter):
             return min(30.0, max(0.02, m))
 
         def cur_dialect() -> str:
+            if cur_dia_line is not None:
+                return cur_dia_line
             if not b_shares:
                 return "A"
             x = gtok * span_scale / fit_tok_total * S
@@ -1507,7 +1528,13 @@ class SectionAdapter(LexicalAdapter):
         line_pos = 0
         line_len = max(1, rng.choice(ctx.line_lengths) if ctx.line_lengths else 12)
         cur_sec = min(S - 1, max(0, int(gtok * span_scale / fit_tok_total * S)))
-        if track_genres:
+        if track_genres and joint_cells:
+            _k0 = min(len(joint_cells) - 1, int(gtok * span_scale / fit_tok_total * S))
+            _cds0 = list(joint_cells[_k0])
+            if _cds0:
+                cur_topic, cur_dia_line = rng.choices(
+                    _cds0, weights=[joint_cells[_k0][cd] for cd in _cds0])[0]
+        elif track_genres:
             _k0 = min(len(genre_sec) - 1, int(gtok * span_scale / fit_tok_total * S))
             _ws0 = [genre_sec[_k0].get(g, 0.0) for g in genre_names]
             if sum(_ws0) > 0:
@@ -1652,8 +1679,14 @@ class SectionAdapter(LexicalAdapter):
                 # экстраполированный на виртуальную позицию (comp_drift)
                 wts = sec_weights(gtok * span_scale)
                 cur_sec = rng.choices(range(S), weights=wts)[0]
-                # H21: жанр секции — сэмпл из жанрового состава секции fit
-                if track_genres:
+                # H24: совместная ячейка (жанр, диалект) секции; иначе жанр
+                if track_genres and joint_cells:
+                    _k = min(len(joint_cells) - 1, int(gtok * span_scale / fit_tok_total * S))
+                    _cds = list(joint_cells[_k])
+                    if _cds:
+                        cur_topic, cur_dia_line = rng.choices(
+                            _cds, weights=[joint_cells[_k][cd] for cd in _cds])[0]
+                elif track_genres:
                     _k = min(len(genre_sec) - 1, int(gtok * span_scale / fit_tok_total * S))
                     _ws = [genre_sec[_k].get(g, 0.0) for g in genre_names]
                     if sum(_ws) > 0:
