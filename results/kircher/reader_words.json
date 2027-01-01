@@ -1,0 +1,38 @@
+{
+  "registration": "docs/HYPOTHESES.md H7 (до запуска)",
+  "lexicon": {
+    "types": 20808,
+    "min_freq": 2,
+    "min_len": 4,
+    "train_tokens": 328575
+  },
+  "positive_controls": {
+    "poggio_Facetiae.txt": {
+      "decoded_match": 0.6862,
+      "plaintext_match": 0.7039
+    },
+    "De_monarchia.txt": {
+      "decoded_match": 0.7761,
+      "plaintext_match": 0.7894
+    }
+  },
+  "negative_band": {
+    "seeds": [
+      0.0168,
+      0.0253,
+      0.0266
+    ],
+    "mean": 0.0229,
+    "sd": 0.0053
+  },
+  "manuscript": {
+    "hold_words": 21830,
+    "match": 0.0327,
+    "random_map": 0.0
+  },
+  "criteria": {
+    "discriminative": true,
+    "rule": "passed: ms>=0.5*min(pos); rejected: ms<=neg_mean+3sd; иначе inconclusive"
+  },
+  "verdict": "rejected"
+}
