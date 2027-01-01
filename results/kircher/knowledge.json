@@ -457,9 +457,44 @@
           "p_reuse": 0.629913,
           "p_copy": 0.155728,
           "length_adjust": 0.743226
+        },
+        {
+          "p_reuse": 0.95,
+          "p_copy": 0.0,
+          "length_adjust": 0.0
+        },
+        {
+          "p_reuse": 0.459938,
+          "p_copy": 0.159434,
+          "length_adjust": 0.023551
+        },
+        {
+          "p_reuse": 0.683446,
+          "p_copy": 0.184295,
+          "length_adjust": 0.147022
+        },
+        {
+          "p_reuse": 0.622017,
+          "p_copy": 0.286283,
+          "length_adjust": 0.713574
+        },
+        {
+          "p_reuse": 0.901517,
+          "p_copy": 0.290647,
+          "length_adjust": 0.160648
+        },
+        {
+          "p_reuse": 0.414387,
+          "p_copy": 0.0,
+          "length_adjust": 0.217818
+        },
+        {
+          "p_reuse": 0.33658,
+          "p_copy": 0.033317,
+          "length_adjust": 0.898119
         }
       ],
-      "generation": 461,
+      "generation": 524,
       "evidence": "движок: 4 отказов в реестре (ids см. ledger.jsonl)",
       "source": "автоисключение движка"
     },
@@ -1343,9 +1378,105 @@
           "p2": 0.840417,
           "coupling": 0.046286,
           "n_homophones": 126.376549
+        },
+        {
+          "source": "it",
+          "p2": 0.252995,
+          "coupling": 0.720835,
+          "n_homophones": 59.731892
+        },
+        {
+          "source": "la",
+          "p2": 0.221298,
+          "coupling": 0.152598,
+          "n_homophones": 74.622476
+        },
+        {
+          "source": "la",
+          "p2": 0.485534,
+          "coupling": 0.002698,
+          "n_homophones": 30
+        },
+        {
+          "source": "la",
+          "p2": 0.601447,
+          "coupling": 0.156822,
+          "n_homophones": 131.945871
+        },
+        {
+          "source": "la",
+          "p2": 0.201927,
+          "coupling": 0.734421,
+          "n_homophones": 52.959049
+        },
+        {
+          "source": "la",
+          "p2": 0.423318,
+          "coupling": 0.188532,
+          "n_homophones": 35.454973
+        },
+        {
+          "source": "it",
+          "p2": 0.405846,
+          "coupling": 0.588691,
+          "n_homophones": 160
+        },
+        {
+          "source": "la",
+          "p2": 0.631197,
+          "coupling": 0.896773,
+          "n_homophones": 55.751251
+        },
+        {
+          "source": "la",
+          "p2": 0.538196,
+          "coupling": 0.693223,
+          "n_homophones": 63.161913
+        },
+        {
+          "source": "la",
+          "p2": 0.266162,
+          "coupling": 0.157812,
+          "n_homophones": 115.735113
+        },
+        {
+          "source": "la",
+          "p2": 0.476205,
+          "coupling": 0.855533,
+          "n_homophones": 128.615849
+        },
+        {
+          "source": "it",
+          "p2": 0.281187,
+          "coupling": 0.546499,
+          "n_homophones": 107.302845
+        },
+        {
+          "source": "la",
+          "p2": 0.363737,
+          "coupling": 0.881273,
+          "n_homophones": 112.596073
+        },
+        {
+          "source": "la",
+          "p2": 0.209271,
+          "coupling": 0.097754,
+          "n_homophones": 134.436426
+        },
+        {
+          "source": "la",
+          "p2": 0.60014,
+          "coupling": 0.470736,
+          "n_homophones": 149.682924
+        },
+        {
+          "source": "la",
+          "p2": 0.583389,
+          "coupling": 0.242635,
+          "n_homophones": 76.655706
         }
       ],
-      "generation": 461,
+      "generation": 525,
       "evidence": "движок: 12 отказов в реестре (ids см. ledger.jsonl)",
       "source": "автоисключение движка"
     },
@@ -3858,9 +3989,107 @@
           "space_temp": 1.302054,
           "p_vocab": 0.0,
           "p_repeat": 0.0
+        },
+        {
+          "k": 3,
+          "min_len": 2.345152,
+          "space_temp": 1.310456,
+          "p_vocab": 0.0,
+          "p_repeat": 0.016272
+        },
+        {
+          "k": 2,
+          "min_len": 4.303075,
+          "space_temp": 2.488598,
+          "p_vocab": 0.452374,
+          "p_repeat": 0.057824
+        },
+        {
+          "k": 3,
+          "min_len": 5.335337,
+          "space_temp": 0.435261,
+          "p_vocab": 0.582205,
+          "p_repeat": 0.04846
+        },
+        {
+          "k": 2,
+          "min_len": 5.569724,
+          "space_temp": 1.332858,
+          "p_vocab": 0.190007,
+          "p_repeat": 0.059631
+        },
+        {
+          "k": 2,
+          "min_len": 2.185762,
+          "space_temp": 2.043811,
+          "p_vocab": 0.312726,
+          "p_repeat": 0.026863
+        },
+        {
+          "k": 3,
+          "min_len": 2.869613,
+          "space_temp": 2.241405,
+          "p_vocab": 0.291568,
+          "p_repeat": 0.004976
+        },
+        {
+          "k": 2,
+          "min_len": 3.580931,
+          "space_temp": 1.108786,
+          "p_vocab": 0.591503,
+          "p_repeat": 0.032432
+        },
+        {
+          "k": 3,
+          "min_len": 5.907229,
+          "space_temp": 0.565445,
+          "p_vocab": 0.560094,
+          "p_repeat": 0.023717
+        },
+        {
+          "k": 2,
+          "min_len": 2.571959,
+          "space_temp": 0.66271,
+          "p_vocab": 0.489996,
+          "p_repeat": 0.041828
+        },
+        {
+          "k": 3,
+          "min_len": 2.609268,
+          "space_temp": 1.311294,
+          "p_vocab": 0.216086,
+          "p_repeat": 0.003521
+        },
+        {
+          "k": 3,
+          "min_len": 2.380773,
+          "space_temp": 0.75986,
+          "p_vocab": 0.4479,
+          "p_repeat": 0.047893
+        },
+        {
+          "k": 3,
+          "min_len": 5.963245,
+          "space_temp": 0.976351,
+          "p_vocab": 0.15638,
+          "p_repeat": 0.001348
+        },
+        {
+          "k": 3,
+          "min_len": 2.818848,
+          "space_temp": 2.272216,
+          "p_vocab": 0.067952,
+          "p_repeat": 0.036539
+        },
+        {
+          "k": 2,
+          "min_len": 5.722836,
+          "space_temp": 0.769275,
+          "p_vocab": 0.516614,
+          "p_repeat": 0.05852
         }
       ],
-      "generation": 461,
+      "generation": 522,
       "evidence": "движок: 3 отказов в реестре (ids см. ledger.jsonl)",
       "source": "автоисключение движка"
     },
@@ -4128,9 +4357,89 @@
           "k": 2,
           "gain": 0.033982,
           "n_sim": 196.514643
+        },
+        {
+          "k": 3,
+          "gain": 1.0,
+          "n_sim": 400.068124
+        },
+        {
+          "k": 2,
+          "gain": 0.183811,
+          "n_sim": 748.29923
+        },
+        {
+          "k": 2,
+          "gain": 0.243927,
+          "n_sim": 327.771545
+        },
+        {
+          "k": 3,
+          "gain": 0.54262,
+          "n_sim": 692.116963
+        },
+        {
+          "k": 2,
+          "gain": 0.378696,
+          "n_sim": 365.900386
+        },
+        {
+          "k": 3,
+          "gain": 0.099993,
+          "n_sim": 174.858801
+        },
+        {
+          "k": 3,
+          "gain": 0.36098,
+          "n_sim": 194.788601
+        },
+        {
+          "k": 2,
+          "gain": 0.641008,
+          "n_sim": 287.353467
+        },
+        {
+          "k": 2,
+          "gain": 0.406615,
+          "n_sim": 511.626607
+        },
+        {
+          "k": 3,
+          "gain": 0.723069,
+          "n_sim": 308.315884
+        },
+        {
+          "k": 2,
+          "gain": 0.054414,
+          "n_sim": 159.084615
+        },
+        {
+          "k": 3,
+          "gain": 0.0,
+          "n_sim": 196.570461
+        },
+        {
+          "k": 3,
+          "gain": 0.990044,
+          "n_sim": 143.870672
+        },
+        {
+          "k": 2,
+          "gain": 0.0,
+          "n_sim": 247.491512
+        },
+        {
+          "k": 3,
+          "gain": 0.220817,
+          "n_sim": 374.966762
+        },
+        {
+          "k": 2,
+          "gain": 0.25293,
+          "n_sim": 498.725246
         }
       ],
-      "generation": 461,
+      "generation": 525,
       "evidence": "движок: 3 отказов в реестре (ids см. ledger.jsonl)",
       "source": "автоисключение движка"
     },
@@ -5226,6 +5535,526 @@
           "p_new_form": 0.7,
           "reuse_exp": 0.0,
           "n_initial": 44.875057
+        },
+        {
+          "source": "la",
+          "p2": 0.368343,
+          "coupling": 0.0,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.0,
+          "n_initial": 75.069507
+        },
+        {
+          "source": "it",
+          "p2": 0.2,
+          "coupling": 0.451337,
+          "p_new_form": 0.08524,
+          "reuse_exp": 0.271108,
+          "n_initial": 43.424679
+        },
+        {
+          "source": "it",
+          "p2": 0.266637,
+          "coupling": 0.057974,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.0,
+          "n_initial": 75.113948
+        },
+        {
+          "source": "it",
+          "p2": 0.332576,
+          "coupling": 0.0,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.0,
+          "n_initial": 66.772949
+        },
+        {
+          "source": "it",
+          "p2": 0.599699,
+          "coupling": 0.0,
+          "p_new_form": 0.127166,
+          "reuse_exp": 1.489209,
+          "n_initial": 50.613473
+        },
+        {
+          "source": "it",
+          "p2": 0.541021,
+          "coupling": 0.38198,
+          "p_new_form": 0.308627,
+          "reuse_exp": 2.030934,
+          "n_initial": 44.158532
+        },
+        {
+          "source": "la",
+          "p2": 0.417839,
+          "coupling": 0.014349,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.324643,
+          "n_initial": 60.659573
+        },
+        {
+          "source": "it",
+          "p2": 0.377471,
+          "coupling": 0.468732,
+          "p_new_form": 0.617994,
+          "reuse_exp": 0.872196,
+          "n_initial": 28.603455
+        },
+        {
+          "source": "it",
+          "p2": 0.481664,
+          "coupling": 0.0,
+          "p_new_form": 0.600376,
+          "reuse_exp": 0.0,
+          "n_initial": 52.309824
+        },
+        {
+          "source": "la",
+          "p2": 0.625873,
+          "coupling": 0.388833,
+          "p_new_form": 0.673246,
+          "reuse_exp": 1.209698,
+          "n_initial": 65.786004
+        },
+        {
+          "source": "la",
+          "p2": 0.561402,
+          "coupling": 0.0,
+          "p_new_form": 0.656525,
+          "reuse_exp": 0.542221,
+          "n_initial": 35.625323
+        },
+        {
+          "source": "la",
+          "p2": 0.376967,
+          "coupling": 0.0,
+          "p_new_form": 0.570709,
+          "reuse_exp": 0.958988,
+          "n_initial": 60.965905
+        },
+        {
+          "source": "la",
+          "p2": 0.520724,
+          "coupling": 0.0,
+          "p_new_form": 0.462078,
+          "reuse_exp": 1.289569,
+          "n_initial": 44.834514
+        },
+        {
+          "source": "la",
+          "p2": 0.751593,
+          "coupling": 0.311258,
+          "p_new_form": 0.169314,
+          "reuse_exp": 0.937164,
+          "n_initial": 69.760241
+        },
+        {
+          "source": "la",
+          "p2": 0.478821,
+          "coupling": 0.0,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.0,
+          "n_initial": 44.357149
+        },
+        {
+          "source": "la",
+          "p2": 0.35224,
+          "coupling": 0.70946,
+          "p_new_form": 0.28456,
+          "reuse_exp": 2.079976,
+          "n_initial": 91.373214
+        },
+        {
+          "source": "it",
+          "p2": 0.249125,
+          "coupling": 0.356442,
+          "p_new_form": 0.050273,
+          "reuse_exp": 1.892466,
+          "n_initial": 99.576714
+        },
+        {
+          "source": "it",
+          "p2": 0.237274,
+          "coupling": 0.0,
+          "p_new_form": 0.166093,
+          "reuse_exp": 0.0,
+          "n_initial": 10
+        },
+        {
+          "source": "it",
+          "p2": 0.769643,
+          "coupling": 0.0,
+          "p_new_form": 0.653462,
+          "reuse_exp": 0.0,
+          "n_initial": 13.500038
+        },
+        {
+          "source": "la",
+          "p2": 0.828479,
+          "coupling": 0.28049,
+          "p_new_form": 0.318051,
+          "reuse_exp": 1.399489,
+          "n_initial": 91.772688
+        },
+        {
+          "source": "la",
+          "p2": 0.259664,
+          "coupling": 0.0,
+          "p_new_form": 0.581673,
+          "reuse_exp": 0.624722,
+          "n_initial": 61.54942
+        },
+        {
+          "source": "la",
+          "p2": 0.381421,
+          "coupling": 0.0,
+          "p_new_form": 0.608281,
+          "reuse_exp": 0.0,
+          "n_initial": 29.286242
+        },
+        {
+          "source": "la",
+          "p2": 0.490909,
+          "coupling": 0.218366,
+          "p_new_form": 0.597561,
+          "reuse_exp": 0.0,
+          "n_initial": 30.088775
+        },
+        {
+          "source": "la",
+          "p2": 0.202116,
+          "coupling": 0.415072,
+          "p_new_form": 0.095198,
+          "reuse_exp": 1.408614,
+          "n_initial": 52.168708
+        },
+        {
+          "source": "it",
+          "p2": 0.483032,
+          "coupling": 0.324102,
+          "p_new_form": 0.097361,
+          "reuse_exp": 0.589873,
+          "n_initial": 115.444957
+        },
+        {
+          "source": "la",
+          "p2": 0.657165,
+          "coupling": 0.0,
+          "p_new_form": 0.181942,
+          "reuse_exp": 0.308466,
+          "n_initial": 10.430833
+        },
+        {
+          "source": "la",
+          "p2": 0.580771,
+          "coupling": 0.478198,
+          "p_new_form": 0.093754,
+          "reuse_exp": 0.55947,
+          "n_initial": 78.348141
+        },
+        {
+          "source": "la",
+          "p2": 0.44293,
+          "coupling": 0.128949,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.0,
+          "n_initial": 50.574319
+        },
+        {
+          "source": "it",
+          "p2": 0.2,
+          "coupling": 0.0,
+          "p_new_form": 0.467127,
+          "reuse_exp": 0.0,
+          "n_initial": 40.680203
+        },
+        {
+          "source": "it",
+          "p2": 0.614036,
+          "coupling": 0.498685,
+          "p_new_form": 0.566129,
+          "reuse_exp": 2.075696,
+          "n_initial": 69.480482
+        },
+        {
+          "source": "la",
+          "p2": 0.9,
+          "coupling": 0.0,
+          "p_new_form": 0.182421,
+          "reuse_exp": 0.731908,
+          "n_initial": 12.800818
+        },
+        {
+          "source": "la",
+          "p2": 0.452021,
+          "coupling": 0.077947,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.759022,
+          "n_initial": 53.617334
+        },
+        {
+          "source": "la",
+          "p2": 0.704541,
+          "coupling": 0.578189,
+          "p_new_form": 0.047885,
+          "reuse_exp": 2.078402,
+          "n_initial": 61.39507
+        },
+        {
+          "source": "la",
+          "p2": 0.581475,
+          "coupling": 0.053235,
+          "p_new_form": 0.455858,
+          "reuse_exp": 1.137728,
+          "n_initial": 34.867737
+        },
+        {
+          "source": "it",
+          "p2": 0.453555,
+          "coupling": 0.013466,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.128418,
+          "n_initial": 50.771567
+        },
+        {
+          "source": "it",
+          "p2": 0.806307,
+          "coupling": 0.0,
+          "p_new_form": 0.1302,
+          "reuse_exp": 1.791066,
+          "n_initial": 18.790452
+        },
+        {
+          "source": "la",
+          "p2": 0.502735,
+          "coupling": 0.452314,
+          "p_new_form": 0.309755,
+          "reuse_exp": 2.444609,
+          "n_initial": 110.662321
+        },
+        {
+          "source": "it",
+          "p2": 0.806018,
+          "coupling": 0.14085,
+          "p_new_form": 0.235379,
+          "reuse_exp": 0.0,
+          "n_initial": 24.561337
+        },
+        {
+          "source": "it",
+          "p2": 0.779176,
+          "coupling": 0.0,
+          "p_new_form": 0.333494,
+          "reuse_exp": 0.0,
+          "n_initial": 51.463938
+        },
+        {
+          "source": "la",
+          "p2": 0.514086,
+          "coupling": 0.292513,
+          "p_new_form": 0.253655,
+          "reuse_exp": 0.244854,
+          "n_initial": 33.73143
+        },
+        {
+          "source": "la",
+          "p2": 0.434095,
+          "coupling": 0.0,
+          "p_new_form": 0.62255,
+          "reuse_exp": 0.382104,
+          "n_initial": 51.091037
+        },
+        {
+          "source": "la",
+          "p2": 0.286985,
+          "coupling": 0.026637,
+          "p_new_form": 0.552957,
+          "reuse_exp": 0.0,
+          "n_initial": 51.692177
+        },
+        {
+          "source": "it",
+          "p2": 0.371834,
+          "coupling": 0.0,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.345654,
+          "n_initial": 44.662621
+        },
+        {
+          "source": "la",
+          "p2": 0.680655,
+          "coupling": 0.521942,
+          "p_new_form": 0.450978,
+          "reuse_exp": 1.309446,
+          "n_initial": 29.312508
+        },
+        {
+          "source": "la",
+          "p2": 0.432408,
+          "coupling": 0.197203,
+          "p_new_form": 0.343663,
+          "reuse_exp": 0.372038,
+          "n_initial": 49.222693
+        },
+        {
+          "source": "la",
+          "p2": 0.328688,
+          "coupling": 0.011984,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.0,
+          "n_initial": 63.07263
+        },
+        {
+          "source": "la",
+          "p2": 0.263528,
+          "coupling": 0.0,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.0,
+          "n_initial": 76.857842
+        },
+        {
+          "source": "la",
+          "p2": 0.2,
+          "coupling": 0.025357,
+          "p_new_form": 0.662355,
+          "reuse_exp": 0.0,
+          "n_initial": 50.137818
+        },
+        {
+          "source": "la",
+          "p2": 0.331951,
+          "coupling": 0.0,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.178633,
+          "n_initial": 58.869015
+        },
+        {
+          "source": "la",
+          "p2": 0.873073,
+          "coupling": 0.513902,
+          "p_new_form": 0.08704,
+          "reuse_exp": 2.196046,
+          "n_initial": 30.726954
+        },
+        {
+          "source": "it",
+          "p2": 0.277335,
+          "coupling": 0.0,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.0,
+          "n_initial": 88.732668
+        },
+        {
+          "source": "la",
+          "p2": 0.409851,
+          "coupling": 0.43293,
+          "p_new_form": 0.189547,
+          "reuse_exp": 0.891704,
+          "n_initial": 10
+        },
+        {
+          "source": "it",
+          "p2": 0.529846,
+          "coupling": 0.0,
+          "p_new_form": 0.02,
+          "reuse_exp": 0.0,
+          "n_initial": 27.045151
+        },
+        {
+          "source": "it",
+          "p2": 0.370966,
+          "coupling": 0.673507,
+          "p_new_form": 0.464817,
+          "reuse_exp": 0.550599,
+          "n_initial": 18.407614
+        },
+        {
+          "source": "la",
+          "p2": 0.83157,
+          "coupling": 0.852528,
+          "p_new_form": 0.602855,
+          "reuse_exp": 2.605132,
+          "n_initial": 79.369394
+        },
+        {
+          "source": "it",
+          "p2": 0.406177,
+          "coupling": 0.051531,
+          "p_new_form": 0.669058,
+          "reuse_exp": 0.0,
+          "n_initial": 59.857543
+        },
+        {
+          "source": "la",
+          "p2": 0.366135,
+          "coupling": 0.0,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.507841,
+          "n_initial": 83.041881
+        },
+        {
+          "source": "la",
+          "p2": 0.321439,
+          "coupling": 0.052703,
+          "p_new_form": 0.7,
+          "reuse_exp": 0.610658,
+          "n_initial": 43.543843
+        },
+        {
+          "source": "la",
+          "p2": 0.262757,
+          "coupling": 0.018174,
+          "p_new_form": 0.524905,
+          "reuse_exp": 0.095222,
+          "n_initial": 65.398942
+        },
+        {
+          "source": "it",
+          "p2": 0.578436,
+          "coupling": 0.159567,
+          "p_new_form": 0.39218,
+          "reuse_exp": 0.382514,
+          "n_initial": 111.387427
+        },
+        {
+          "source": "la",
+          "p2": 0.651608,
+          "coupling": 0.150762,
+          "p_new_form": 0.291959,
+          "reuse_exp": 1.031155,
+          "n_initial": 67.185382
+        },
+        {
+          "source": "la",
+          "p2": 0.721476,
+          "coupling": 0.208436,
+          "p_new_form": 0.394211,
+          "reuse_exp": 1.977763,
+          "n_initial": 41.021675
+        },
+        {
+          "source": "la",
+          "p2": 0.50463,
+          "coupling": 0.121504,
+          "p_new_form": 0.053001,
+          "reuse_exp": 0.365834,
+          "n_initial": 59.796555
+        },
+        {
+          "source": "it",
+          "p2": 0.438001,
+          "coupling": 0.101299,
+          "p_new_form": 0.48849,
+          "reuse_exp": 2.09234,
+          "n_initial": 97.431975
+        },
+        {
+          "source": "it",
+          "p2": 0.206181,
+          "coupling": 0.029293,
+          "p_new_form": 0.419191,
+          "reuse_exp": 0.004049,
+          "n_initial": 21.985094
         }
       ],
       "generation": 328,
