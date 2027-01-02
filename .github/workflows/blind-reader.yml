@@ -63,3 +63,13 @@ jobs:
           name: word-context-v1-report
           path: results/word-context-v1/
           if-no-files-found: warn
+
+      - name: Run previous-word within-line permutation probe
+        run: python scripts/run_context_probe_word_line.py --input data/ZL3b-n.txt --output results/word-context-v2 --folds 5 --permutations 500
+      - name: Upload previous-word within-line probe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-context-v2-report
+          path: results/word-context-v2/
+          if-no-files-found: warn
