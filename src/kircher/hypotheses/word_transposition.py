@@ -161,9 +161,12 @@ class LearnedContextWordPermutation:
                 cipher_word = tuple(raw_cipher_word)
                 context = _context(previous_word, previous_line, self.config.include_previous_line)
                 key = (context, len(cipher_word))
-                if key not in self._permutations:
+                if len(cipher_word) <= 1:
+                    permutation = tuple(range(len(cipher_word)))
+                elif key not in self._permutations:
                     raise ValueError(f"Нет обученной перестановки для контекста/длины {key!r}")
-                permutation = self._permutations[key]
+                else:
+                    permutation = self._permutations[key]
                 plain = [""] * len(cipher_word)
                 for cipher_position, plain_position in enumerate(permutation):
                     plain[plain_position] = cipher_word[cipher_position]
