@@ -83,8 +83,12 @@ def predict(counts, key):
     return c.most_common(1)[0][0] if c else None
 
 
-def score(test, base_counts, context_counts, context_key):
-    eligible = [r for r in test if key_base(r) in base_counts]
+def score(test, base_counts, context_counts, context_key, eligible_filter=None):
+    eligible = [
+        r for r in test
+        if key_base(r) in base_counts
+        and (eligible_filter is None or eligible_filter(r))
+    ]
     covered = [r for r in eligible if context_key(r) in context_counts]
     if not covered:
         return {"eligible": len(eligible), "covered": 0, "coverage": 0.0,
@@ -126,21 +130,44 @@ def main():
     base_counts = fit(train, key_base)
     prev_counts = fit(train, key_prev)
     both_counts = fit(train, key_both)
+    train_forms_by_bag = defaultdict(set)
+    for r in train:
+        train_forms_by_bag[r["bag"]].add(r["form"])
+    multiform_bags = {b for b, forms in train_forms_by_bag.items() if len(forms) > 1}
+    multiform_filter = lambda r: r["bag"] in multiform_bags
+
     prev_score = score(holdout, base_counts, prev_counts, key_prev)
     both_score = score(holdout, base_counts, both_counts, key_both)
+    prev_multiform_score = score(
+        holdout, base_counts, prev_counts, key_prev, multiform_filter
+    )
+    both_multiform_score = score(
+        holdout, base_counts, both_counts, key_both, multiform_filter
+    )
 
     rng = random.Random(20270102)
     null_gains = []
     null_coverages = []
+    null_multiform_gains = []
+    null_multiform_coverages = []
     for _ in range(500):
         shuffled_train = shuffle_contexts(train, rng)
         shuffled_holdout = shuffle_contexts(holdout, rng)
         shuffled_counts = fit(shuffled_train, key_prev)
         result = score(shuffled_holdout, base_counts, shuffled_counts, key_prev)
+        result_multi = score(
+            shuffled_holdout, base_counts, shuffled_counts, key_prev, multiform_filter
+        )
         null_gains.append(result["gain"])
         null_coverages.append(result["coverage"])
+        null_multiform_gains.append(result_multi["gain"])
+        null_multiform_coverages.append(result_multi["coverage"])
     null_sorted = sorted(null_gains)
     p = (sum(x >= prev_score["gain"] for x in null_gains) + 1) / (len(null_gains) + 1)
+    multi_sorted = sorted(null_multiform_gains)
+    multi_p = (
+        sum(x >= prev_multiform_score["gain"] for x in null_multiform_gains) + 1
+    ) / (len(null_multiform_gains) + 1)
 
     report = {
         "experiment": "word_order_context_prediction",
@@ -151,6 +178,7 @@ def main():
         "holdout_tokens": len(holdout),
         "target": "ordered glyph sequence, conditional on order-invariant glyph bag",
         "baseline": "glyph bag + current within-line word-position bucket",
+        "training_bag_groups_with_multiple_orderings": len(multiform_bags),
         "previous_word_context": {
             **prev_score,
             "context": "previous word glyph bag",
@@ -164,10 +192,26 @@ def main():
                 "empirical_one_sided_p": p,
             },
         },
+        "previous_word_context_on_multiform_bags_only": {
+            **prev_multiform_score,
+            "within_line_shuffle_null": {
+                "permutations": len(null_multiform_gains),
+                "mean_gain": sum(null_multiform_gains) / len(null_multiform_gains),
+                "q025": multi_sorted[int(0.025 * (len(multi_sorted) - 1))],
+                "median": multi_sorted[len(multi_sorted) // 2],
+                "q975": multi_sorted[int(0.975 * (len(multi_sorted) - 1))],
+                "mean_coverage": sum(null_multiform_coverages) / len(null_multiform_coverages),
+                "empirical_one_sided_p": multi_p,
+            },
+        },
         "previous_word_plus_previous_line_context": {
             **both_score,
             "context": "previous word glyph bag + previous line final-word glyph bag",
             "note": "Previous-line context is represented by its final word's invariant glyph bag, not the full line.",
+        },
+        "previous_word_plus_previous_line_on_multiform_bags_only": {
+            **both_multiform_score,
+            "note": "Same restricted subset: bags with at least two distinct orderings in training.",
         },
         "interpretation": (
             "If context improves held-out prediction of order among words with the same "
