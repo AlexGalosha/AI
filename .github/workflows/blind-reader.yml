@@ -43,3 +43,13 @@ jobs:
           name: blind-reader-v1-report
           path: results/blind-reader-v1/
           if-no-files-found: warn
+
+      - name: Run v3 permutation-null contextual probe
+        run: python scripts/run_context_probe_perm.py --input data/ZL3b-n.txt --output results/context-probe-v3 --folds 5 --permutations 100
+      - name: Upload v3 permutation-null report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: context-probe-v3-report
+          path: results/context-probe-v3/
+          if-no-files-found: warn
