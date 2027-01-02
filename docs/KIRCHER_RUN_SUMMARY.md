@@ -955,3 +955,15 @@ o→r/o→k морфемоподобны; (П2) плотность носите�
   не прямые заимствования MHG.
 - Файлы: results/kircher/h54_substance_identification.md.
   Коммит (текущий).
+
+## H55: keyless/Schwartz - внешний ключ не получен (03.01.2027)
+- Schwartz (2026) = 130 гипотез чтения в 18 языках (ни одна не
+  выжила) - статистика, не таблицы keyless-глоссов; наша
+  морфологическая модель им не тестировалась.
+- voynich.nu: месяцы (mars, aberil, may...) - поздняя латинская
+  рука, не keyless; key-like sequences - маргинальные (Stolfi
+  Note 034), не наш класс 42 типов; labels hapax 80%.
+- f88r labels o-начальные (otorchety, osal, orald) - согласуется
+  с H49, но это labels, не keyless.
+- Keyless остаётся закрытым идентификаторным слоем (H42-H44).
+- Файлы: results/kircher/h55_keyless_schwartz.md. Коммит (текущий).
