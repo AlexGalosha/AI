@@ -53,3 +53,5 @@ jobs:
         run: python scripts/run_exact_form_word_order_context.py
       - name: Whole-folio global glyph inventory test
         run: python scripts/run_global_glyph_inventory.py
+      - name: Held-out global context positional permutation test
+        run: python scripts/run_global_context_position_permutation.py
