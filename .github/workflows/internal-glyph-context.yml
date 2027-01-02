@@ -1,0 +1,29 @@
+name: internal-glyph-context-probe
+on:
+  push:
+    branches: [experiment/blind-reader-v1]
+    paths:
+      - "src/kircher/internal_glyph_context.py"
+      - "scripts/run_internal_glyph_context.py"
+      - "tests/test_internal_glyph_context.py"
+      - ".github/workflows/internal-glyph-context.yml"
+      - "data/ZL3b-n.txt"
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev]"
+      - run: pytest -q tests/test_internal_glyph_context.py
+      - name: Run held-out internal glyph probe
+        run: python scripts/run_internal_glyph_context.py --input data/ZL3b-n.txt --output results/internal-glyph-context-v1 --folds 5 --permutations 100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: internal-glyph-context-v1-report
+          path: results/internal-glyph-context-v1/
+          if-no-files-found: warn
