@@ -1,0 +1,193 @@
+{
+ "cfg": {
+  "C": 100,
+  "rho": 0.034,
+  "drift": 0.15
+ },
+ "p1": 8,
+ "p2_full": 0,
+ "per_window": {
+  "mean_word_glyphs": 8,
+  "junction_obe": 2,
+  "mattr_500": 8,
+  "hapax_share_of_types": 0
+ },
+ "rows": [
+  [
+   0,
+   0.981,
+   {
+    "mean_word_glyphs": [
+     4.707,
+     true
+    ],
+    "junction_obe": [
+     1.595,
+     true
+    ],
+    "mattr_500": [
+     0.685,
+     true
+    ],
+    "hapax_share_of_types": [
+     0.477,
+     false
+    ]
+   }
+  ],
+  [
+   1,
+   0.979,
+   {
+    "mean_word_glyphs": [
+     4.723,
+     true
+    ],
+    "junction_obe": [
+     1.574,
+     false
+    ],
+    "mattr_500": [
+     0.685,
+     true
+    ],
+    "hapax_share_of_types": [
+     0.48,
+     false
+    ]
+   }
+  ],
+  [
+   2,
+   0.977,
+   {
+    "mean_word_glyphs": [
+     4.726,
+     true
+    ],
+    "junction_obe": [
+     1.576,
+     false
+    ],
+    "mattr_500": [
+     0.688,
+     true
+    ],
+    "hapax_share_of_types": [
+     0.479,
+     false
+    ]
+   }
+  ],
+  [
+   3,
+   0.979,
+   {
+    "mean_word_glyphs": [
+     4.722,
+     true
+    ],
+    "junction_obe": [
+     1.562,
+     false
+    ],
+    "mattr_500": [
+     0.684,
+     true
+    ],
+    "hapax_share_of_types": [
+     0.476,
+     false
+    ]
+   }
+  ],
+  [
+   4,
+   0.982,
+   {
+    "mean_word_glyphs": [
+     4.716,
+     true
+    ],
+    "junction_obe": [
+     1.553,
+     false
+    ],
+    "mattr_500": [
+     0.681,
+     true
+    ],
+    "hapax_share_of_types": [
+     0.485,
+     false
+    ]
+   }
+  ],
+  [
+   5,
+   0.976,
+   {
+    "mean_word_glyphs": [
+     4.729,
+     true
+    ],
+    "junction_obe": [
+     1.565,
+     false
+    ],
+    "mattr_500": [
+     0.684,
+     true
+    ],
+    "hapax_share_of_types": [
+     0.478,
+     false
+    ]
+   }
+  ],
+  [
+   6,
+   0.976,
+   {
+    "mean_word_glyphs": [
+     4.711,
+     true
+    ],
+    "junction_obe": [
+     1.585,
+     true
+    ],
+    "mattr_500": [
+     0.685,
+     true
+    ],
+    "hapax_share_of_types": [
+     0.474,
+     false
+    ]
+   }
+  ],
+  [
+   7,
+   0.977,
+   {
+    "mean_word_glyphs": [
+     4.72,
+     true
+    ],
+    "junction_obe": [
+     1.57,
+     false
+    ],
+    "mattr_500": [
+     0.682,
+     true
+    ],
+    "hapax_share_of_types": [
+     0.476,
+     false
+    ]
+   }
+  ]
+ ]
+}
