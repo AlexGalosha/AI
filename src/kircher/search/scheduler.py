@@ -189,48 +189,86 @@ class Scheduler:
                 return self._record_unavailable(record, e)
 
         # --- generator-гипотеза: порождение + сигнатурная батарея ---
+        # H25 (n_candidates>1): агрегатная батарея — K кандидатов на
+        # испытание, вердикт по pass-rate (снижает seed-дисперсию
+        # одиночного розыгрыша; правила тестов НЕ меняются)
+        n_cand = max(1, int(hyp.params.get("n_candidates", 1)))
+        per_cand = []
         try:
-            cand_lines = hyp.generate(ctx)
+            for i in range(n_cand):
+                ctx_i = GenContext(**{**self.ctx.__dict__, "seed": seed + i})
+                cand_lines = hyp.generate(ctx_i)
+                n_windows = 2 if self.cfg.volume >= 5000 else 1
+                sigs = [apply_alphabet(signature_of_lines(cand_lines, hyp.glyph_fn()), hyp.alphabet)
+                        for _ in range(n_windows)]
+                sig = mean_signature(sigs)
+                zs = zscores(sig["metrics"], self.targets["full"]["metrics"], self.targets["full"]["spread"])
+                composite = composite_distance(zs, self.weights)
+                results = []
+                for test_id in sorted(tests().keys()):
+                    if test_id == "reader_test":
+                        continue
+                    tt = get_test(test_id)()
+                    try:
+                        res = tt.run(hyp, cand_lines, sig["metrics"], zs, self.targets, ctx_i, self.corpus)
+                    except Exception as e:  # noqa: BLE001 — сбой теста не роняет испытание
+                        res = TestResult(test_id, "inconclusive", note=f"ошибка теста: {e}")
+                    results.append(res)
+                verdicts = [r.verdict for r in results]
+                scopes = [r.scope for r in results if r.verdict == "rejected" and r.scope]
+                if "rejected" in verdicts:
+                    v = "rejected"
+                elif all(vv == "passed" for vv in verdicts) and verdicts:
+                    v = "passed"
+                elif all(vv == "uninformative" for vv in verdicts):
+                    v = "uninformative"
+                else:
+                    v = "inconclusive"
+                per_cand.append({"seed": seed + i, "verdict": v,
+                                 "composite": composite if composite == composite else None,
+                                 "metrics": {k: round(vv, 4) for k, vv in sig["metrics"].items() if vv is not None},
+                                 "z": {k: (round(vv, 2) if vv is not None else None) for k, vv in zs.items()},
+                                 "tests": [r.to_json() for r in results],
+                                 "scopes": scopes})
         except DataUnavailable as e:
             return self._record_unavailable(record, e)
 
-        n_windows = 2 if self.cfg.volume >= 5000 else 1
-        sigs = [apply_alphabet(signature_of_lines(cand_lines, hyp.glyph_fn()), hyp.alphabet)
-                for _ in range(n_windows)]
-        sig = mean_signature(sigs)
-        zs = zscores(sig["metrics"], self.targets["full"]["metrics"], self.targets["full"]["spread"])
-        composite = composite_distance(zs, self.weights)
-        record["metrics"] = {k: round(v, 4) for k, v in sig["metrics"].items() if v is not None}
-        record["z"] = {k: (round(z, 2) if z is not None else None) for k, z in zs.items()}
-        record["composite"] = round(composite, 4) if composite == composite else None
-        record["distance_top"] = distance_breakdown(zs, self.weights)
-
-        results = []
-        for test_id in sorted(tests().keys()):
-            if test_id == "reader_test":
-                continue
-            t = get_test(test_id)()
-            try:
-                res = t.run(hyp, cand_lines, sig["metrics"], zs, self.targets, ctx, self.corpus)
-            except Exception as e:  # noqa: BLE001 — сбой теста не роняет испытание
-                res = TestResult(test_id, "inconclusive", note=f"ошибка теста: {e}")
-            results.append(res)
-
-        verdicts = [r.verdict for r in results]
-        scopes = [r.scope for r in results if r.verdict == "rejected" and r.scope]
-        if "rejected" in verdicts:
-            verdict = "rejected"
-        elif all(v == "passed" for v in verdicts) and verdicts:
-            verdict = "passed"
-        elif all(v == "uninformative" for v in verdicts):
+        comps = [c["composite"] for c in per_cand if c["composite"] is not None]
+        record["composite"] = round(sum(comps) / len(comps), 4) if comps else None
+        mean_m = {}
+        for c in per_cand:
+            for k, vv in c["metrics"].items():
+                mean_m.setdefault(k, []).append(vv)
+        record["metrics"] = {k: round(sum(vv) / len(vv), 4) for k, vv in mean_m.items() if vv}
+        record["z"] = {k: (round(vv, 2) if vv is not None else None) for k, vv in per_cand[0]["z"].items()}
+        record["distance_top"] = distance_breakdown(record["z"], self.weights)
+        record["candidates"] = [{"seed": c["seed"], "verdict": c["verdict"],
+                                 "composite": (round(c["composite"], 4) if c["composite"] is not None else None)}
+                                for c in per_cand]
+        passed_n = sum(1 for c in per_cand if c["verdict"] == "passed")
+        rejected_n = sum(1 for c in per_cand if c["verdict"] == "rejected")
+        uninf_n = sum(1 for c in per_cand if c["verdict"] == "uninformative")
+        if uninf_n == n_cand:
             verdict = "uninformative"
+        elif passed_n / n_cand >= 0.75:
+            verdict = "passed"
+        elif rejected_n / n_cand >= 0.25:
+            verdict = "rejected"
         else:
             verdict = "inconclusive"
-        record["tests"] = [r.to_json() for r in results]
         record["verdict"] = verdict
-        record["scope"] = " | ".join(scopes)
-        record["scopes"] = scopes
-        record["notes"] = "; ".join(f"{r.test_id}: {r.note}" for r in results if r.note)
+        record["pass_rate"] = round(passed_n / n_cand, 2)
+        # представительный кандидат: ближайший к среднему composite
+        if comps:
+            med = sum(comps) / len(comps)
+            rep = min(per_cand, key=lambda c: abs((c["composite"] or med) - med))
+        else:
+            rep = per_cand[0]
+        record["tests"] = rep["tests"]
+        scopes_all = [s for c in per_cand for s in c["scopes"]]
+        record["scope"] = " | ".join(dict.fromkeys(scopes_all))
+        record["scopes"] = list(dict.fromkeys(scopes_all))
+        record["notes"] = f"агрегат K={n_cand}, pass_rate {passed_n / n_cand:.2f}"
         self._record(record)
         return record
 
