@@ -37,3 +37,5 @@ jobs:
         run: python scripts/run_word_transposition_calibration.py
       - name: Whole-folio word glyph-bag invariance probe
         run: python scripts/run_word_bag_invariance.py
+      - name: Held-out contextual word-order prediction probe
+        run: python scripts/run_word_order_context_probe.py
