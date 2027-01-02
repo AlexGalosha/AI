@@ -31,3 +31,5 @@ jobs:
           assert result.mode == "structural"
           print("Writer smoke test passed:", result.text)
           PY
+      - name: Synthetic context-permutation calibration
+        run: python scripts/run_context_permutation_calibration.py --output results/context-permutation-calibration
