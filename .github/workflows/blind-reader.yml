@@ -18,6 +18,15 @@ jobs:
         run: pytest -q
       - name: Run blind corpus experiment
         run: python scripts/run_blind_experiment.py --input data/ZL3b-n.txt --output results/blind-reader-v1
+      - name: Run contextual prediction probe
+        run: python scripts/run_context_probe.py --input data/ZL3b-n.txt --output results/context-probe-v1
+      - name: Upload contextual probe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: context-probe-v1-report
+          path: results/context-probe-v1/
+          if-no-files-found: warn
       - name: Upload blind experiment report
         if: always()
         uses: actions/upload-artifact@v4
