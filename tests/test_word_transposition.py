@@ -34,8 +34,9 @@ def test_known_plaintext_learns_position_permutation_on_holdout():
         ("d", "e", "a", "b", "c"),
         ("e", "a", "b", "c", "d"),
     ]
-    plaintext = [[("seed",)]]
+    plaintext = []
     for word in words:
+        plaintext.append([("seed",)])
         plaintext.append([("prev",), word])
     ciphertext = cipher.encrypt(plaintext)
     learner = LearnedContextWordPermutation().fit(plaintext, ciphertext)
