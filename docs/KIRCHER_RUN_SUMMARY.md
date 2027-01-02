@@ -924,3 +924,14 @@ o→r/o→k морфемоподобны; (П2) плотность носите�
   имперфекты 264, native-прочие 847.
 - Файлы: h51_small_tails_v3.md, translation_draft_all_folios_v3.md.
   Коммит (текущий).
+
+## H52: внешняя верификация ReM 23.1М токенов (03.01.2027)
+- Подключён badw-dh/Mittelhochdeutsch-Korpus (103 текста, cp1252)
+  + unimorph/gmh (739 форм) через codeload.github.com.
+- Аттестации: -ol структуры (olen 409 = масло ôl; stuol 262;
+  chol 48 = holen в ch-орфографии); ch/h чередование; причастия
+  II -an (getan 754) - глагольный класс H51 подтверждён внешне;
+  -ant/-ende 26769.
+- Чтение -ol: две ветки (продукты H49 vs ôl «масло» - оleum coctum).
+- Ресурсы: data/external/ + воспроизводимые загрузчики.
+- Файлы: results/kircher/h52_badw_rem_corpus.md. Коммит (текущий).

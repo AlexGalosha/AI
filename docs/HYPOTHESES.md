@@ -1912,6 +1912,22 @@ ckhy (201), eody (264), am (142), eo (130).
   Числа: results/kircher/h51_small_tails_v3.md; сборка:
   results/kircher/translation_draft_all_folios_v3.md.
 
+### H52. Внешняя верификация: Referenzkorpus MHG 23.1М токенов (03.01.2027)
+
+**Статус H52: аттестации ✅ (5/5), чтение -ol — две ветки.**
+
+- -ol-структуры в MHG: olen 409 (ôl «масло»!), stuol 262, schol 188,
+  chol 48.
+- ch/h чередование MHG: chol=holen/holte «брать» в ch-орфографии —
+  VM ch допускает h-чтение родного слоя.
+- Причастия II на -an: getan 754, gewan 311 — глагольный класс,
+  согласуется с H51 (al/am ρ 0.96).
+- Причастия I/презенс -ant/-ende: 26779 токенов.
+- Чтение -ol: ветка A (продукты, H49) vs ветка B (ôl «масло»:
+  chol = «тёрени-масло», oleum coctum) — разрешение через полный
+  Lexer + контексты.
+  Числа: results/kircher/h52_badw_rem_corpus.md.
+
 **Статус H39 (03.01.2027): П1 погранично (35%), П2 ❌ → открытие
 (ch↔ch), П3 протокол.**
 
