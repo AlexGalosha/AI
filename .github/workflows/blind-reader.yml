@@ -20,6 +20,15 @@ jobs:
         run: python scripts/run_blind_experiment.py --input data/ZL3b-n.txt --output results/blind-reader-v1
       - name: Run contextual prediction probe
         run: python scripts/run_context_probe.py --input data/ZL3b-n.txt --output results/context-probe-v1
+      - name: Run nested five-fold contextual evaluation
+        run: python scripts/run_context_probe_cv.py --input data/ZL3b-n.txt --output results/context-probe-v2 --folds 5 --bootstrap 2000
+      - name: Upload nested contextual evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: context-probe-v2-report
+          path: results/context-probe-v2/
+          if-no-files-found: warn
       - name: Upload contextual probe report
         if: always()
         uses: actions/upload-artifact@v4
