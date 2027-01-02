@@ -61,3 +61,38 @@ def test_hypothesis_writer_uses_only_explicit_mappings():
     writer = HypothesisWriter(lexicon)
     assert writer.render_word("cook", "past") == "qokedy"
     assert writer.render_sequence([("cook", "past")]) == "qokedy"
+
+
+def test_glyph_sequence_writer_generates_glyph_valid_words_deterministically():
+    from kircher.writer import GlyphSequenceWriter
+    writer = GlyphSequenceWriter().fit(training())
+    a = writer.generate_line(n_words=7, seed=23)
+    b = writer.generate_line(n_words=7, seed=23)
+    assert a == b
+    assert len(a.words) == 7
+    from voynich.ivtff import glyphs_of
+    inventory = set(writer.glyph_counts)
+    assert all(set(glyphs_of(word)).issubset(inventory) for word in a.words)
+    assert a.mode == "glyph-sequence"
+    assert writer.manifest()["can_generate_unseen_word_forms"] is True
+
+
+def test_glyph_sequence_writer_rejects_empty_training():
+    from kircher.writer import GlyphSequenceWriter
+    try:
+        GlyphSequenceWriter().fit([])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("empty training data must fail")
+
+
+def test_glyph_sequence_writer_rejects_zero_length():
+    from kircher.writer import GlyphSequenceWriter
+    writer = GlyphSequenceWriter().fit(training())
+    try:
+        writer.generate_word(length=0, seed=1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("zero-length word must fail")
