@@ -107,6 +107,19 @@ def recover(ciphertext: list[str], model: dict[str, dict[str, float]]):
     return best_plain, best_score, best_key, tested
 
 
+def rank_true_plaintext(ciphertext: list[str], model: dict[str, dict[str, float]], true_plain: list[str]) -> dict:
+    """Diagnostic only: compare the hidden truth with every candidate score."""
+    true_score = score_words(true_plain, model)
+    scores = [score_words(decrypt(ciphertext, key), model) for key in all_keys()]
+    better = sum(score > true_score + 1e-12 for score in scores)
+    tied = sum(abs(score - true_score) <= 1e-12 for score in scores)
+    return {
+        "true_plaintext_rank": better + 1,
+        "candidate_scores_tied_with_truth": tied,
+        "true_plaintext_log_score": true_score,
+        "best_minus_true_log_score": max(scores) - true_score,
+    }
+
 def run_seed(seed: int) -> dict:
     source = language_matrix(seed + 1000)
     train_rng = random.Random(seed + 2000)
@@ -122,6 +135,7 @@ def run_seed(seed: int) -> dict:
     }
     ciphertext = encrypt(holdout, key)
     recovered, best_score, _, tested = recover(ciphertext, prior)
+    truth_diagnostic = rank_true_plaintext(ciphertext, prior, holdout)
 
     wrong_prior = fit_bigram(sample_words(random.Random(seed + 9000), 6000, language_matrix(seed + 9000)))
     wrong_recovered, _, _, _ = recover(ciphertext, wrong_prior)
@@ -131,6 +145,7 @@ def run_seed(seed: int) -> dict:
         "holdout_words": len(holdout),
         "positive_prior_exact_word_accuracy": sum(a == b for a, b in zip(holdout, recovered)) / len(holdout),
         "positive_prior_character_accuracy": sum(a == b for x, y in zip(holdout, recovered) for a, b in zip(x, y)) / sum(map(len, holdout)),
+        **truth_diagnostic,
         "wrong_prior_exact_word_accuracy": sum(a == b for a, b in zip(holdout, wrong_recovered)) / len(holdout),
         "plaintext_sample": holdout[:5],
         "recovered_sample": recovered[:5],
