@@ -1,0 +1,187 @@
+{
+ "cfg": [
+  0.01,
+  3.0,
+  0.1
+ ],
+ "p1": 8,
+ "p2": 0,
+ "rows": [
+  [
+   0,
+   0.972,
+   {
+    "mean_word_glyphs": [
+     4.565,
+     true
+    ],
+    "junction_obe": [
+     1.274,
+     false
+    ],
+    "mattr_500": [
+     0.717,
+     false
+    ],
+    "hapax_share_of_types": [
+     0.569,
+     false
+    ]
+   }
+  ],
+  [
+   1,
+   0.967,
+   {
+    "mean_word_glyphs": [
+     4.565,
+     true
+    ],
+    "junction_obe": [
+     1.263,
+     false
+    ],
+    "mattr_500": [
+     0.717,
+     false
+    ],
+    "hapax_share_of_types": [
+     0.566,
+     false
+    ]
+   }
+  ],
+  [
+   2,
+   0.968,
+   {
+    "mean_word_glyphs": [
+     4.589,
+     true
+    ],
+    "junction_obe": [
+     1.276,
+     false
+    ],
+    "mattr_500": [
+     0.719,
+     false
+    ],
+    "hapax_share_of_types": [
+     0.565,
+     false
+    ]
+   }
+  ],
+  [
+   3,
+   0.97,
+   {
+    "mean_word_glyphs": [
+     4.578,
+     true
+    ],
+    "junction_obe": [
+     1.276,
+     false
+    ],
+    "mattr_500": [
+     0.718,
+     false
+    ],
+    "hapax_share_of_types": [
+     0.572,
+     false
+    ]
+   }
+  ],
+  [
+   4,
+   0.972,
+   {
+    "mean_word_glyphs": [
+     4.581,
+     true
+    ],
+    "junction_obe": [
+     1.28,
+     false
+    ],
+    "mattr_500": [
+     0.713,
+     false
+    ],
+    "hapax_share_of_types": [
+     0.583,
+     false
+    ]
+   }
+  ],
+  [
+   5,
+   0.972,
+   {
+    "mean_word_glyphs": [
+     4.572,
+     true
+    ],
+    "junction_obe": [
+     1.276,
+     false
+    ],
+    "mattr_500": [
+     0.718,
+     false
+    ],
+    "hapax_share_of_types": [
+     0.563,
+     false
+    ]
+   }
+  ],
+  [
+   6,
+   0.968,
+   {
+    "mean_word_glyphs": [
+     4.564,
+     true
+    ],
+    "junction_obe": [
+     1.282,
+     false
+    ],
+    "mattr_500": [
+     0.713,
+     false
+    ],
+    "hapax_share_of_types": [
+     0.57,
+     false
+    ]
+   }
+  ],
+  [
+   7,
+   0.97,
+   {
+    "mean_word_glyphs": [
+     4.588,
+     true
+    ],
+    "junction_obe": [
+     1.285,
+     false
+    ],
+    "mattr_500": [
+     0.721,
+     false
+    ],
+    "hapax_share_of_types": [
+     0.561,
+     false
+    ]
+   }
+  ]
+ ]
+}
