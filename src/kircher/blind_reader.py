@@ -55,8 +55,7 @@ def deterministic_folio_split(loci: Sequence[Locus], holdout_share: float = 0.20
         notes[f"I={section};L={currier}"] = [
             f"total={len(ordered)}", f"train={len(ordered)-n_hold}",
             f"holdout={n_hold}"]
-    # Excluded pages are kept in training so every source locus remains accounted for.
-    train.extend(page for page in page_meta if page in excluded)
+    # Previously discussed pages are excluded from BOTH partitions to avoid contamination.
     return sorted(train), sorted(holdout), notes
 
 def _words(loci: Iterable[Locus]) -> list[str]:
