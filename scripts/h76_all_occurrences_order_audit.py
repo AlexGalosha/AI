@@ -38,10 +38,13 @@ def main() -> None:
         tag, body = raw.split(">", 1)
         if not re.match(r"<f\d+[rv]\.\d+", tag):
             continue
+        tagged_line_count += 1
         line_id = tag[1:]
         words = WORD.findall(clean_text(body).lower())
         if words:
             records.append((current_folio, line_id, words))
+        else:
+            empty_tagged_line_count += 1
 
     line_presence = collections.Counter()
     token_counts = collections.Counter()
