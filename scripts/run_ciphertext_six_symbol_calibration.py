@@ -89,7 +89,7 @@ def random_key(rng):
             for p in (rng.sample(list(ALPHABET), len(ALPHABET)) for _ in CONTEXTS)]
 
 
-def recover(ciphertext, model, seed, restarts=6, sweeps=4):
+def recover(ciphertext, model, seed, restarts=24, sweeps=8):
     rng = random.Random(seed)
     best_score, best_plain, best_key = float("-inf"), None, None
     for restart in range(restarts):
@@ -133,6 +133,7 @@ def run_trial(seed, prior_seed, wrong=False):
         "exact_word_accuracy": exact, "character_accuracy": chars / total,
         "true_plaintext_score": score(holdout, model),
         "recovered_score": best_score,
+        "best_minus_true_score": best_score - score(holdout, model),
         "recovered_is_exact": recovered == holdout,
     }
 
@@ -148,7 +149,7 @@ def main():
         "context_states": 3,
         "permutations_per_context": math.factorial(len(ALPHABET)),
         "full_key_space": math.factorial(len(ALPHABET)) ** len(CONTEXTS),
-        "search": "multi-start coordinate ascent; 6 random restarts; up to 4 sweeps; 720 permutations per state per sweep",
+        "search": "multi-start coordinate ascent; 24 random restarts; up to 8 sweeps; 720 permutations per state per sweep",
         "training_words": 6000, "holdout_words": 80,
         "positive_trials": positive, "negative_trials": negative,
         "positive_mean_exact_word_accuracy": sum(x["exact_word_accuracy"] for x in positive) / len(positive),
