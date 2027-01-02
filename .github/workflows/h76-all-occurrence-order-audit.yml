@@ -1,0 +1,24 @@
+name: h76-all-occurrence-order-audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/blind-reader-v1]
+    paths:
+      - "scripts/h76_all_occurrences_order_audit.py"
+      - ".github/workflows/h76-all-occurrence-order-audit.yml"
+      - "data/ZL3b-n.txt"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Audit every candidate occurrence and within-line order
+        run: python scripts/h76_all_occurrences_order_audit.py
+      - name: Upload H76 report
+        uses: actions/upload-artifact@v4
+        with:
+          name: h76-all-occurrence-order-audit
+          path: results/kircher/h76_all_occurrences_order_audit.md
