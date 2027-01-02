@@ -1,10 +1,11 @@
-name: blind-reader-experiment
+name: blind-reader-heavy-experiments
 on:
-  push:
-    branches: [experiment/blind-reader-v1]
-  pull_request:
-    branches: [arena/bad04da2-ai]
   workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 0"
+
+# Expensive corpus-wide research runs are deliberately opt-in / weekly.
+# Ordinary pushes are validated by quick-ci.yml.
 jobs:
   pytest-and-blind-run:
     runs-on: ubuntu-latest
@@ -43,7 +44,6 @@ jobs:
           name: blind-reader-v1-report
           path: results/blind-reader-v1/
           if-no-files-found: warn
-
       - name: Run v3 permutation-null contextual probe
         run: python scripts/run_context_probe_perm.py --input data/ZL3b-n.txt --output results/context-probe-v3 --folds 5 --permutations 100
       - name: Upload v3 permutation-null report
@@ -53,7 +53,6 @@ jobs:
           name: context-probe-v3-report
           path: results/context-probe-v3/
           if-no-files-found: warn
-
       - name: Run previous-word-only permutation probe
         run: python scripts/run_context_probe_word.py --input data/ZL3b-n.txt --output results/word-context-v1 --folds 5 --permutations 100
       - name: Upload previous-word probe report
@@ -63,7 +62,6 @@ jobs:
           name: word-context-v1-report
           path: results/word-context-v1/
           if-no-files-found: warn
-
       - name: Run previous-word within-line permutation probe
         run: python scripts/run_context_probe_word_line.py --input data/ZL3b-n.txt --output results/word-context-v2 --folds 5 --permutations 500
       - name: Upload previous-word within-line probe report
@@ -73,7 +71,6 @@ jobs:
           name: word-context-v2-report
           path: results/word-context-v2/
           if-no-files-found: warn
-
       - name: Run previous-word plus word-position control
         run: python scripts/run_context_probe_position.py --input data/ZL3b-n.txt --output results/word-position-v1 --folds 5 --permutations 500
       - name: Upload previous-word plus position report
@@ -83,8 +80,6 @@ jobs:
           name: word-position-v1-report
           path: results/word-position-v1/
           if-no-files-found: warn
-
-
       - name: Run position-stratified previous-word permutation probe
         run: python scripts/run_context_probe_position_stratified.py --input data/ZL3b-n.txt --output results/word-position-stratified-v1 --folds 5 --permutations 500
       - name: Upload position-stratified permutation report
@@ -94,7 +89,6 @@ jobs:
           name: word-position-stratified-v1-report
           path: results/word-position-stratified-v1/
           if-no-files-found: warn
-
       - name: Run second-glyph contextual prediction probe
         run: python scripts/run_context_probe_second.py --input data/ZL3b-n.txt --output results/second-glyph-v1 --folds 5 --permutations 500
       - name: Upload second-glyph contextual probe report
@@ -104,5 +98,3 @@ jobs:
           name: second-glyph-v1-report
           path: results/second-glyph-v1/
           if-no-files-found: warn
-
-# Position-stratified permutation control fix validation
