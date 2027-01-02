@@ -475,3 +475,72 @@ class MorphGen6(MorphGen5):
             for i, w in enumerate(ln):
                 ln[i] = self._noisify(w)
         return lines
+
+
+class MorphGen7(MorphGen5):
+    """H58: страничный core (без возврата, hot-first) + глобальный coinage.
+
+    Структура рукописи (измерено): 539 hot-типов держат 33k токенов;
+    5862 hapax = монетизация; mid-слой мал (1959). Resampling пула даёт
+    раздутый mid (типов ~12k) — механизм: неморф-слот страницы берётся
+    из core страницы (48 типов, приоритет hot) или это НОВОЕ имя
+    (глобально уникальное); морф-хвосты без плюрализации."""
+
+    def __init__(self, pages_by_folio, k_core=48, d_coin=0.25, theta=0.8, rng=None, **kw):
+        super().__init__(pages_by_folio, rng=rng, **kw)
+        self.k_core = k_core
+        self.d_coin = d_coin
+        self.theta = theta
+        self.used = set()
+
+    def _novel_unique(self, g):
+        for _ in range(12):
+            w = self._novel(g)
+            if w not in self.used:
+                self.used.add(w)
+                return w
+        return w + "e"
+
+    def gen(self, total_words):
+        order = self.folios[:]
+        self.rng.shuffle(order)
+        out, made, i = [], 0, 0
+        while made < total_words:
+            genre, lns = order[i % len(order)]; i += 1
+            g = self.G[genre]
+            pool = list(g["nonm"])
+            weights = [g["nonm"][x] ** self.theta for x in pool]
+            core, chosen = [], set()
+            for _ in range(min(self.k_core, len(pool))):
+                cand = self.rng.choices(pool, weights)[0]
+                tries = 0
+                while cand in chosen and tries < 20:
+                    cand = self.rng.choices(pool, weights)[0]; tries += 1
+                if cand not in chosen:
+                    chosen.add(cand); core.append(cand)
+            core_w = [g["nonm"][x] ** self.theta for x in core]
+            prev = None
+            page_lines = []
+            for ln0 in lns:
+                ln = []
+                for _ in range(len(ln0)):
+                    pcl = root_of(prev) if prev else None
+                    if pcl is None and prev is not None: pcl = "NONM"
+                    dist = self._root_dist(genre, prev, pcl)
+                    cls = self.rng.choices(list(dist), [max(0.0, v) for v in dist.values()])[0]
+                    if cls == "NONM":
+                        if self.rng.random() < self.d_coin or not core:
+                            w = self._novel_unique(genre)
+                        else:
+                            w = self.rng.choices(core, core_w)[0]
+                            self.used.add(w)
+                        if self.rng.random() < self.drift:
+                            w = self._novel_unique(genre)
+                    else:
+                        ts, wts = self._tail4(genre, cls)
+                        w = cls + self.rng.choices(ts, [x ** 1.0 for x in wts])[0]
+                    ln.append(w); prev = w
+                if ln: page_lines.append(ln)
+            out.extend(page_lines)
+            made += sum(len(x) for x in page_lines)
+        return out
