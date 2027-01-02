@@ -1,11 +1,12 @@
-name: blind-reader-tests
+name: blind-reader-experiment
 on:
   push:
     branches: [experiment/blind-reader-v1]
   pull_request:
     branches: [arena/bad04da2-ai]
+  workflow_dispatch:
 jobs:
-  pytest:
+  pytest-and-blind-run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,5 +14,14 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install -e ".[dev]"
-      - run: pytest -q
-  
+      - name: Unit tests
+        run: pytest -q
+      - name: Run blind corpus experiment
+        run: python scripts/run_blind_experiment.py --input data/ZL3b-n.txt --output results/blind-reader-v1
+      - name: Upload blind experiment report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blind-reader-v1-report
+          path: results/blind-reader-v1/
+          if-no-files-found: warn
