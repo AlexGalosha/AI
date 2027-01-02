@@ -103,10 +103,12 @@ def _tune(fit: Sequence[Event], val: Sequence[Event], use_context: bool,
     return best_alpha, best_loss
 
 
-def _permute_within_line(events: Sequence[Event], seed: int) -> list[Event]:
-    groups: dict[tuple[str, str], list[int]] = defaultdict(list)
+def _permute_within_line(events: Sequence[Event], seed: int,
+                         preserve_position: bool = False) -> list[Event]:
+    groups: dict[tuple, list[int]] = defaultdict(list)
     for i, e in enumerate(events):
-        groups[(e.page, e.line)].append(i)
+        position_bucket = _position(e) if preserve_position else None
+        groups[(e.page, e.line, position_bucket)].append(i)
     result = list(events)
     for (page, line), indices in groups.items():
         values = [events[i].previous_word_final for i in indices]
@@ -149,7 +151,8 @@ def _bootstrap_ci(page_losses: dict[str, dict[str, list[float]]],
 def run_position_control(loci: Sequence[Locus], n_folds: int = 5,
                          permutations: int = 500,
                          alphas: Sequence[float] = DEFAULT_ALPHAS,
-                         bootstrap_iterations: int = 2000) -> dict:
+                         bootstrap_iterations: int = 2000,
+                         preserve_position_in_permutation: bool = False) -> dict:
     if permutations < 20:
         raise ValueError("Use at least 20 permutations")
     eligible = [x for x in loci if x.page not in {"f83v", "f84v"}]
@@ -201,7 +204,8 @@ def run_position_control(loci: Sequence[Locus], n_folds: int = 5,
         fold_null = []
         for rep in range(permutations):
             shuffled = _permute_within_line(
-                combined, 910000 + fold * 10000 + rep
+                combined, 910000 + fold * 10000 + rep,
+                preserve_position=preserve_position_in_permutation,
             )
             p_train = [e for e in shuffled if e.page in train_pages]
             p_test = [e for e in shuffled if e.page in test_pages]
@@ -242,8 +246,10 @@ def run_position_control(loci: Sequence[Locus], n_folds: int = 5,
         all_groups[(e.page, e.line)].append(e.previous_word_final)
     active = [v for v in all_groups.values() if len(v) > 1 and len(set(v)) > 1]
     return {
-        "experiment": "previous-word-plus-position-v1",
-        "method": "nested 5-fold whole-page CV; internal words only; position-only baseline vs previous-word-final plus current within-line word-position; permutation within each line",
+        "experiment": ("previous-word-plus-position-stratified-permutation-v1"
+                       if preserve_position_in_permutation else "previous-word-plus-position-v1"),
+        "method": ("nested 5-fold whole-page CV; internal words only; position-only baseline vs previous-word-final plus current within-line word-position; permutation within each line AND position bucket"
+                   if preserve_position_in_permutation else "nested 5-fold whole-page CV; internal words only; position-only baseline vs previous-word-final plus current within-line word-position; permutation within each line"),
         "permutations": permutations,
         "position_buckets": {"1": "first internal word", "2": "second", "3": "third", "4": "fourth and later"},
         "counts": {
@@ -271,7 +277,8 @@ def run_position_control(loci: Sequence[Locus], n_folds: int = 5,
             "The primary analysis excludes the first word on every line.",
             "Both models condition on the current word's within-line position.",
             "The context model additionally conditions on the previous word's final glyph.",
-            "Permutation labels are shuffled only within the same line.",
+            ("Permutation labels are shuffled only within the same line and same coarse word-position bucket."
+             if preserve_position_in_permutation else "Permutation labels are shuffled only within the same line."),
             "This tests predictive information beyond coarse word position, not decipherment."
         ],
     }
