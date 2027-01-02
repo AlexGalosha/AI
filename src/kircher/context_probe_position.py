@@ -110,7 +110,8 @@ def _permute_within_line(events: Sequence[Event], seed: int,
         position_bucket = _position(e) if preserve_position else None
         groups[(e.page, e.line, position_bucket)].append(i)
     result = list(events)
-    for (page, line), indices in groups.items():
+    for group_key, indices in groups.items():
+        page, line = group_key[0], group_key[1]
         values = [events[i].previous_word_final for i in indices]
         local_seed = int(sha256(
             f"{seed}|{page}|{line}".encode()
