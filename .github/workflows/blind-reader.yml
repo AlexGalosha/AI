@@ -84,6 +84,17 @@ jobs:
           path: results/word-position-v1/
           if-no-files-found: warn
 
+
+      - name: Run position-stratified previous-word permutation probe
+        run: python scripts/run_context_probe_position_stratified.py --input data/ZL3b-n.txt --output results/word-position-stratified-v1 --folds 5 --permutations 500
+      - name: Upload position-stratified permutation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-position-stratified-v1-report
+          path: results/word-position-stratified-v1/
+          if-no-files-found: warn
+
       - name: Run second-glyph contextual prediction probe
         run: python scripts/run_context_probe_second.py --input data/ZL3b-n.txt --output results/second-glyph-v1 --folds 5 --permutations 500
       - name: Upload second-glyph contextual probe report
