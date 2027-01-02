@@ -39,3 +39,5 @@ jobs:
         run: python scripts/run_word_bag_invariance.py
       - name: Held-out contextual word-order prediction probe
         run: python scripts/run_word_order_context_probe.py
+      - name: Exact-form held-out word-order context probe
+        run: python scripts/run_exact_form_word_order_context.py
