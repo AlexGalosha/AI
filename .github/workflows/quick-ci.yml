@@ -1,0 +1,33 @@
+name: quick-ci
+on:
+  push:
+    branches: [experiment/blind-reader-v1]
+  pull_request:
+    branches: [arena/bad04da2-ai]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - name: Unit tests
+        run: pytest -q
+      - name: Writer smoke test
+        run: |
+          python - <<'PY'
+          from kircher.writer import VoynichWriter
+          from voynich.ivtff import Locus
+          sample = [
+              Locus(page="f1r", locus="f1r.1", line="1", raw="qokedy.qotedy", text="qokedy.qotedy", vars={}),
+              Locus(page="f1r", locus="f1r.2", line="2", raw="qotedy.qokedy", text="qotedy.qokedy", vars={}),
+          ]
+          writer = VoynichWriter().fit(sample)
+          result = writer.generate_line(n_words=4, seed=7)
+          assert len(result.words) == 4
+          assert result.mode == "structural"
+          print("Writer smoke test passed:", result.text)
+          PY
