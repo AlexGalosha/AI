@@ -118,7 +118,8 @@ def recover(ciphertext, model, seed, restarts=6, sweeps=4):
 
 def run_trial(seed, prior_seed, wrong=False):
     source = language_matrix(seed + 810_000)
-    train = sample_words(random.Random(seed + 820_000), 6000, language_matrix(prior_seed + 830_000))
+    prior_source = source if not wrong else language_matrix(prior_seed + 830_000)
+    train = sample_words(random.Random(seed + 820_000), 6000, prior_source)
     holdout = sample_words(random.Random(seed + 840_000), 80, source)
     key = random_key(random.Random(seed + 850_000))
     ciphertext = encrypt(holdout, key)
