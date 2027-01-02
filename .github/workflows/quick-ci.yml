@@ -33,3 +33,5 @@ jobs:
           PY
       - name: Synthetic context-permutation calibration
         run: python scripts/run_context_permutation_calibration.py --output results/context-permutation-calibration
+      - name: Synthetic word-transposition calibration
+        run: python scripts/run_word_transposition_calibration.py
