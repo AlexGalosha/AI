@@ -18,7 +18,7 @@ from kircher.blind_reader import deterministic_folio_split, EXCLUDED_FOLIOS
 UNKNOWN = {"?", "*", "!", "'"}
 
 
-def inventory_for(loci, pages, currier=None):
+def inventory_for(loci, pages, currier=None, include_extended=True):
     counts = Counter()
     pages_by_glyph = defaultdict(set)
     token_count = 0
@@ -30,6 +30,8 @@ def inventory_for(loci, pages, currier=None):
         for word in words_of(locus.text, "split"):
             for glyph in glyphs_of(word):
                 if glyph in UNKNOWN:
+                    continue
+                if not include_extended and glyph.startswith("@"):
                     continue
                 counts[glyph] += 1
                 pages_by_glyph[glyph].add(locus.page)
@@ -79,11 +81,16 @@ def main():
         inventory_for(loci, holdout_pages),
     )
     strata = {}
+    core_strata = {}
     for currier in ("A", "B", None):
         label = "all" if currier is None else currier
         strata[label] = compare(
             inventory_for(loci, train_pages, currier),
             inventory_for(loci, holdout_pages, currier),
+        )
+        core_strata[label] = compare(
+            inventory_for(loci, train_pages, currier, include_extended=False),
+            inventory_for(loci, holdout_pages, currier, include_extended=False),
         )
 
     per_hand = {}
@@ -107,7 +114,8 @@ def main():
             "metadata": split_meta,
         },
         "global": global_result,
-        "currier_strata": strata,
+        "currier_strata_including_extended_codes": strata,
+        "core_eva_strata_excluding_at_codes": core_strata,
         "hand_strata": per_hand,
         "interpretation_limits": [
             "A shared observed glyph inventory is compatible with many languages, ciphers, and non-linguistic systems.",
@@ -124,8 +132,11 @@ def main():
         "corpus_sha256": report["corpus_sha256"],
         "split": {k: v for k, v in report["split"].items() if not k.endswith("_list") and k != "metadata"},
         "global": {k: v for k, v in global_result.items() if k not in ("train_glyph_page_counts", "holdout_only_glyph_page_counts")},
-        "currier_A": {k: v for k, v in strata["A"].items() if k not in ("train_glyph_page_counts", "holdout_only_glyph_page_counts")},
-        "currier_B": {k: v for k, v in strata["B"].items() if k not in ("train_glyph_page_counts", "holdout_only_glyph_page_counts")},
+        "currier_A_all_codes": {k: v for k, v in strata["A"].items() if k not in ("train_glyph_page_counts", "holdout_only_glyph_page_counts")},
+        "currier_B_all_codes": {k: v for k, v in strata["B"].items() if k not in ("train_glyph_page_counts", "holdout_only_glyph_page_counts")},
+        "core_eva_all": {k: v for k, v in core_strata["all"].items() if k not in ("train_glyph_page_counts", "holdout_only_glyph_page_counts")},
+        "core_eva_A": {k: v for k, v in core_strata["A"].items() if k not in ("train_glyph_page_counts", "holdout_only_glyph_page_counts")},
+        "core_eva_B": {k: v for k, v in core_strata["B"].items() if k not in ("train_glyph_page_counts", "holdout_only_glyph_page_counts")},
         "output": str(out),
     }, ensure_ascii=False, indent=2))
 
