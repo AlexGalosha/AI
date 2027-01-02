@@ -104,3 +104,5 @@ jobs:
           name: second-glyph-v1-report
           path: results/second-glyph-v1/
           if-no-files-found: warn
+
+# Position-stratified permutation control fix validation
