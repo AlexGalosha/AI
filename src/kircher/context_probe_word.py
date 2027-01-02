@@ -124,81 +124,10 @@ def run_word_context_probe(loci: Sequence[Locus], n_folds: int = 5,
                 }
 
         fold_null = []
-        fold_events = fit + val + test
+        # Shuffle each page's context labels once across its internal events,
+        # then split back into train/test by page. No event is duplicated.
+        combined = train + test
         for rep in range(permutations):
-            shuffled = _permute_previous_word(
-                fold_events, seed=720000 + fold * 10000 + rep
-            )
-            p_fit, p_val, p_train, p_test = (
-                shuffled[:len(fit)],
-                shuffled[len(fit):len(fit)+len(val)],
-                shuffled[len(fit)+len(val):len(fit)+len(val)+len(train)],
-                shuffled[len(fit)+len(val)+len(train):],
-            )
-            # Above concatenation order must match the actual partitions.
-            # Rebuild explicitly to avoid relying on fold_events ordering.
-            combined = fit + val + train + test
-            shuffled_combined = _permute_previous_word(
-                combined, seed=720000 + fold * 10000 + rep
-            )
-            nfit, nval, ntrain = len(fit), len(val), len(train)
-            p_fit = shuffled_combined[:nfit]
-            p_val = shuffled_combined[nfit:nfit+nval]
-            p_train = shuffled_combined[nfit+nval:nfit+nval+ntrain]
-            p_test = shuffled_combined[nfit+nval+ntrain:]
-            p_alpha, _ = _tune_alpha(p_fit, p_val, "markov", alphas)
-            p_model = OnsetModel(p_alpha).fit(p_train)
-            p_loss = _score(p_model, p_test, "markov")["mean_log_loss_bits"]
-            fold_null.append(uni_loss - p_loss)
-            null_by_rep[rep].append(uni_loss - p_loss)
-        fold_reports.append({
-            "fold": fold, "train_pages": len(train_pages), "test_pages": len(test_pages),
-            "train_internal_events": len(train), "validation_internal_events": len(val),
-            "test_internal_events": len(test),
-            "selected_alpha": {"unigram": uni_alpha, "markov": markov_alpha},
-            "validation_log_loss_bits": {"unigram": uni_val, "markov": markov_val},
-            "test_log_loss_bits": {"unigram": uni_loss, "markov": markov_loss},
-            "observed_markov_gain_bits": gain,
-            "permutation_null_mean_gain_bits": sum(fold_null)/len(fold_null),
-        })
-
-    # Equal-weight fold statistic; each null replicate uses the same fold weighting.
-    observed = sum(observed_gains)/len(observed_gains) if observed_gains else 0.0
-    replicate_stats = [sum(xs)/len(xs) for xs in null_by_rep if xs]
-    null_sorted = sorted(replicate_stats)
-    null_mean = sum(null_sorted)/len(null_sorted) if null_sorted else 0.0
-    p_value = ((sum(x >= observed for x in replicate_stats)+1)/(len(replicate_stats)+1)
-               if replicate_stats else None)
-    return {
-        "experiment": "previous-word-context-v1",
-        "method": "nested 5-fold whole-page CV; internal words only; within-page permutation of previous-word labels",
-        "permutations": permutations,
-        "counts": {
-            "eligible_pages": len(assignment), "internal_word_events": len(all_events),
-            "out_of_fold_pages": len(out_pages), "out_of_fold_events": out_events,
-        },
-        "observed_markov_gain_vs_unigram_bits": observed,
-        "page_cluster_bootstrap_95ci_bits": _bootstrap_gain(
-            page_losses, bootstrap_iterations
-        ),
-        "permutation_null": {
-            "replicate_statistics": len(replicate_stats),
-            "mean_bits": null_mean,
-            "sd_bits": (sum((x-null_mean)**2 for x in replicate_stats) /
-                        (len(replicate_stats)-1))**0.5 if len(replicate_stats)>1 else 0.0,
-            "q025_bits": null_sorted[int(.025*(len(null_sorted)-1))] if null_sorted else None,
-            "median_bits": null_sorted[len(null_sorted)//2] if null_sorted else None,
-            "q975_bits": null_sorted[int(.975*(len(null_sorted)-1))] if null_sorted else None,
-            "empirical_one_sided_p": p_value,
-        },
-        "folds": fold_reports,
-        "guardrails": [
-            "The primary analysis excludes the first word on every line.",
-            "Previous-word context labels are permuted within each page, preserving page-level context frequencies.",
-            "Alpha is tuned only on inner training pages; outer test pages are never used for tuning.",
-            "A positive result supports predictive dependence only, not a decipherment or a specific permutation cipher."
-        ],
-    }            combined = train + test
             shuffled_combined = _permute_previous_word(
                 combined, seed=720000 + fold * 10000 + rep
             )
@@ -209,8 +138,9 @@ def run_word_context_probe(loci: Sequence[Locus], n_folds: int = 5,
             p_alpha, _ = _tune_alpha(p_fit, p_val, "markov", alphas)
             p_model = OnsetModel(p_alpha).fit(p_train)
             p_loss = _score(p_model, p_test, "markov")["mean_log_loss_bits"]
-            fold_null.append(uni_loss - p_loss)
-            null_by_rep[rep].append(uni_loss - p_loss)
+            null_gain = uni_loss - p_loss
+            fold_null.append(null_gain)
+            null_by_rep[rep].append(null_gain)
         fold_reports.append({
             "fold": fold, "train_pages": len(train_pages), "test_pages": len(test_pages),
             "train_internal_events": len(train), "validation_internal_events": len(val),
@@ -258,4 +188,4 @@ def run_word_context_probe(loci: Sequence[Locus], n_folds: int = 5,
             "Alpha is tuned only on inner training pages; outer test pages are never used for tuning.",
             "A positive result supports predictive dependence only, not a decipherment or a specific permutation cipher."
         ],
-    }
+    } 
