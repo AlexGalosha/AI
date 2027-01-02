@@ -73,3 +73,13 @@ jobs:
           name: word-context-v2-report
           path: results/word-context-v2/
           if-no-files-found: warn
+
+      - name: Run previous-word plus word-position control
+        run: python scripts/run_context_probe_position.py --input data/ZL3b-n.txt --output results/word-position-v1 --folds 5 --permutations 500
+      - name: Upload previous-word plus position report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-position-v1-report
+          path: results/word-position-v1/
+          if-no-files-found: warn
