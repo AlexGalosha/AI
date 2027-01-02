@@ -27,7 +27,7 @@ def test_split_is_deterministic_and_excludes_discussed_folios():
     assert a == deterministic_folio_split(loci, holdout_share=0.2)
     train, holdout, notes = a
     assert not (set(train) & set(holdout))
-    assert {"f83v", "f84v"}.issubset(train)
+    assert not ({"f83v", "f84v"} & (set(train) | set(holdout)))
     assert len(holdout) == 2
     assert notes
 
