@@ -25,6 +25,8 @@ def main() -> None:
     lines = SOURCE.read_text(encoding="utf-8").splitlines()
     current_folio = None
     records = []
+    tagged_line_count = 0
+    empty_tagged_line_count = 0
     for raw in lines:
         if raw.startswith("<") and "." not in raw.split(">", 1)[0]:
             m = FOLIO.match(raw)
@@ -89,7 +91,8 @@ def main() -> None:
         "",
         "## Parsing and counting",
         "",
-        f"- Parsed text lines containing at least one word: **{total_lines:,}**.",
+        f"- Tagged IVTFF text lines: **{tagged_line_count:,}**.",
+        f"- Tagged lines with at least one parsed word: **{total_lines:,}**; empty/annotation-only tagged lines: **{empty_tagged_line_count:,}**.",
         "- A token belongs to a family when its normalized EVA word begins with that literal prefix.",
         "- Each family's first occurrence in a line determines its within-line order. Repeated tokens are counted separately in token totals, but once per line in line-presence/order totals.",
         "- This is a prefix-family audit, not a validated morphological segmentation.",
@@ -154,6 +157,11 @@ def main() -> None:
         c = folio_presence[folio]
         out.append(f"| {folio} | {c['ch']} | {c['ot']} | {c['lch']} | {c['qot']} |")
     out += [
+        "",
+        "## Cross-audit discrepancies",
+        "",
+        "- H76 literal-prefix extraction gives 310 lch-initial tokens. Earlier H72 reported 316 and H69 reported 309 under different extraction paths. This six-token spread (H72 vs H76) is unresolved; do not merge these counts. It may reflect markup/uncertainty handling or tokenization differences.",
+        "- H74 cited 4,438 parsed lines; H76 now distinguishes all tagged lines from lines with parsed words so that the denominator can be reconciled explicitly.",
         "",
         "## Interpretation limits",
         "",
