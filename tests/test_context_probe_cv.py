@@ -27,9 +27,9 @@ def test_extract_events_resets_context_per_folio_and_tracks_line_context():
 
 def test_line_shuffle_preserves_same_context_for_words_on_a_line():
     events = [
-        Event("f1r", "1", 0, "a", "x", "<BOS>", "p"),
-        Event("f1r", "1", 1, "b", "y", "x", "p"),
-        Event("f1r", "2", 0, "c", "z", "y", "q"),
+        Event("f1r", "1", 0, "a", "x", "p"),
+        Event("f1r", "1", 1, "b", "x", "p"),
+        Event("f1r", "2", 0, "c", "y", "q"),
     ]
     shuffled = _shuffle_line_context(events)
     assert shuffled[0].previous_line_final == shuffled[1].previous_line_final
