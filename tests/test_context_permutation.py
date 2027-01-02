@@ -54,3 +54,40 @@ def test_manifest_does_not_claim_voynich_decryption():
     manifest = ContextPermutationCipher("manifest-key").manifest()
     assert manifest["voynich_key_recovered"] is False
     assert manifest["semantic_decipherment"] is False
+
+
+def test_known_plaintext_mapping_recovers_unseen_words():
+    from kircher.hypotheses.context_permutation import LearnedContextPermutation
+
+    config = CipherConfig(
+        plaintext_alphabet=("a", "b", "c", "d"),
+        cipher_alphabet=("w", "x", "y", "z"),
+    )
+    cipher = ContextPermutationCipher("synthetic-secret", config)
+    # The cycle exposes a complete bijection for start context ^ and each
+    # previous-word final-glyph context a/b/c/d.
+    training = [["bcda", "cdab", "dabc", "abcd", "bcda"]]
+    encrypted_training = cipher.encrypt(training)
+    learner = LearnedContextPermutation(config).fit(training, encrypted_training)
+    holdout = [["bcda", "cdab", "dabc", "abcd", "bcda"]]
+    encrypted_holdout = cipher.encrypt(holdout)
+    assert learner.decrypt(encrypted_holdout) == holdout
+    assert learner.manifest()["fully_learned_contexts"] == 5
+
+
+def test_known_plaintext_learner_refuses_partial_context():
+    from kircher.hypotheses.context_permutation import LearnedContextPermutation
+
+    config = CipherConfig(
+        plaintext_alphabet=("a", "b", "c", "d"),
+        cipher_alphabet=("w", "x", "y", "z"),
+    )
+    cipher = ContextPermutationCipher("partial-key", config)
+    training = [["ab"]]
+    learner = LearnedContextPermutation(config).fit(training, cipher.encrypt(training))
+    try:
+        learner.decrypt(cipher.encrypt([["ab"]]))
+    except ValueError as exc:
+        assert "покрыт частично" in str(exc)
+    else:
+        raise AssertionError("Частичная перестановка не должна считаться дешифруемой")
