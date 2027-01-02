@@ -1,0 +1,28 @@
+name: frozen-lexicon-reader
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/blind-reader-v1]
+    paths:
+      - "scripts/run_frozen_lexicon_decoder.py"
+      - ".github/workflows/frozen-lexicon-reader.yml"
+      - "src/voynich/ivtff.py"
+      - "src/kircher/blind_reader.py"
+      - "data/ZL3b-n.txt"
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e .
+      - name: Apply frozen candidate lexicon to held-out folios
+        run: python scripts/run_frozen_lexicon_decoder.py
+      - name: Upload blind reading output
+        uses: actions/upload-artifact@v4
+        with:
+          name: frozen-lexicon-holdout-readings
+          path: results/frozen-lexicon-decoder/
