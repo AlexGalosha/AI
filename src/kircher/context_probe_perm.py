@@ -28,11 +28,14 @@ def _line_mapping(events: Sequence[Event], seed: int) -> dict[tuple[str, str], s
     for page, lines in by_page.items():
         if len(lines) < 2:
             continue
-        values = [contexts[(page, line)] for line in lines]
-        indices = list(range(len(lines)))
+        # Keep the first line's BOS boundary fixed; permute only genuine
+        # previous-line contexts among subsequent lines.
+        movable_lines = lines[1:]
+        if len(movable_lines) < 2:
+            continue
+        values = [contexts[(page, line)] for line in movable_lines]
+        indices = list(range(len(movable_lines)))
         rng = random.Random(int(sha256(f"{seed}|{page}".encode()).hexdigest()[:16], 16))
-        # Sample a non-identity permutation of line slots; values may still
-        # coincide when two source lines end in the same glyph.
         for _ in range(20):
             shuffled = indices[:]
             rng.shuffle(shuffled)
@@ -41,7 +44,7 @@ def _line_mapping(events: Sequence[Event], seed: int) -> dict[tuple[str, str], s
         else:
             shuffled = indices[1:] + indices[:1]
         for target_index, source_index in enumerate(shuffled):
-            mapping[(page, lines[target_index])] = values[source_index]
+            mapping[(page, movable_lines[target_index])] = values[source_index]
     return mapping
 
 def _apply_mapping(events: Sequence[Event], mapping: dict[tuple[str, str], str]) -> list[Event]:
