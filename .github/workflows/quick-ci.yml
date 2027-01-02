@@ -37,6 +37,8 @@ jobs:
         run: python scripts/run_toy_ciphertext_recovery.py
       - name: Multi-prior ciphertext-only recovery robustness benchmark
         run: python scripts/run_ciphertext_prior_robustness.py
+      - name: Ciphertext-only training-size scaling benchmark
+        run: python scripts/run_ciphertext_training_size_scaling.py
       - name: Synthetic context-permutation calibration
         run: python scripts/run_context_permutation_calibration.py --output results/context-permutation-calibration
       - name: Synthetic word-transposition calibration
