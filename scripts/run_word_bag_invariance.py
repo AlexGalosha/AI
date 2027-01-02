@@ -128,6 +128,45 @@ def main() -> None:
     global_sorted = sorted(global_null)
     global_ge = sum(x >= observed_bag_rate for x in global_null)
 
+    # Targeted null for the genuinely novel-order subset: only holdout tokens
+    # whose exact spelling is absent from train. Shuffle their glyphs among
+    # equal-length unseen tokens within the same line.
+    unseen_by_line = []
+    unseen_total = 0
+    unseen_permutable = 0
+    for line in holdout_lines:
+        unseen = [w for w in line if w not in train_exact]
+        unseen_by_line.append(unseen)
+        unseen_total += len(unseen)
+        groups = defaultdict(list)
+        for i, word in enumerate(unseen):
+            groups[len(glyphs_of(word))].append(i)
+        unseen_permutable += sum(len(ix) for ix in groups.values() if len(ix) > 1)
+    novel_null = []
+    for _ in range(2000):
+        hits = 0
+        total = 0
+        for unseen in unseen_by_line:
+            groups = defaultdict(list)
+            for i, word in enumerate(unseen):
+                groups[len(glyphs_of(word))].append(i)
+            randomized_bags = [bag(w) for w in unseen]
+            for length, indices in groups.items():
+                if len(indices) < 2:
+                    continue
+                pool = [g for i in indices for g in glyphs_of(unseen[i])]
+                rng.shuffle(pool)
+                cursor = 0
+                for i in indices:
+                    randomized_bags[i] = tuple(sorted(pool[cursor:cursor + length]))
+                    cursor += length
+            hits += sum(candidate in train_bags for candidate in randomized_bags)
+            total += len(unseen)
+        novel_null.append(hits / total if total else 0.0)
+    novel_observed = novel_order_rate_unseen
+    novel_sorted = sorted(novel_null)
+    novel_ge = sum(x >= novel_observed for x in novel_null)
+
     report = {
         "experiment": "word_glyph_multiset_recurrence_v2",
         "corpus_sha256": hashlib.sha256(raw).hexdigest(),
@@ -142,6 +181,16 @@ def main() -> None:
         "novel_order_tokens": novel_order_n,
         "novel_order_rate_all_tokens": novel_order_rate_all,
         "novel_order_rate_among_exact_unseen": novel_order_rate_unseen,
+        "novel_order_unseen_token_count": unseen_total,
+        "novel_order_within_line_null": {
+            "permutations": len(novel_null),
+            "mean": sum(novel_null) / len(novel_null),
+            "q025": novel_sorted[int(0.025 * (len(novel_sorted) - 1))],
+            "median": novel_sorted[len(novel_sorted) // 2],
+            "q975": novel_sorted[int(0.975 * (len(novel_sorted) - 1))],
+            "empirical_upper_tail_p": (novel_ge + 1) / (len(novel_null) + 1),
+            "unseen_tokens_in_permutable_groups": unseen_permutable,
+        },
         "glyph_bag_recurrence_type_rate": type_bag_rate,
         "train_bag_variant_count": variant_bags,
         "matching_train_forms_per_holdout_token": {
