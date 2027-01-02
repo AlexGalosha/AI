@@ -35,3 +35,5 @@ jobs:
         run: python scripts/run_context_permutation_calibration.py --output results/context-permutation-calibration
       - name: Synthetic word-transposition calibration
         run: python scripts/run_word_transposition_calibration.py
+      - name: Whole-folio word glyph-bag invariance probe
+        run: python scripts/run_word_bag_invariance.py
