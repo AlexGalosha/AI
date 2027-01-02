@@ -54,16 +54,18 @@ def main() -> None:
     rng = random.Random(20270102)
     null_rates = []
     for _ in range(500):
-        randomized = list(holdout_words)
+        randomized = [bag(word) for word in holdout_words]
         for length, indices in by_length.items():
             pool = [g for i in indices for g in glyphs_of(holdout_words[i])]
             rng.shuffle(pool)
             cursor = 0
             for i in indices:
                 n = length
-                randomized[i] = "".join(pool[cursor:cursor + n])
+                randomized[i] = tuple(sorted(pool[cursor:cursor + n]))
                 cursor += n
-        null_rates.append(token_rate(randomized, train_bags))
+        null_rates.append(
+            sum(tuple(word) in train_bags for word in randomized) / len(randomized)
+        )
 
     null_sorted = sorted(null_rates)
     ge = sum(x >= observed_bag_rate for x in null_rates)
