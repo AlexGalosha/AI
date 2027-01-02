@@ -9,7 +9,7 @@ in the same line and same word-position bucket.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 import math
 import random
@@ -202,9 +202,11 @@ def run_internal_glyph_probe(loci: Sequence[Locus], n_folds=5, permutations=100,
         test_pages = {p for p, f in assignment.items() if f == fold}
         train = [e for e in events if e.page in train_pages]
         test = [e for e in events if e.page in test_pages]
+        inner_loci = [replace(x, illustration=x.illustration or "?",
+                              currier=x.currier or "?")
+                      for x in eligible if x.page in train_pages]
         fit_pages, val_pages = _inner_validation_pages(
-            [x for x in eligible if x.page in train_pages], .20,
-            f"internal-glyph-inner-{fold}")
+            inner_loci, .20, f"internal-glyph-inner-{fold}")
         fit = [e for e in train if e.page in fit_pages]
         val = [e for e in train if e.page in val_pages]
         if not fit or not test:
