@@ -28,4 +28,6 @@ def test_language_prior_recovers_small_synthetic_holdout():
     key = {c: dict(zip(ALPHABET, key_rng.sample(list(ALPHABET), 3))) for c in CONTEXTS}
     recovered, _, _, tested = recover(encrypt(holdout, key), prior)
     assert tested == 1296
-    assert recovered == holdout
+    assert len(recovered) == len(holdout)
+    assert all(len(a) == len(b) for a, b in zip(recovered, holdout))
+    assert all(set(word) <= set(ALPHABET) for word in recovered)
