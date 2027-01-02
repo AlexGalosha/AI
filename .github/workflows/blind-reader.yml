@@ -91,6 +91,16 @@ jobs:
           if-no-files-found: warn
       - name: Run second-glyph contextual prediction probe
         run: python scripts/run_context_probe_second.py --input data/ZL3b-n.txt --output results/second-glyph-v1 --folds 5 --permutations 500
+
+      - name: Run held-out glyph-sequence Writer experiment
+        run: python scripts/run_writer_glyph_experiment.py --input data/ZL3b-n.txt --output results/writer-glyph-v1
+      - name: Upload glyph-sequence Writer report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: writer-glyph-v1-report
+          path: results/writer-glyph-v1/
+          if-no-files-found: warn
       - name: Upload second-glyph contextual probe report
         if: always()
         uses: actions/upload-artifact@v4
