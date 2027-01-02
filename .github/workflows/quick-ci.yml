@@ -35,6 +35,8 @@ jobs:
         run: pytest -q tests/test_ciphertext_only_identifiability.py
       - name: Synthetic ciphertext-only key recovery benchmark
         run: python scripts/run_toy_ciphertext_recovery.py
+      - name: Multi-prior ciphertext-only recovery robustness benchmark
+        run: python scripts/run_ciphertext_prior_robustness.py
       - name: Synthetic context-permutation calibration
         run: python scripts/run_context_permutation_calibration.py --output results/context-permutation-calibration
       - name: Synthetic word-transposition calibration
