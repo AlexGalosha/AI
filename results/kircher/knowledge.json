@@ -6172,9 +6172,16 @@
           "space_temp": 0.429114,
           "p_vocab": 0.356114,
           "p_repeat": 0.000587
+        },
+        {
+          "k": 3,
+          "min_len": 5.741791,
+          "space_temp": 0.810866,
+          "p_vocab": 0.003338,
+          "p_repeat": 0.013908
         }
       ],
-      "generation": 1242,
+      "generation": 1258,
       "evidence": "движок: 3 отказов в реестре (ids см. ledger.jsonl)",
       "source": "автоисключение движка"
     },
@@ -7132,9 +7139,14 @@
           "k": 2,
           "gain": 0.378984,
           "n_sim": 245.139077
+        },
+        {
+          "k": 3,
+          "gain": 0.769835,
+          "n_sim": 130.241992
         }
       ],
-      "generation": 1225,
+      "generation": 1256,
       "evidence": "движок: 3 отказов в реестре (ids см. ledger.jsonl)",
       "source": "автоисключение движка"
     },
@@ -14390,6 +14402,30 @@
           "p_new_form": 0.529186,
           "reuse_exp": 0.090301,
           "n_initial": 98.802127
+        },
+        {
+          "source": "it",
+          "p2": 0.456568,
+          "coupling": 0.0,
+          "p_new_form": 0.332207,
+          "reuse_exp": 0.0,
+          "n_initial": 31.886766
+        },
+        {
+          "source": "it",
+          "p2": 0.805472,
+          "coupling": 0.280825,
+          "p_new_form": 0.494249,
+          "reuse_exp": 0.621533,
+          "n_initial": 42.119016
+        },
+        {
+          "source": "la",
+          "p2": 0.786706,
+          "coupling": 0.309101,
+          "p_new_form": 0.124089,
+          "reuse_exp": 2.543325,
+          "n_initial": 28.957899
         }
       ],
       "generation": 328,
@@ -21927,6 +21963,101 @@
           "bonus_k": 4.968751,
           "drift_len": 0.003372,
           "line_reset": true
+        },
+        {
+          "tail_len": 2,
+          "p_new": 0.133852,
+          "p_repeat": 0.268399,
+          "w_temp": 1.314168,
+          "p_rare": 0.194823,
+          "len_gain": 0.652396,
+          "p_topic": 0.635125,
+          "n_topics": 16,
+          "p_phrase": 0.293354,
+          "bonus_k": 11.410719,
+          "drift_len": 0.950695,
+          "line_reset": false
+        },
+        {
+          "tail_len": 1,
+          "p_new": 0.175191,
+          "p_repeat": 0.027541,
+          "w_temp": 1.303209,
+          "p_rare": 0.184858,
+          "len_gain": 0.018362,
+          "p_topic": 0.0,
+          "n_topics": 8,
+          "p_phrase": 0.127892,
+          "bonus_k": 3.486233,
+          "drift_len": 0.0,
+          "line_reset": true
+        },
+        {
+          "tail_len": 3,
+          "p_new": 0.319272,
+          "p_repeat": 0.0,
+          "w_temp": 1.188172,
+          "p_rare": 0.0,
+          "len_gain": 0.398072,
+          "p_topic": 0.061979,
+          "n_topics": 16,
+          "p_phrase": 0.040558,
+          "bonus_k": 13.08734,
+          "drift_len": 0.0
+        },
+        {
+          "tail_len": 2,
+          "p_new": 0.439031,
+          "p_repeat": 0.27471,
+          "w_temp": 2.320412,
+          "p_rare": 0.463673,
+          "len_gain": 0.629058,
+          "p_topic": 0.033677,
+          "n_topics": 16,
+          "p_phrase": 0.432802,
+          "bonus_k": 24.698805,
+          "drift_len": 0.189761,
+          "line_reset": true
+        },
+        {
+          "tail_len": 0,
+          "p_new": 0.141575,
+          "p_repeat": 0.005563,
+          "w_temp": 0.651295,
+          "p_rare": 0.351681,
+          "len_gain": 0.225417,
+          "p_topic": 0.011483,
+          "n_topics": 8,
+          "p_phrase": 0.129432,
+          "bonus_k": 0.127701,
+          "drift_len": 0.300927
+        },
+        {
+          "tail_len": 2,
+          "p_new": 0.12391,
+          "p_repeat": 0.0,
+          "w_temp": 0.650236,
+          "p_rare": 0.361213,
+          "len_gain": 0.249951,
+          "p_topic": 0.007395,
+          "n_topics": 32,
+          "p_phrase": 0.089001,
+          "bonus_k": 0.787277,
+          "drift_len": 0.298194,
+          "line_reset": true
+        },
+        {
+          "tail_len": 2,
+          "p_new": 0.049328,
+          "p_repeat": 0.094854,
+          "w_temp": 0.808749,
+          "p_rare": 0.09826,
+          "len_gain": 0.0,
+          "p_topic": 0.0,
+          "n_topics": 32,
+          "p_phrase": 0.0,
+          "bonus_k": 0.0,
+          "drift_len": 0.0
         }
       ],
       "generation": 628,
@@ -22887,9 +23018,14 @@
           "k": 2,
           "gain": 0.378984,
           "n_sim": 245.139077
+        },
+        {
+          "k": 3,
+          "gain": 0.769835,
+          "n_sim": 130.241992
         }
       ],
-      "generation": 1225,
+      "generation": 1256,
       "evidence": "движок: 39 отказов в реестре (ids см. ledger.jsonl)",
       "source": "автоисключение движка"
     },
